@@ -26,6 +26,11 @@ JUDGE_PROVIDER_DEFAULT = "groq"
 GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 GROQ_JUDGE_MODEL_DEFAULT = "openai/gpt-oss-120b"
 GROQ_JUDGE_FALLBACK_MODEL = "llama-3.3-70b-versatile"
+GROQ_TPD_FALLBACK_CHAIN: tuple[str, ...] = (
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+)
 
 # ── Provedor alternativo: Hugging Face Inference Router ───────────────────────
 HF_BASE_URL = os.getenv("HF_BASE_URL", "https://router.huggingface.co/v1")
@@ -317,6 +322,22 @@ class MCPJudge:
                 return await self.client.chat.completions.create(**kwargs)
             except (RateLimitError, APITimeoutError, APIConnectionError) as exc:
                 last_exc = exc
+                if (
+                    isinstance(exc, RateLimitError)
+                    and self.provider == "groq"
+                    and "tokens per day (tpd)" in str(exc).lower()
+                    and self.model in GROQ_TPD_FALLBACK_CHAIN
+                ):
+                    idx_cur = GROQ_TPD_FALLBACK_CHAIN.index(self.model)
+                    if idx_cur + 1 < len(GROQ_TPD_FALLBACK_CHAIN):
+                        anterior = self.model
+                        self.model = GROQ_TPD_FALLBACK_CHAIN[idx_cur + 1]
+                        kwargs["model"] = self.model
+                        print(
+                            f"  [juiz fallback TPD] {anterior} atingiu TPD no Groq; alternando para {self.model}",
+                            flush=True,
+                        )
+                        continue
             except APIStatusError as exc:
                 if getattr(exc, "status_code", None) in (429, 500, 502, 503, 504):
                     last_exc = exc
@@ -430,6 +451,19 @@ class MCPJudge:
                 continue
 
             final_content = getattr(msg, "content", None) or ""
+            # Recupera caso algum modelo (ex.: Qwen) emita <tool_call> em texto puro na rodada final
+            if "<tool_call>" in final_content and "veredito_juiz" not in final_content:
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            "NÃO chame ferramentas agora. Com base nos dados já consultados, "
+                            'responda APENAS com o JSON: {"veredito_juiz": true/false, "justificativa_juiz": "..."}'
+                        ),
+                    }
+                )
+                retry_comp = await self._call_llm_with_retry(messages, use_tools=False)
+                final_content = getattr(retry_comp.choices[0].message, "content", None) or final_content
             break
 
         veredito, justificativa = _parse_judge_json(final_content)
