@@ -5,15 +5,17 @@ langchain-mcp-adapters==0.3.2
 mcp>=1.24,<2
 langchain-core
 
-# dados, juiz HF e monitoramento
+# dados, juiz Groq/HF, gráficos e monitoramento
 pandas
 pydantic
 psutil
 openai
+matplotlib
+seaborn
 
-# parte 5 (CrewAI)
+# parte 5 (CrewAI + adaptador MCP)
 crewai>=0.150
-crewai-tools>=0.60
+crewai-tools[mcp]>=0.60
 
 # testes
 pytest

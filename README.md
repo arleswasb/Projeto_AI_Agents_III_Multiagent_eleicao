@@ -69,6 +69,29 @@ flowchart LR
 O Gerador–Verificador e o Supervisor–Especialistas adicionam etapas de controle,
 mas também podem aumentar latência e chamadas ao modelo.
 
+### Justificativa da escolha das arquiteturas
+
+Entre os padrões multiagente estudados na Aula 12 (*roteamento*, *paralelização*,
+*gerador com verificador* e *supervisor com especialistas*), foram escolhidas as duas
+arquiteturas abaixo em função das características da auditoria de Boletins de Urna:
+
+1. **Gerador + Verificador:** auditoria eleitoral exige **precisão numérica estrita**
+   (qualquer troca de dígito, seção ou inversão de comparação como "mais" vs. "menos"
+   invalida a resposta). Um verificador dedicado confere todas as afirmações contra os
+   retornos brutos do servidor MCP e devolve evidências objetivas para correção antes
+   de entregar a resposta final.
+2. **Supervisor + Especialistas:** as consultas sobre BUWeb se dividem naturalmente
+   entre dois perfis distintos de operação — **busca/agregação global** (`search_secoes`,
+   `total_por_tipo`, `total_sem_biometria`) e **inspeção/comparação pontual de seções**
+   (`secao_details`, `compare_secoes`, `soma_secoes`). Isolar um especialista por perfil
+   com um supervisor orquestrador reduz o conjunto de ferramentas visível por passo e
+   permite compor perguntas que combinem busca e comparação.
+
+Os padrões de *roteamento puro* (sem composição de múltiplos passos) e *paralelização*
+(mais útil para subtarefas independentes simultâneas) foram preteridos porque as
+perguntas mais difíceis do domínio são sequenciais (ex.: descobrir uma seção e então
+compará-la) ou exigem conferência factual posterior.
+
 ### Fluxo MCP
 
 ```text
@@ -94,6 +117,7 @@ Por isso, as dependências do servidor são instaladas separadamente em
 | `search_secoes` | Busca e ordena seções por tipo de voto, zona, cargo e mínimo de votos. |
 | `secao_details` | Detalha aptos, comparecimento, abstenções, biometria e votos de uma seção. |
 | `compare_secoes` | Compara duas seções, opcionalmente filtrando por tipo de voto. |
+| `soma_secoes` | Soma os votos de duas seções, opcionalmente filtrando por tipo de voto. |
 | `total_por_tipo` | Soma votos nominais, brancos ou nulos, com filtro opcional por cargo. |
 | `total_sem_biometria` | Soma eleitores sem biometria válida, com filtro opcional por zona ou município. |
 
@@ -105,38 +129,49 @@ arquivo e o prompt `recomendar_analise`.
 ## 📁 Estrutura do projeto
 
 ```text
-pj_eleicao_multiagente/
+BUWeb/
 ├── data/
-│   └── bweb_2t_RN_261020260742.csv    # Dados BUWeb do TSE usados pelo projeto
+│   ├── bweb_2t_RN_261020260742.csv    # Dados BUWeb do TSE usados pelo projeto
+│   └── perguntas.json                 # Conjunto de 20 perguntas estruturadas (categoria + ferramenta esperada)
 ├── notebooks/
 │   └── Projeto_AI_Agents_III_Agentes_eleicao.ipynb
 ├── src/eleicao_ma/
-│   ├── arq_a_gerador_verificador.py   # Agente único e arquitetura Gerador–Verificador
-│   ├── arq_b_supervisor.py            # Supervisor, especialistas e redator
+│   ├── arq_a_gerador_verificador.py   # Agente único e Gerador–Verificador (LangGraph)
+│   ├── arq_b_supervisor.py            # Supervisor, especialistas e redator (LangGraph)
+│   ├── crew_arqs.py                   # As 3 arquiteturas equivalentes em CrewAI
+│   ├── systems.py                     # Interface comum answer(question) para os 6 sistemas
 │   ├── config.py                      # Modelo, caminhos e configuração do MCP
 │   ├── data.py                        # Leitura e normalização do CSV
-│   ├── mcp_server.py                  # Servidor FastMCP
+│   ├── mcp_server.py                  # Servidor FastMCP (6 tools, 1 resource, 1 prompt)
 │   ├── prompts.py                     # Instruções dos agentes
-│   ├── tools.py                       # Ferramentas de consulta eleitoral
-│   └── utils.py                       # Execução, métricas e exibição
+│   ├── tools.py                       # Ferramentas de consulta e cálculo eleitoral
+│   ├── judge.py                       # Juiz LLM (Groq openai/gpt-oss-120b) com MCP somente leitura
+│   ├── evaluate.py                    # Pipeline CLI de benchmark, métricas, CSVs e concordância
+│   └── utils.py                       # Execução, tokens e monitoramento CPU/RAM/GPU
 ├── tests/
-│   ├── test_agent_call_metrics.py     # Métricas e isolamento entre execuções
-│   └── test_arqs.py                   # Testes das ferramentas e arquiteturas
-├── requirement.txt                    # Dependências do cliente LangGraph
+│   ├── test_mcp_server.py             # Validação direta do servidor MCP via stdio (sem LLM)
+│   ├── test_systems_interface.py      # Contrato answer(question) e métricas dos 6 sistemas
+│   ├── test_judge_and_eval.py         # Testes de perguntas.json, trajetória, juiz e CSVs
+│   ├── test_agent_call_metrics.py     # Contagem de chamadas e isolamento entre execuções
+│   └── test_arqs.py                   # Testes das ferramentas pandas
+├── pytest.ini
+├── requirement.txt                    # Dependências do cliente (LangGraph, CrewAI, Juiz, gráficos)
 ├── requirements-servidor.txt          # Dependências isoladas do FastMCP
 └── README.md
 ```
 
 ### Arquivos principais
 
-- <a href="https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao/blob/main/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb"><img src="https://img.shields.io/badge/-Notebook-191A1B?style=flat-square&logo=jupyter" height="20" alt="Notebook" /></a>
-  <a href="https://colab.research.google.com/github/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao/blob/main/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" height="20" alt="Open in Colab" /></a>
+- <a href="https://github.com/DPDck972/BUWeb/blob/main/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb"><img src="https://img.shields.io/badge/-Notebook-191A1B?style=flat-square&logo=jupyter" height="20" alt="Notebook" /></a>
+  <a href="https://colab.research.google.com/github/DPDck972/BUWeb/blob/main/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" height="20" alt="Open in Colab" /></a>
   [**`notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb`**](./notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb):
   notebook de preparação, experimentos, comparação das arquiteturas e avaliação.
 - [**`data/bweb_2t_RN_261020260742.csv`**](./data/bweb_2t_RN_261020260742.csv):
   arquivo BUWeb usado pelas ferramentas e pelos testes.
+- [**`data/perguntas.json`**](./data/perguntas.json):
+  conjunto de 20 perguntas com categoria e ferramenta esperada.
 - [`src/eleicao_ma/`](./src/eleicao_ma/): implementação Python das ferramentas,
-  do servidor MCP e das arquiteturas.
+  do servidor MCP, dos 6 sistemas, do juiz e do avaliador.
 
 ---
 
@@ -146,14 +181,15 @@ pj_eleicao_multiagente/
 
 - Python 3.10 ou superior;
 - [Ollama](https://ollama.com/) instalado e em execução para executar o modelo;
+- chave da API do Groq (`GROQ_API_KEY`) para executar o juiz LLM (`openai/gpt-oss-120b`);
 - o CSV em `data/` (já incluído no repositório) ou um caminho definido por
   `BU_DATA_PATH`.
 
 Clone o repositório e crie um ambiente virtual:
 
 ```bash
-git clone https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao.git
-cd Projeto_AI_Agents_III_Multiagent_eleicao
+git clone https://github.com/DPDck972/BUWeb.git
+cd BUWeb
 
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
@@ -183,13 +219,23 @@ ollama pull qwen3:8b
 
 ---
 
-## 📓 Executar o notebook
+## 📓 Executar o notebook ou a CLI local
 
-- **Google Colab:** use o botão **Open in Colab** acima.
-- **Localmente:** abra
+- **Localmente via CLI (recomendado para reproduzir o benchmark completo dos 6 sistemas):**
+  ```bash
+  export GROQ_API_KEY="sua-chave-groq"
+  PYTHONPATH=src python -m eleicao_ma.evaluate --output-dir results
+  ```
+  Isso gera `results/ambiente.json`, `results/resultados_execucoes.csv` e
+  `results/verificacao_manual.csv`. Para rodar apenas um subconjunto:
+  ```bash
+  PYTHONPATH=src python -m eleicao_ma.evaluate --sistemas langgraph_unico crewai_unico
+  ```
+- **Localmente via notebook:** abra
   [`notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb`](./notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb)
   no VS Code ou Jupyter e execute as células em ordem, com o ambiente preparado
   e o Ollama ativo.
+- **Google Colab:** use o botão **Open in Colab** acima.
 
 O notebook organiza o experimento em etapas:
 
@@ -275,7 +321,11 @@ Com as dependências instaladas e o arquivo de dados disponível:
 python -m pytest -q
 ```
 
-Os testes de métricas usam modelos falsos, sem necessidade de iniciar o Ollama.
+Os testes de métricas usam modelos falsos, sem necessidade de iniciar o Ollama,
+e `tests/test_mcp_server.py` valida diretamente o servidor FastMCP via `stdio`
+sem LLM (6 ferramentas, tratamento de erros, resource `eleicao-RN://schema` e
+prompt `recomendar_analise`). A evidência completa da validação sem LLM está
+registrada em [`docs/validacao_mcp.md`](./docs/validacao_mcp.md).
 A avaliação do notebook e os benchmarks com o modelo real requerem o Ollama e o
 CSV BUWeb.
 

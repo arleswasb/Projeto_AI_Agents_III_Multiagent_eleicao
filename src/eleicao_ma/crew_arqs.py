@@ -2,7 +2,14 @@
 from __future__ import annotations
 
 import json
+import os
 import time
+
+# Desativa o prompt interativo "Share this execution trace with CrewAI? (20s timeout)"
+# e telemetria para evitar latência artificial de 20 s por execução e travamento no encerramento.
+os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
+os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 from .config import MODEL, OLLAMA_URL
 from .utils import ResourceMonitor, extrair_tokens_mensagem, resumo
@@ -30,21 +37,23 @@ def build_crew_llm(
     base_url: str = OLLAMA_URL,
     temperature: float = 0,
     context_window_size: int = 8192,
-    max_tokens: int = 800,
-    frequency_penalty: float = 0.3,
+    max_tokens: int = 600,
+    frequency_penalty: float = 0.0,
 ):
     """Cria o objeto LLM do CrewAI apontando para o Ollama."""
     from crewai import LLM
 
-    return LLM(
+    kwargs = dict(
         model=f"ollama_chat/{model}",
         base_url=base_url,
         temperature=temperature,
         reasoning_effort="none",
         context_window_size=context_window_size,
         max_tokens=max_tokens,
-        frequency_penalty=frequency_penalty,
     )
+    if frequency_penalty:
+        kwargs["frequency_penalty"] = frequency_penalty
+    return LLM(**kwargs)
 
 
 def _selecionar(tools_map: dict, nomes: tuple[str, ...]) -> list:
@@ -87,10 +96,7 @@ def crew_gerador_verificador(tools_map: dict, llm):
         role="Verificador factual eleitoral",
         goal="Conferir se zona, secao e numeros da resposta batem com as ferramentas",
         backstory="Voce revisa fatos e corrige respostas com base em evidencias do BU.",
-        tools=_selecionar(
-            tools_map,
-            ("secao_details", "compare_secoes", "total_por_tipo", "soma_secoes"),
-        ),
+        tools=list(tools_map.values()),
         llm=llm,
         max_iter=6,
     )
@@ -124,7 +130,7 @@ def crew_supervisor(tools_map: dict, llm):
         backstory="Especialista em busca e agregacao de secoes.",
         tools=_selecionar(
             tools_map,
-            ("search_secoes", "total_por_tipo", "total_sem_biometria", "soma_secoes"),
+            ("search_secoes", "total_por_tipo", "total_sem_biometria"),
         ),
         llm=llm,
         max_iter=6,

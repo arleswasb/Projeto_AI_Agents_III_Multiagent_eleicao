@@ -195,11 +195,13 @@ def test_all_three_langgraph_systems_common_interface(monkeypatch):
     assert r_unico["tokens_entrada"] == 250
     assert r_unico["tokens_saida"] == 65
 
-    # 2) langgraph_gerador_verificador: 2 gerador + 1 verificador = 3 chamadas; tokens somados
+    # 2) langgraph_gerador_verificador: 2 gerador + 1 verificador = 3 chamadas;
+    #    ferramentas = 1 do gerador + 1 consulta proativa de secao_details no verificador = 2
     r_gv = resultados["langgraph_gerador_verificador"]
     _assert_contract(r_gv, "langgraph_gerador_verificador")
     assert r_gv["chamadas_modelo"] == 3
-    assert r_gv["ferramentas_chamadas"] == ["secao_details"]
+    assert r_gv["ferramentas_chamadas"] == ["secao_details", "secao_details"]
+    assert r_gv["chamadas_ferramentas"] == 2
     assert r_gv["tokens_entrada"] == 330
     assert r_gv["tokens_saida"] == 85
 
@@ -260,3 +262,62 @@ def test_supervisor_has_only_two_specialists():
         "comparador",
         "answer",
     }
+
+
+def test_gerador_verificador_propagates_base_url_and_avoids_false_positive_on_missing_section(monkeypatch):
+    captured_kwargs = {}
+
+    class CapturingChatOllama:
+        def __init__(self, **kwargs):
+            captured_kwargs.update(kwargs)
+
+        def with_structured_output(self, _schema, include_raw=False):
+            return FakeStructuredRunner(Revisao(problemas=[]), include_raw=include_raw)
+
+    class MissingSectionLLM:
+        model = "qwen3:8b"
+        base_url = "http://127.0.0.1:11435"
+
+        def __init__(self):
+            self.calls = 0
+
+        def bind_tools(self, _tools):
+            return self
+
+        async def ainvoke(self, _messages):
+            self.calls += 1
+            return AIMessage(
+                content="A seção 500 da zona 3 não existe no arquivo. Não é possível comparar com a seção 505 da zona 3.",
+                usage_metadata={"input_tokens": 90, "output_tokens": 30, "total_tokens": 120},
+            )
+
+    def _secao_details_missing(zona: int = 3, secao: int = 500) -> str:
+        if secao == 500:
+            return '{"error": "seção 3/500 não encontrada"}'
+        return '{"zona": 3, "secao": 505, "municipio": "NATAL", "aptos": 460}'
+
+    monkeypatch.setattr(arq_a, "ChatOllama", CapturingChatOllama)
+    tools_mock = [
+        StructuredTool.from_function(
+            func=_secao_details_missing,
+            name="secao_details",
+            description="Detalhes mock.",
+        )
+    ]
+    llm = MissingSectionLLM()
+    from eleicao_ma.systems import criar_sistema_langgraph
+
+    sis = criar_sistema_langgraph(
+        "langgraph_gerador_verificador", arq_a.gerador_verificador(tools_mock, llm)
+    )
+    res = asyncio.run(
+        sis.answer("Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos?")
+    )
+
+    assert captured_kwargs.get("base_url") == "http://127.0.0.1:11435"
+    # Sem falso positivo: gerador roda só 1 vez + verificador 1 vez = 2 chamadas ao modelo
+    assert llm.calls == 1
+    assert res["chamadas_modelo"] == 2
+    # As 2 consultas proativas (3/500 e 3/505) feitas pelo verificador entram na contagem de ferramentas
+    assert res["ferramentas_chamadas"] == ["secao_details", "secao_details"]
+    assert res["chamadas_ferramentas"] == 2

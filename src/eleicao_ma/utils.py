@@ -27,6 +27,7 @@ def iniciar_metricas():
         "chamadas_modelo": 0,
         "tokens_entrada": 0,
         "tokens_saida": 0,
+        "ferramentas_extras": [],
     }
     token = _METRICAS_EXECUCAO.set(estado)
     return estado, token
@@ -120,6 +121,14 @@ def registrar_chamada_modelo(resposta=None):
         estado["tokens_saida"] += out
 
 
+def registrar_chamada_ferramenta(nome: str):
+    """Registra chamada direta de ferramenta feita fora de AIMessage.tool_calls (ex.: verificador proativo)."""
+    estado = _METRICAS_EXECUCAO.get()
+    if estado is None or not nome:
+        return
+    estado.setdefault("ferramentas_extras", []).append(str(nome))
+
+
 def _ler_gpu_mem_mb() -> float | None:
     """Lê memória de GPU usada em MB (nvidia-smi ou PyTorch CUDA), com fallback para None."""
     if shutil.which("nvidia-smi"):
@@ -178,10 +187,26 @@ class ResourceMonitor:
                 pass
             if self._proc is not None:
                 try:
+                    pids_vistos = {self._proc.pid}
                     rss = self._proc.memory_info().rss
                     for child in self._proc.children(recursive=True):
                         try:
-                            rss += child.memory_info().rss
+                            if child.pid not in pids_vistos:
+                                pids_vistos.add(child.pid)
+                                rss += child.memory_info().rss
+                        except Exception:
+                            pass
+                    # Inclui processos do servidor Ollama (processo separado) na medição de RAM
+                    for proc in psutil.process_iter(["pid", "name", "memory_info"]):
+                        try:
+                            info = proc.info
+                            pid = info.get("pid")
+                            nome = (info.get("name") or "").lower()
+                            if pid not in pids_vistos and "ollama" in nome:
+                                mem = info.get("memory_info")
+                                if mem is not None:
+                                    pids_vistos.add(pid)
+                                    rss += mem.rss
                         except Exception:
                             pass
                     ram_mb = rss / (1024 * 1024)
@@ -345,7 +370,7 @@ async def rodar(app, pergunta, ver=True):
             for m in msgs
             if isinstance(m, AIMessage)
             for c in (m.tool_calls or [])
-        ]
+        ] + list(metricas.get("ferramentas_extras", []))
         tokens_in = metricas["tokens_entrada"]
         tokens_out = metricas["tokens_saida"]
         hw = monitor.snapshot()

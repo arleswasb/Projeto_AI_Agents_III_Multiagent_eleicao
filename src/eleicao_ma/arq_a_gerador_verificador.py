@@ -29,7 +29,13 @@ from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 
 from .prompts import SYSTEM, VERIFICADOR
-from .utils import registrar_chamada_modelo, tem_evidencia, texto, trajetoria
+from .utils import (
+    registrar_chamada_ferramenta,
+    registrar_chamada_modelo,
+    tem_evidencia,
+    texto,
+    trajetoria,
+)
 
 
 # ── Esquema de saída estruturada do verificador ───────────────────────────────
@@ -136,6 +142,26 @@ def agente_simples(ferramentas, llm, sistema=SYSTEM):
 # ── Arquitetura A ─────────────────────────────────────────────────────────────
 
 
+def _resposta_informa_inexistencia(resposta: str) -> bool:
+    """Detecta se a resposta já comunica inexistência de seção sem inventar vencedor."""
+    baixa = (resposta or "").lower()
+    termos_ausencia = (
+        "não existe",
+        "não foi encontrada",
+        "não encontrada",
+        "inexistente",
+        "não consta",
+        "não está no arquivo",
+        "não há registros",
+        "não localizada",
+        "não foi localizada",
+    )
+    termos_vencedor = ("tem mais", "possui mais", "tem menos", "possui menos")
+    return any(t in baixa for t in termos_ausencia) and not any(
+        t in baixa for t in termos_vencedor
+    )
+
+
 def gerador_verificador(
     ferramentas,
     llm,
@@ -156,13 +182,17 @@ def gerador_verificador(
     llm_verificador : optional
         Modelo opcional para o verificador (útil em testes unitários).
     """
-    base_verificador = llm_verificador or ChatOllama(
+    verificador_kwargs = dict(
         model=llm.model,
         temperature=0,
         num_ctx=8192,
         num_predict=4000,
         reasoning=True,
     )
+    base_url = getattr(llm, "base_url", None)
+    if base_url:
+        verificador_kwargs["base_url"] = base_url
+    base_verificador = llm_verificador or ChatOllama(**verificador_kwargs)
     verificador_runnable = _build_structured_runner(base_verificador, Revisao)
     gerador_llm = llm.bind_tools(ferramentas)
 
@@ -212,10 +242,14 @@ def gerador_verificador(
 
         detalhes = ferr_map.get("secao_details")
         consultas: list[str] = []
+        informa_ausencia = _resposta_informa_inexistencia(resposta)
         if detalhes is not None:
             for zona, secao in sorted(secoes_resposta):
                 res = texto(await detalhes.ainvoke({"zona": int(zona), "secao": int(secao)}))
+                registrar_chamada_ferramenta("secao_details")
                 consultas.append(f"CALL secao_details(zona={zona}, secao={secao})\nRESULT {res}")
+                if informa_ausencia:
+                    continue
                 try:
                     dados_json = json.loads(res)
                     if isinstance(dados_json, dict) and "error" in dados_json:

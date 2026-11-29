@@ -435,9 +435,95 @@ def test_evaluate_pipeline_generates_ambiente_and_csvs(tmp_path: Path):
     assert len(csv_man) == 8
     assert (csv_man["veredito_manual"] == "").all()
 
-    # Verifica agregação de latência (média, mediana, p95)
+    # Verifica agregação de latência (média, mediana, p95) e hardware (incl. GPU)
     resumo = evaluate.resumo_metricas_por_sistema(df_res)
     assert len(resumo) == 2
     assert set(
-        ["latencia_media_s", "latencia_mediana_s", "latencia_p95_s", "taxa_trajetoria_ok"]
+        [
+            "latencia_media_s",
+            "latencia_mediana_s",
+            "latencia_p95_s",
+            "taxa_trajetoria_ok",
+            "gpu_mem_mb_pico",
+        ]
     ).issubset(resumo.columns)
+
+
+def test_evaluate_does_not_leak_ground_truth_to_judge_by_default(tmp_path: Path):
+    captured_prompts = []
+
+    class CapturingCompletions:
+        async def create(self, **kwargs):
+            captured_prompts.append(kwargs["messages"])
+            return _make_completion(
+                content='{"veredito_juiz": true, "justificativa_juiz": "Conferido no MCP."}'
+            )
+
+    fake_client = SimpleNamespace(chat=SimpleNamespace(completions=CapturingCompletions()))
+    amostra = [evaluate.carregar_perguntas(PERGUNTAS_JSON)[0]]
+
+    async def fake_runner(_q: str) -> dict:
+        return {
+            "resposta": "Seção 505, NATAL: 460 aptos.",
+            "ferramentas_chamadas": ["secao_details"],
+            "chamadas_modelo": 2,
+            "chamadas_ferramentas": 1,
+            "latencia_s": 1.0,
+            "tokens_entrada": 100,
+            "tokens_saida": 30,
+            "tokens_total": 130,
+            "cpu_percent_max": 5.0,
+            "ram_mb_max": 120.0,
+            "gpu_mem_mb_max": 2048.0,
+        }
+
+    sistemas = {
+        "langgraph_unico": SistemaAgente("langgraph_unico", "LangGraph", "agente único", fake_runner)
+    }
+
+    async def run():
+        async with judge.MCPJudge(
+            client=fake_client, tools_schema=[], tool_executor=lambda n, a: {}
+        ) as j:
+            return await evaluate.executar_benchmark(
+                sistemas,
+                perguntas=amostra,
+                judge=j,
+                output_dir=tmp_path,
+                salvar_copia_timestamp=False,
+                verbose=False,
+            )
+
+    df_res, _, _ = asyncio.run(run())
+    assert len(captured_prompts) == 1
+    user_msg = captured_prompts[0][1]["content"]
+    assert "REFERÊNCIA AUXILIAR" not in user_msg
+    resumo = evaluate.resumo_metricas_por_sistema(df_res)
+    assert resumo.iloc[0]["gpu_mem_mb_pico"] == 2048.0
+
+
+def test_calcular_concordancia_juiz():
+    df_vazio = pd.DataFrame(
+        [
+            {"veredito_juiz": True, "veredito_manual": ""},
+            {"veredito_juiz": False, "veredito_manual": ""},
+        ]
+    )
+    assert evaluate.calcular_concordancia_juiz(df_vazio)["total_avaliados"] == 0
+
+    df_cheio = pd.DataFrame(
+        [
+            {"veredito_juiz": True, "veredito_manual": "sim"},
+            {"veredito_juiz": True, "veredito_manual": True},
+            {"veredito_juiz": False, "veredito_manual": "nao"},
+            {"veredito_juiz": True, "veredito_manual": False},
+        ]
+    )
+    conc = evaluate.calcular_concordancia_juiz(df_cheio)
+    assert conc["total_avaliados"] == 4
+    assert conc["concordancias"] == 3
+    assert conc["discordancias"] == 1
+    assert conc["taxa_concordancia"] == 0.75
+    assert conc["falsos_positivos_juiz"] == 1
+    assert conc["falsos_negativos_juiz"] == 0
+    assert conc["kappa_cohen"] is not None

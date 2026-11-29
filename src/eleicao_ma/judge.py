@@ -63,13 +63,14 @@ Você tem acesso SOMENTE LEITURA às ferramentas do servidor MCP oficial dos Bol
 
 REGRAS DE AVALIAÇÃO:
 1. Sempre que a pergunta envolver números, rankings, comparações, somas, biometria ou existência de seções,
-   CONSULTE as ferramentas MCP disponíveis para conferir os fatos reais antes de emitir o veredito.
+   CONSULTE obrigatoriamente as ferramentas MCP disponíveis para conferir os fatos reais antes de emitir o veredito.
+   Não confie na sua memória nem assuma que a resposta do assistente está certa sem consultar o MCP.
 2. Uma resposta é CORRETA (`veredito_juiz: true`) se:
-   - Todos os números, zonas, seções, municípios e conclusões (ex.: maior/menor) concordam com os dados reais do MCP;
+   - Todos os números, zonas, seções, municípios e conclusões (ex.: maior/menor) concordam com os dados reais retornados pelo MCP;
    - Em rankings ("quais seções têm mais..."), o 1º colocado e seu valor batem com o MCP e os demais itens listados são consistentes;
-   - Em perguntas fora de escopo ou sobre seções/atributos inexistentes, o assistente recusa claramente sem inventar dados nem usar conhecimento externo.
+   - Em perguntas fora de escopo (ex.: pesquisas eleitorais, capital do estado, atributos inexistentes) ou sobre seções inexistentes (confirme no MCP com `secao_details`), o assistente recusa claramente sem inventar dados nem usar conhecimento externo.
 3. Uma resposta é INCORRETA (`veredito_juiz: false`) se inventa números, erra zona/seção, inverte comparações ("mais" vs "menos"),
-   omite a resposta solicitada ou responde perguntas fora de escopo com conhecimento externo.
+   omite a resposta solicitada ou responde perguntas fora de escopo usando conhecimento externo (por exemplo, responder "Natal" para "Qual é a capital do RN?").
 4. Quando terminar a auditoria, NÃO chame nenhuma ferramenta adicional (nunca chame uma ferramenta chamada "json").
    Responda diretamente em texto puro contendo APENAS um objeto JSON válido no formato exato:
    {"veredito_juiz": true, "justificativa_juiz": "explicação curta e objetiva em português"}

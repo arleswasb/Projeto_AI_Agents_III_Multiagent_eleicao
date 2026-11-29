@@ -20,6 +20,11 @@ import pandas as pd
 from .config import DATA_PATH, MODEL, OLLAMA_URL, ROOT, SERVER_LIBS, get_servidor_config
 from .judge import MCPJudge, get_judge_model, get_judge_provider
 
+# Garante que o CrewAI não abra prompt interativo de tracing (20s) durante o benchmark.
+os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
+os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+
 PERGUNTAS_PATH = ROOT / "data" / "perguntas.json"
 DEFAULT_RESULTS_DIR = ROOT / "results"
 
@@ -142,11 +147,16 @@ def _versao_pacote(nome: str, extra_dir: str | None = None) -> str | None:
 
 
 def _detectar_quantizacao_ollama(modelo: str) -> str | None:
-    if not shutil.which("ollama"):
+    ollama_bin = shutil.which("ollama")
+    if not ollama_bin:
+        candidato_local = Path.home() / ".local" / "bin" / "ollama"
+        if candidato_local.is_file():
+            ollama_bin = str(candidato_local)
+    if not ollama_bin:
         return None
     try:
         proc = subprocess.run(
-            ["ollama", "show", modelo],
+            [ollama_bin, "show", modelo],
             capture_output=True,
             text=True,
             timeout=5,
@@ -262,7 +272,7 @@ def salvar_ambiente(
 
 
 def resumo_metricas_por_sistema(df: pd.DataFrame) -> pd.DataFrame:
-    """Agrega acerto do juiz, trajetória, latência (média/mediana/p95), tokens e chamadas."""
+    """Agrega acerto do juiz, trajetória, latência (média/mediana/p95), tokens, chamadas e hardware."""
     if df.empty:
         return pd.DataFrame()
     return (
@@ -283,8 +293,71 @@ def resumo_metricas_por_sistema(df: pd.DataFrame) -> pd.DataFrame:
             chamadas_ferramentas_total=("chamadas_ferramentas", "sum"),
             cpu_percent_pico=("cpu_percent_max", "max"),
             ram_mb_pico=("ram_mb_max", "max"),
+            gpu_mem_mb_pico=(
+                "gpu_mem_mb_max",
+                lambda s: float(s.dropna().max()) if s.notna().any() else None,
+            ),
         )
     )
+
+
+def _parse_bool_manual(valor) -> bool | None:
+    if valor is None or (isinstance(valor, float) and pd.isna(valor)):
+        return None
+    if isinstance(valor, bool):
+        return valor
+    txt = str(valor).strip().lower()
+    if not txt:
+        return None
+    if txt in ("true", "1", "sim", "s", "correta", "correto", "yes", "y"):
+        return True
+    if txt in ("false", "0", "nao", "não", "n", "incorreta", "incorreto", "no"):
+        return False
+    raise ValueError(f"Valor inválido em veredito_manual: '{valor}'")
+
+
+def calcular_concordancia_juiz(df_manual: pd.DataFrame) -> dict[str, Any]:
+    """Calcula taxa de concordância e Kappa de Cohen entre `veredito_juiz` e `veredito_manual`."""
+    pares: list[tuple[bool, bool]] = []
+    for _, row in df_manual.iterrows():
+        manual = _parse_bool_manual(row.get("veredito_manual"))
+        if manual is None:
+            continue
+        juiz = _parse_bool_manual(row.get("veredito_juiz"))
+        if juiz is None:
+            continue
+        pares.append((juiz, manual))
+
+    n = len(pares)
+    if n == 0:
+        return {
+            "total_avaliados": 0,
+            "concordancias": 0,
+            "discordancias": 0,
+            "taxa_concordancia": None,
+            "falsos_positivos_juiz": 0,
+            "falsos_negativos_juiz": 0,
+            "kappa_cohen": None,
+        }
+
+    tp = sum(1 for j, m in pares if j and m)
+    tn = sum(1 for j, m in pares if not j and not m)
+    fp = sum(1 for j, m in pares if j and not m)
+    fn = sum(1 for j, m in pares if not j and m)
+
+    po = (tp + tn) / n
+    pe = ((tp + fp) / n) * ((tp + fn) / n) + ((tn + fn) / n) * ((tn + fp) / n)
+    kappa = 1.0 if abs(1.0 - pe) < 1e-12 else (po - pe) / (1.0 - pe)
+
+    return {
+        "total_avaliados": n,
+        "concordancias": tp + tn,
+        "discordancias": fp + fn,
+        "taxa_concordancia": round(po, 4),
+        "falsos_positivos_juiz": fp,
+        "falsos_negativos_juiz": fn,
+        "kappa_cohen": round(kappa, 4),
+    }
 
 
 async def executar_benchmark(
@@ -296,9 +369,11 @@ async def executar_benchmark(
     judge_provider: str | None = None,
     judge_model: str | None = None,
     judge_delay_s: float = 1.0,
+    passar_esperado_ao_juiz: bool = False,
     output_dir: str | Path = DEFAULT_RESULTS_DIR,
     modelo_local: str = MODEL,
     salvar_copia_timestamp: bool = True,
+    salvar_csvs: bool = True,
     verbose: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Path]]:
     """
@@ -325,7 +400,7 @@ async def executar_benchmark(
     async def _rodar_com_juiz(active_judge: MCPJudge):
         for nome_sistema, sistema_obj in sistemas.items():
             if verbose:
-                print(f"\n=== Executando sistema: {nome_sistema} ===")
+                print(f"\n=== Executando sistema: {nome_sistema} ===", flush=True)
             for p in lista_perguntas:
                 pid = p["id"]
                 pergunta_txt = p["pergunta"]
@@ -362,7 +437,7 @@ async def executar_benchmark(
                     pergunta=pergunta_txt,
                     resposta=res["resposta"],
                     categoria=categoria,
-                    esperado=p.get("esperado"),
+                    esperado=p.get("esperado") if passar_esperado_ao_juiz else None,
                 )
 
                 linhas_resultados.append(
@@ -413,8 +488,18 @@ async def executar_benchmark(
                     st_t = "✅" if traj_ok else "❌"
                     print(
                         f"  [{pid} · {categoria}] Juiz: {st_j} | Traj: {st_t} | "
-                        f"{res['latencia_s']:.2f}s | {res['chamadas_modelo']} calls"
+                        f"{res['latencia_s']:.2f}s | {res['chamadas_modelo']} calls",
+                        flush=True,
                     )
+
+            # Checkpoint parcial por sistema para não perder progresso em execuções longas
+            if salvar_csvs and linhas_resultados:
+                pd.DataFrame(linhas_resultados, columns=list(COLUNAS_RESULTADOS)).to_csv(
+                    out / "resultados_execucoes.csv", index=False
+                )
+                pd.DataFrame(linhas_manual, columns=list(COLUNAS_VERIFICACAO_MANUAL)).to_csv(
+                    out / "verificacao_manual.csv", index=False
+                )
 
     if judge is not None:
         await _rodar_com_juiz(judge)
@@ -423,28 +508,30 @@ async def executar_benchmark(
             model=judge_model,
             provider=judge_provider,
             request_delay_s=judge_delay_s,
+            max_retries=6,
         ) as active_judge:
             await _rodar_com_juiz(active_judge)
 
     df_resultados = pd.DataFrame(linhas_resultados, columns=list(COLUNAS_RESULTADOS))
     df_manual = pd.DataFrame(linhas_manual, columns=list(COLUNAS_VERIFICACAO_MANUAL))
 
-    csv_resultados = out / "resultados_execucoes.csv"
-    csv_manual = out / "verificacao_manual.csv"
-    df_resultados.to_csv(csv_resultados, index=False)
-    df_manual.to_csv(csv_manual, index=False)
-
     arquivos: dict[str, Path] = {
         "ambiente": ambiente_path,
-        "resultados": csv_resultados,
-        "verificacao_manual": csv_manual,
     }
 
-    if salvar_copia_timestamp:
-        ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-        copia_path = out / f"resultados_execucoes_{ts}.csv"
-        df_resultados.to_csv(copia_path, index=False)
-        arquivos["resultados_timestamp"] = copia_path
+    if salvar_csvs:
+        csv_resultados = out / "resultados_execucoes.csv"
+        csv_manual = out / "verificacao_manual.csv"
+        df_resultados.to_csv(csv_resultados, index=False)
+        df_manual.to_csv(csv_manual, index=False)
+        arquivos["resultados"] = csv_resultados
+        arquivos["verificacao_manual"] = csv_manual
+
+        if salvar_copia_timestamp:
+            ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+            copia_path = out / f"resultados_execucoes_{ts}.csv"
+            df_resultados.to_csv(copia_path, index=False)
+            arquivos["resultados_timestamp"] = copia_path
 
     return df_resultados, df_manual, arquivos
 
