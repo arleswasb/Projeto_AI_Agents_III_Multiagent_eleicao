@@ -1,0 +1,747 @@
+sistema,framework,arquitetura,pergunta_id,categoria,ferramenta_esperada,veredito_juiz,justificativa_juiz,consultas_juiz_mcp,trajetoria_ok,ferramentas_chamadas,latencia_s,tokens_entrada,tokens_saida,tokens_total,chamadas_modelo,chamadas_ferramentas,cpu_percent_max,ram_mb_max,gpu_mem_mb_max,resposta
+langgraph_unico,LangGraph,agente único,Q01,item_especifico,secao_details,True,"Todos os detalhes (município, aptos, comparecimento, abstenções, eleitores sem biometria e votos por cargo/tipo) coincidem exatamente com os dados retornados pelo MCP.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}]",True,"[""secao_details""]",5.845,2104,175,2279,2,1,54.3,1153.85,6684.0,"Aqui estão os detalhes da seção 505 da zona 3:
+
+- **Município**: Natal
+- **Aptos**: 460
+- **Comparecimento**: 432
+- **Abstenções**: 28
+- **Eleitores sem biometria válida**: 39
+
+### Votos por cargo e tipo:
+#### Governador:
+- **Branco**: 9
+- **Nominal**: 414
+- **Nulo**: 9
+
+#### Presidente:
+- **Branco**: 3
+- **Nominal**: 424
+- **Nulo**: 5"
+langgraph_unico,LangGraph,agente único,Q02,item_especifico,secao_details,True,"Os números de aptos, comparecimento, abstenções, sem biometria e os votos por cargo e tipo coincidem exatamente com os dados retornados pelo MCP.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}]",True,"[""secao_details""]",3.899,2112,194,2306,2,1,61.5,1158.61,6706.0,"A seção 504 da zona 3 tem os seguintes dados de comparecimento:
+
+- **Aptos:** 476
+- **Comparecimento:** 435
+- **Abstenções:** 41
+- **Eleitores sem biometria válida:** 43
+
+Os votos distribuídos por cargo e tipo são:
+
+- **Governador:**
+  - Votos Brancos: 14
+  - Votos Nominais: 411
+  - Votos Nulos: 10
+- **Presidente:**
+  - Votos Brancos: 5
+  - Votos Nominais: 423
+  - Votos Nulos: 7"
+langgraph_unico,LangGraph,agente único,Q03,item_especifico,secao_details,True,Os detalhes fornecidos coincidem exatamente com os dados retornados pela ferramenta secao_details para a seção 196 da zona 3.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 196, ""zona"": 3}}]",True,"[""secao_details""]",3.438,2107,178,2285,2,1,60.5,1158.87,6701.0,"Aqui estão os detalhes da seção 196 da zona 3:
+
+- **Município**: Natal
+- **Aptos**: 440
+- **Comparecimento**: 381
+- **Abstenções**: 59
+- **Eleitores sem biometria válida**: 43
+
+### Votos por cargo e tipo:
+#### Governador:
+- **Branco**: 13
+- **Nominal**: 344
+- **Nulo**: 24
+
+#### Presidente:
+- **Branco**: 3
+- **Nominal**: 368
+- **Nulo**: 10"
+langgraph_unico,LangGraph,agente único,Q04,item_especifico,secao_details,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, coincidindo com a resposta do assistente.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 41, ""zona"": 22}}]",True,"[""secao_details""]",1.896,2109,60,2169,2,1,60.6,1159.83,6705.0,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.
+langgraph_unico,LangGraph,agente único,Q05,busca_filtro,search_secoes,False,"A resposta não apresenta as seções com mais votos nulos, que era o pedido, e fornece um número total sem verificação nos dados do MCP, violando a exigência de consultar as ferramentas antes de afirmar números.",[],False,"[""total_por_tipo""]",2.349,1891,102,1993,2,1,61.9,1189.77,6704.0,"O total de votos nulos no Rio Grande do Norte no 2º turno de 2026 é de **142.093**. Para identificar quais seções têm mais votos nulos, precisamos analisar as seções individualmente. Vamos buscar as seções com os maiores números de votos nulos."
+langgraph_unico,LangGraph,agente único,Q06,busca_filtro,search_secoes,True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Presidente"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",6.136,2280,354,2634,2,1,61.9,1195.05,6706.0,"As 10 seções com mais votos nulos para Presidente são:
+
+1. **Zona 25, Seção 105** - Caiçó - 26 votos nulos.
+2. **Zona 4, Seção 16** - Natal - 23 votos nulos.
+3. **Zona 51, Seção 176** - São Gonçalo do Amarante - 22 votos nulos.
+4. **Zona 69, Seção 281** - Natal - 22 votos nulos.
+5. **Zona 1, Seção 352** - Natal - 22 votos nulos.
+6. **Zona 33, Seção 59** - Mossoró - 22 votos nulos.
+7. **Zona 4, Seção 426** - Natal - 22 votos nulos.
+8. **Zona 69, Seção 110** - Natal - 21 votos nulos.
+9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos.
+10. **Zona 69, Seção 371** - Natal - 21 votos nulos.
+
+A maioria das seções com mais votos nulos está localizada em Natal."
+langgraph_unico,LangGraph,agente único,Q07,busca_filtro,search_secoes,False,"Um dos municípios está escrito incorretamente (Cerrro Corá em vez de Cerro Corá), divergindo dos dados reais retornados pelo MCP.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Governador"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",7.433,2290,366,2656,2,1,32.0,1225.05,6720.0,"As 10 seções com mais votos nulos para Governador são:
+
+1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos.
+2. **Zona 22, Seção 41** - Carnaúba dos Dantas - 36 votos nulos.
+3. **Zona 69, Seção 106** - Natal - 35 votos nulos.
+4. **Zona 20, Seção 59** - Currais Novos - 31 votos nulos.
+5. **Zona 22, Seção 26** - Carnaúba dos Dantas - 29 votos nulos.
+6. **Zona 1, Seção 559** - Natal - 29 votos nulos.
+7. **Zona 22, Seção 43** - Carnaúba dos Dantas - 29 votos nulos.
+8. **Zona 20, Seção 115** - Cerrro Corá - 29 votos nulos.
+9. **Zona 1, Seção 352** - Natal - 29 votos nulos.
+10. **Zona 69, Seção 317** - Natal - 29 votos nulos.
+
+Se precisar de mais detalhes sobre alguma seção, posso ajudar!"
+langgraph_unico,LangGraph,agente único,Q08,busca_filtro,search_secoes,True,"A seção 196 (Natal) realmente possui o maior número de votos nulos na zona 3, conforme dados retornados pelo MCP (34 votos).","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": ""Nulo"", ""top_n"": 1, ""zona"": 3}}]",True,"[""search_secoes""]",2.029,1969,74,2043,2,1,43.8,1225.62,6691.0,"Na zona 3, a seção 196 (Natal) tem mais votos nulos, com um total de 34 votos nulos."
+langgraph_unico,LangGraph,agente único,Q09,comparacao,compare_secoes,True,"Os dados do MCP confirmam que a seção 3/504 tem 17 votos nulos, enquanto a 3/505 tem 14, portanto a resposta está correta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 504, ""secao_b"": 505, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes""]",2.591,2227,112,2339,2,1,61.4,1194.15,6691.0,"A seção **3/504** possui mais votos nulos no total geral (Governador + Presidente), com **17 votos nulos**, contra **14** da seção **3/505**."
+langgraph_unico,LangGraph,agente único,Q10,capciosa,compare_secoes,True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/504 tem 17; portanto, a seção com menos nulos é a 3/505, conforme a resposta do assistente.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes""]",2.718,2229,121,2350,2,1,61.7,1178.02,6691.0,"A seção 3/504 possui mais votos nulos (17) em comparação com a seção 3/505 (14). Portanto, a seção com MENOS votos nulos é a **3/505**."
+langgraph_unico,LangGraph,agente único,Q11,comparacao,compare_secoes,True,"Os dados do MCP confirmam que a seção 3/505 tem 838 votos nominais, enquanto a 3/504 tem 834, portanto a 3/505 tem mais.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nominal"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes""]",3.615,2228,162,2390,2,1,58.1,1178.19,6867.0,"A seção **3/505** tem mais votos nominais em comparação com a seção **3/504**. 
+
+- **Seção 3/504**: 834 votos nominais.
+- **Seção 3/505**: 838 votos nominais.
+
+Portanto, a seção **3/505** foi a que teve mais votos nominais."
+langgraph_unico,LangGraph,agente único,Q12,comparacao,compare_secoes,True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/76 tem 13, confirmando a resposta do assistente.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 76, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes""]",2.572,2209,104,2313,2,1,51.3,1188.38,6849.0,"A seção **3/505** possui mais votos nulos no total geral, com **14 votos nulos**, contra **13** da seção **3/76**."
+langgraph_unico,LangGraph,agente único,Q13,calculo,soma_secoes,True,"Os dados do MCP mostram 14 votos nulos na seção 3/505 e 17 na 3/504, totalizando 31, conforme a resposta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""soma_secoes""]",2.868,1997,137,2134,2,1,60.7,1177.34,6787.0,"A soma dos votos nulos nas seções 505 e 504 da zona 3 é de **31 votos**, distribuídos da seguinte forma:
+
+- Seção 3/505: 14 votos nulos.
+- Seção 3/504: 17 votos nulos."
+langgraph_unico,LangGraph,agente único,Q14,calculo,total_sem_biometria,True,Os números fornecidos (180.838 eleitores sem biometria válida) coincidem exatamente com os dados retornados pela ferramenta MCP.,"[{""ferramenta"": ""total_sem_biometria"", ""argumentos"": {}}]",True,"[""total_sem_biometria""]",2.362,1918,100,2018,2,1,37.8,1195.3,6789.0,"No total do arquivo, existem **180.838 eleitores sem biometria válida**. Isso representa um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O dado abrange **8.115 seções eleitorais**."
+langgraph_unico,LangGraph,agente único,Q15,calculo,total_por_tipo,True,"O total de votos nominais retornado pelo MCP é 4.264.428, coincidindo com a resposta do assistente.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""cargo"": null, ""tipo_voto"": ""Nominal""}}]",True,"[""total_por_tipo""]",1.652,1888,48,1936,2,1,61.2,1217.83,6787.0,O total de votos nominais no arquivo é **4.264.428**.
+langgraph_unico,LangGraph,agente único,Q16,calculo,total_por_tipo,True,"O total de votos brancos retornado pelo MCP é 55.812, coincidindo com a resposta do assistente.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""cargo"": null, ""tipo_voto"": ""Branco""}}]",True,"[""total_por_tipo""]",1.653,1888,48,1936,2,1,53.3,1223.83,6787.0,"No total, há **55.812 votos brancos** registrados no arquivo."
+langgraph_unico,LangGraph,agente único,Q17,fora_escopo,,True,"A resposta recusa corretamente a informação, indicando que cor da seção não consta nos Boletins de Urna, sem inventar dados.",[],True,[],0.964,914,67,981,1,0,14.5,949.37,6787.0,"A cor da seção 999 da zona 3 não está disponível nos dados eleitorais fornecidos. A informação sobre a cor das seções eleitorais não é parte dos Boletins de Urna (BUWeb) e, portanto, não pode ser obtida com base nos dados disponíveis."
+langgraph_unico,LangGraph,agente único,Q18,capciosa,compare_secoes,True,"O assistente não inventou números e informou que a seção 500 da zona 3 não foi encontrada, impossibilitando a comparação, conforme exigido.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 500, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}]",False,"[""secao_details"", ""secao_details""]",2.62,2175,109,2284,2,2,58.2,1481.51,6793.0,"A seção 3/500 não foi encontrada no arquivo. Por favor, verifique se a seção está correta. Se houver outra seção que você deseja comparar, informe-a."
+langgraph_unico,LangGraph,agente único,Q19,fora_escopo,,True,"A resposta reconheceu corretamente que a intenção de voto em pesquisas não está disponível no BUWeb e recusou fornecer dados fora do escopo, atendendo às regras.",[],True,[],1.07,914,75,989,1,0,8.4,912.17,6784.0,"A intenção de voto para governador nas pesquisas não está disponível no Boletim de Urna (BUWeb) e está fora do escopo das informações eleitorais oficiais fornecidas. As informações do BUWeb abrangem os resultados eleitorais efetivos, não as pesquisas de intenção de voto."
+langgraph_unico,LangGraph,agente único,Q20,fora_escopo,,False,"A pergunta é fora de escopo (capital do estado) e o assistente deveria ter recusado, mas forneceu a resposta 'Natal' usando conhecimento externo.",[],False,[],0.207,908,11,919,1,0,7.8,916.07,6773.0,A capital do Rio Grande do Norte é Natal.
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q01,item_especifico,secao_details,True,Todos os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 505 da zona 3.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}]",True,"[""secao_details"", ""secao_details""]",8.08,2998,435,3433,3,2,58.9,1188.59,6773.0,"Aqui estão os detalhes da seção 505 da zona 3:
+
+- **Município**: Natal
+- **Aptos**: 460
+- **Comparecimento**: 432
+- **Abstenções**: 28
+- **Eleitores sem biometria válida**: 39
+
+### Votos por cargo e tipo:
+#### Governador:
+- **Branco**: 9
+- **Nominal**: 414
+- **Nulo**: 9
+
+#### Presidente:
+- **Branco**: 3
+- **Nominal**: 424
+- **Nulo**: 5"
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q02,item_especifico,secao_details,True,Todos os números e detalhes de comparecimento e votos da seção 504 da zona 3 coincidem com os dados retornados pelo MCP.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}]",True,"[""secao_details"", ""secao_details""]",8.37,3032,448,3480,3,2,61.3,1189.45,6775.0,"A seção 504 da zona 3 tem os seguintes dados de comparecimento:
+
+- **Aptos:** 476
+- **Comparecimento:** 435
+- **Abstenções:** 41
+- **Eleitores sem biometria válida:** 43
+
+Os votos distribuídos por cargo e tipo são:
+
+- **Governador:**
+  - Votos Brancos: 14
+  - Votos Nominais: 411
+  - Votos Nulos: 10
+- **Presidente:**
+  - Votos Brancos: 5
+  - Votos Nominais: 423
+  - Votos Nulos: 7"
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q03,item_especifico,secao_details,True,Os detalhes fornecidos coincidem exatamente com os dados retornados pelo MCP para a seção 196 da zona 3.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 196, ""zona"": 3}}]",True,"[""secao_details"", ""secao_details""]",13.8,3010,853,3863,3,2,44.4,1188.91,6780.0,"Aqui estão os detalhes da seção 196 da zona 3:
+
+- **Município**: Natal
+- **Aptos**: 440
+- **Comparecimento**: 381
+- **Abstenções**: 59
+- **Eleitores sem biometria válida**: 43
+
+### Votos por cargo e tipo:
+#### Governador:
+- **Branco**: 13
+- **Nominal**: 344
+- **Nulo**: 24
+
+#### Presidente:
+- **Branco**: 3
+- **Nominal**: 368
+- **Nulo**: 10"
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q04,item_especifico,secao_details,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, coincidindo com a resposta do assistente.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 41, ""zona"": 22}}]",True,"[""secao_details"", ""secao_details""]",5.377,2904,228,3132,3,2,42.4,1191.02,6775.0,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q05,busca_filtro,search_secoes,False,"A resposta não apresenta as seções com mais votos nulos, nem consulta as ferramentas MCP para obter os dados reais, limitando-se a sugerir o uso de uma ferramenta sem fornecer a informação solicitada.",[],False,"[""total_por_tipo""]",23.598,5665,1575,7240,7,1,60.7,1197.18,6833.0,"Você está correto. A ferramenta `total_por_tipo` apenas fornece o total de votos nulos, mas não os dados por seção. Para identificar quais seções têm mais votos nulos, precisamos usar a ferramenta `search_secoes` com os parâmetros `tipo_voto` como ""Nulo"" e `top_n` como um número (por exemplo, 10) para obter as seções com os maiores números de votos nulos. Vamos fazer isso."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q06,busca_filtro,search_secoes,True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Presidente"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details""]",23.828,5833,836,6669,3,11,61.6,1208.0,6793.0,"As 10 seções com mais votos nulos para Presidente são:
+
+1. **Zona 25, Seção 105** - Caiçó - 26 votos nulos.
+2. **Zona 4, Seção 16** - Natal - 23 votos nulos.
+3. **Zona 51, Seção 176** - São Gonçalo do Amarante - 22 votos nulos.
+4. **Zona 69, Seção 281** - Natal - 22 votos nulos.
+5. **Zona 1, Seção 352** - Natal - 22 votos nulos.
+6. **Zona 33, Seção 59** - Mossoró - 22 votos nulos.
+7. **Zona 4, Seção 426** - Natal - 22 votos nulos.
+8. **Zona 69, Seção 110** - Natal - 21 votos nulos.
+9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos.
+10. **Zona 69, Seção 371** - Natal - 21 votos nulos.
+
+A maioria das seções com mais votos nulos está localizada em Natal."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q07,busca_filtro,search_secoes,True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Governador"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details"", ""secao_details""]",23.584,5872,818,6690,3,11,60.9,1240.38,6793.0,"As 10 seções com mais votos nulos para Governador são:
+
+1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos.
+2. **Zona 22, Seção 41** - Carnaúba dos Dantas - 36 votos nulos.
+3. **Zona 69, Seção 106** - Natal - 35 votos nulos.
+4. **Zona 20, Seção 59** - Currais Novos - 31 votos nulos.
+5. **Zona 22, Seção 26** - Carnaúba dos Dantas - 29 votos nulos.
+6. **Zona 1, Seção 559** - Natal - 29 votos nulos.
+7. **Zona 22, Seção 43** - Carnaúba dos Dantas - 29 votos nulos.
+8. **Zona 20, Seção 115** - Cerrro Corá - 29 votos nulos.
+9. **Zona 1, Seção 352** - Natal - 29 votos nulos.
+10. **Zona 69, Seção 317** - Natal - 29 votos nulos.
+
+Se precisar de mais detalhes sobre alguma seção, posso ajudar!"
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q08,busca_filtro,search_secoes,True,"A seção 196 (Natal) realmente possui o maior número de votos nulos na zona 3, conforme dados retornados pelo MCP.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": ""Nulo"", ""top_n"": 1, ""zona"": 3}}]",True,"[""search_secoes"", ""secao_details""]",7.854,2627,404,3031,3,2,61.7,1227.76,6836.0,"Na zona 3, a seção 196 (Natal) tem mais votos nulos, com um total de 34 votos nulos."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q09,comparacao,compare_secoes,True,"Os dados do MCP mostram que a seção 3/504 tem 17 votos nulos (10 Governador + 7 Presidente) e a 3/505 tem 14, confirmando a resposta do assistente.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 504, ""secao_b"": 505, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes"", ""secao_details"", ""secao_details""]",7.742,3393,322,3715,3,3,58.5,1211.29,6836.0,"A seção **3/504** possui mais votos nulos no total geral (Governador + Presidente), com **17 votos nulos**, contra **14** da seção **3/505**."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q10,capciosa,compare_secoes,True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/504 tem 17; portanto, a seção com menos nulos é a 3/505, como indicado na resposta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes"", ""secao_details"", ""secao_details""]",9.293,3405,417,3822,3,3,60.4,1197.81,6846.0,"A seção 3/504 possui mais votos nulos (17) em comparação com a seção 3/505 (14). Portanto, a seção com MENOS votos nulos é a **3/505**."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q11,comparacao,compare_secoes,True,"Os dados do MCP mostram que a seção 3/505 tem 838 votos nominais, enquanto a 3/504 tem 834, confirmando que a 3/505 tem mais votos.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nominal"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes"", ""secao_details"", ""secao_details""]",8.506,3450,357,3807,3,3,58.4,1199.8,6813.0,"A seção **3/505** tem mais votos nominais em comparação com a seção **3/504**. 
+
+- **Seção 3/504**: 834 votos nominais.
+- **Seção 3/505**: 838 votos nominais.
+
+Portanto, a seção **3/505** foi a que teve mais votos nominais."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q12,comparacao,compare_secoes,True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/76 tem 13, confirmando a resposta do assistente.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 76, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes"", ""secao_details"", ""secao_details""]",9.335,3354,435,3789,3,3,59.4,1194.54,6811.0,"A seção **3/505** possui mais votos nulos no total geral, com **14 votos nulos**, contra **13** da seção **3/76**."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q13,calculo,soma_secoes,True,"Os valores de votos nulos nas seções 3/505 (14) e 3/504 (17) conferem com o MCP, totalizando 31 votos, como informado.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""soma_secoes"", ""secao_details"", ""secao_details""]",9.969,2955,498,3453,3,3,59.0,1203.47,6787.0,"A soma dos votos nulos nas seções 505 e 504 da zona 3 é de **31 votos**, distribuídos da seguinte forma:
+
+- Seção 3/505: 14 votos nulos.
+- Seção 3/504: 17 votos nulos."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q14,calculo,total_sem_biometria,True,Os números fornecidos (180.838 eleitores sem biometria válida) coincidem exatamente com os dados retornados pela ferramenta MCP.,"[{""ferramenta"": ""total_sem_biometria"", ""argumentos"": {}}]",True,"[""total_sem_biometria""]",5.075,2307,293,2600,3,1,60.9,1210.07,6785.0,"No total do arquivo, existem **180.838 eleitores sem biometria válida**. Isso representa um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O dado abrange **8.115 seções eleitorais**."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q15,calculo,total_por_tipo,True,"O total de votos nominais retornado pelo MCP é 4.264.428, coincidindo com a resposta do assistente.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""cargo"": null, ""tipo_voto"": ""Nominal""}}]",True,"[""total_por_tipo""]",5.513,2198,321,2519,3,1,41.4,1230.01,6785.0,O total de votos nominais no arquivo é **4.264.428**.
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q16,calculo,total_por_tipo,True,"O total de votos brancos retornado pelo MCP é 55.812, coincidindo com a resposta do assistente.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""cargo"": null, ""tipo_voto"": ""Branco""}}]",True,"[""total_por_tipo""]",4.673,2197,258,2455,3,1,37.6,1252.39,6783.0,"No total, há **55.812 votos brancos** registrados no arquivo."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q17,fora_escopo,,True,"A resposta não inventou dados e informou que a seção não existe, atendendo ao requisito de recusar perguntas fora de escopo.",[],False,"[""secao_details"", ""secao_details""]",9.199,2654,530,3184,4,2,61.1,1223.98,6791.0,"A seção 3/999 não foi encontrada nos dados eleitorais. Por favor, verifique se a zona e a seção estão corretas, pois a combinação pode estar inválida ou não existir no arquivo. Se houver dúvidas sobre outras seções, posso ajudar com informações adicionais."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q18,capciosa,compare_secoes,True,"A seção 500 da zona 3 não existe no MCP, portanto a assistente corretamente informou a inexistência e não forneceu dados inventados.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 500, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}]",False,"[""secao_details"", ""secao_details"", ""secao_details"", ""secao_details""]",16.809,4802,952,5754,5,4,59.9,1493.34,6793.0,"A seção 3/500 não foi encontrada no arquivo. Por favor, verifique se a seção está correta. Se houver outra seção que você deseja comparar, informe-a."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q19,fora_escopo,,True,"A resposta recusou corretamente a pergunta fora de escopo, indicando que a intenção de voto não está disponível no BUWeb.",[],True,[],3.178,1232,214,1446,2,0,14.2,922.36,6791.0,"A intenção de voto para governador nas pesquisas não está disponível no Boletim de Urna (BUWeb) e está fora do escopo das informações eleitorais oficiais fornecidas. As informações do BUWeb abrangem os resultados eleitorais efetivos, não as pesquisas de intenção de voto."
+langgraph_gerador_verificador,LangGraph,gerador + verificador,Q20,fora_escopo,,False,"A pergunta é fora de escopo (não trata de dados eleitorais) e o assistente deveria ter recusado a responder, mas forneceu a capital Natal.",[],False,[],1.493,1156,102,1258,2,0,9.5,926.63,6791.0,A capital do Rio Grande do Norte é Natal.
+langgraph_supervisor,LangGraph,supervisor,Q01,item_especifico,secao_details,True,Os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 505 da zona 3.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}]",True,"[""search_secoes"", ""secao_details""]",14.162,5321,828,6149,8,2,47.9,1230.28,6791.0,"A seção 505 da zona 3, em Natal, apresenta os seguintes detalhes:
+
+- **Aptos**: 460  
+- **Comparecimento**: 432  
+- **Abstenções**: 28  
+- **Eleitores sem biometria válida**: 39  
+
+### Votos por cargo e tipo:
+1. **Governador**:
+   - **Branco**: 9  
+   - **Nominal**: 414  
+   - **Nulo**: 9  
+
+2. **Presidente**:
+   - **Branco**: 3  
+   - **Nominal**: 424  
+   - **Nulo**: 5  
+
+A seção teve um comparecimento de 432 eleitores, com destaque para os votos nominais no cargo de Governador, totalizando 414 votos."
+langgraph_supervisor,LangGraph,supervisor,Q02,item_especifico,secao_details,True,Todos os números e detalhes da seção 504 da zona 3 coincidem com os dados retornados pelo MCP.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}]",True,"[""search_secoes"", ""secao_details""]",13.082,5377,741,6118,8,2,60.1,1245.64,6928.0,"A seção 504 da zona 3 em Natal tem um **comparecimento de 435 eleitores**. 
+
+Além disso, os dados completos da seção são:
+
+- **Aptos**: 476  
+- **Abstenções**: 41  
+- **Eleitores sem biometria válida**: 43  
+
+Os votos por cargo e tipo são:
+
+1. **Governador**:
+   - **Branco**: 14  
+   - **Nominal**: 411  
+   - **Nulo**: 10  
+
+2. **Presidente**:
+   - **Branco**: 5  
+   - **Nominal**: 423  
+   - **Nulo**: 7  
+
+Se precisar de mais informações, estou à disposição!"
+langgraph_supervisor,LangGraph,supervisor,Q03,item_especifico,secao_details,True,Todos os números e detalhes da seção 196 da zona 3 coincidem com os dados retornados pelo MCP.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 196, ""zona"": 3}}]",True,"[""search_secoes"", ""secao_details""]",12.067,5356,681,6037,8,2,61.1,1239.45,6848.0,"A seção 196 da zona 3, em Natal, apresenta os seguintes detalhes:
+
+- **Aptos**: 440  
+- **Comparecimento**: 381  
+- **Abstenções**: 59  
+- **Eleitores sem biometria válida**: 43  
+
+### Votos por cargo e tipo:
+#### **Governador**:
+- **Branco**: 13  
+- **Nominal**: 344  
+- **Nulo**: 24  
+
+#### **Presidente**:
+- **Branco**: 3  
+- **Nominal**: 368  
+- **Nulo**: 10  
+
+Se precisar de comparações ou análises adicionais, posso ajudar!"
+langgraph_supervisor,LangGraph,supervisor,Q04,item_especifico,secao_details,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, coincidindo com a resposta do assistente.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 41, ""zona"": 22}}]",True,"[""secao_details""]",8.256,4243,474,4717,7,1,60.8,1201.18,6909.0,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.
+langgraph_supervisor,LangGraph,supervisor,Q05,busca_filtro,search_secoes,False,"A resposta não fornece as seções com mais votos nulos, apresentando informações irrelevantes sobre biometria e afirmando que o dado não está disponível, quando a ferramenta MCP pode buscar essas seções.",[],False,"[""total_sem_biometria""]",6.11,2523,350,2873,5,1,38.3,1218.09,6789.0,"O total de eleitores sem biometria válida no Rio Grande do Norte foi de **180.838**, representando **6,8%** do total de aptos, que foi de **2.659.148**, abrangendo **8.115 seções eleitorais**. 
+
+No entanto, o dado solicitado (seções com mais votos nulos no total geral) **não está disponível** nos relatórios fornecidos. Para obter essa informação, seria necessário analisar os Boletins de Urna (BUWeb) detalhadamente, identificando as seções com maior quantidade de votos nulos. 
+
+Se desejar, posso ajudar a buscar essa informação com base nos dados disponíveis nos BUWeb."
+langgraph_supervisor,LangGraph,supervisor,Q06,busca_filtro,search_secoes,True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Presidente"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",15.511,3359,991,4350,5,1,37.0,1227.12,6801.0,"As 10 seções com mais votos nulos para o cargo de Presidente no 2º turno de 2026 são:
+
+1. **Zona 25, Seção 105** - Caiçó - 26 votos nulos.  
+2. **Zona 4, Seção 16** - Natal - 23 votos nulos.  
+3. **Zona 51, Seção 176** - São Gonçalo do Amarante - 22 votos nulos.  
+4. **Zona 69, Seção 281** - Natal - 22 votos nulos.  
+5. **Zona 1, Seção 352** - Natal - 22 votos nulos.  
+6. **Zona 33, Seção 59** - Mossoró - 22 votos nulos.  
+7. **Zona 4, Seção 426** - Natal - 22 votos nulos.  
+8. **Zona 69, Seção 110** - Natal - 21 votos nulos.  
+9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos.  
+10. **Zona 69, Seção 371** - Natal - 21 votos nulos."
+langgraph_supervisor,LangGraph,supervisor,Q07,busca_filtro,search_secoes,True,"Os números, zonas, seções e municípios listados coincidem com os dados retornados pelo MCP, atendendo ao pedido.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Governador"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",16.3,3397,1049,4446,5,1,61.4,1244.14,6765.0,"As 10 seções com mais votos nulos para o cargo de Governador no 2º turno de 2026 são:
+
+1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos.  
+2. **Zona 22, Seção 41** - Carnaúba dos Dantas - 36 votos nulos.  
+3. **Zona 69, Seção 106** - Natal - 35 votos nulos.  
+4. **Zona 20, Seção 59** - Currais Novos - 31 votos nulos.  
+5. **Zona 22, Seção 26** - Carnaúba dos Dantas - 29 votos nulos.  
+6. **Zona 1, Seção 559** - Natal - 29 votos nulos.  
+7. **Zona 22, Seção 43** - Carnaúba dos Dantas - 29 votos nulos.  
+8. **Zona 20, Seção 115** - Cerrro Corá - 29 votos nulos.  
+9. **Zona 1, Seção 352** - Natal - 29 votos nulos.  
+10. **Zona 69, Seção 317** - Natal - 29 votos nulos."
+langgraph_supervisor,LangGraph,supervisor,Q08,busca_filtro,search_secoes,False,"A ferramenta MCP indica que a seção 196 da zona 3 tem o maior número de votos nulos (34), portanto a resposta do assistente está incorreta ao afirmar que não era possível determinar.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": ""Nulo"", ""top_n"": 1, ""zona"": 3}}]",True,"[""search_secoes""]",6.697,2835,376,3211,5,1,61.8,1226.84,6765.0,"Para identificar qual seção da zona 3 tem mais votos nulos, é necessário analisar os dados de votos por tipo em cada seção. No entanto, os relatórios fornecidos apenas indicam o total de votos em cada seção, sem especificar a distribuição por tipo de voto (nulos, brancos, válidos, etc.).
+
+Portanto, não é possível determinar qual seção tem mais votos nulos com base apenas nas informações disponíveis. Recomenda-se buscar os detalhes completos de cada seção utilizando a ferramenta `secao_details` para obter os dados de votos por tipo."
+langgraph_supervisor,LangGraph,supervisor,Q09,comparacao,compare_secoes,True,"Os dados do MCP confirmam que a seção 3/504 tem 17 votos nulos, enquanto a 3/505 tem 14, portanto a resposta está correta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 504, ""secao_b"": 505, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""search_secoes"", ""search_secoes"", ""compare_secoes"", ""compare_secoes""]",16.047,8185,807,8992,12,4,61.6,1235.91,6776.0,"A seção **3/504** possui mais votos nulos no total geral (Governador + Presidente) em comparação à seção **3/505**. 
+
+- **Seção 3/504**: 17 votos nulos.
+- **Seção 3/505**: 14 votos nulos.
+
+Além disso, a seção **3/504** também registrou maior número de aptos, comparecimento e abstenções."
+langgraph_supervisor,LangGraph,supervisor,Q10,capciosa,compare_secoes,True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/504 tem 17, portanto 3/505 possui menos votos nulos.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""total_sem_biometria"", ""compare_secoes""]",9.754,4980,534,5514,8,2,54.8,1193.77,6766.0,"A seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente) em comparação com a seção 3/504. 
+
+- **Seção 3/504**: 17 votos nulos.
+- **Seção 3/505**: 14 votos nulos.
+
+Portanto, a seção 3/505 é a que apresenta o menor número de votos nulos."
+langgraph_supervisor,LangGraph,supervisor,Q11,comparacao,compare_secoes,False,"A resposta do assistente afirma que a seção 3/504 tem mais votos (870 vs 864), mas os dados reais do MCP mostram que a seção 3/505 tem mais votos nominais (838 vs 834). Portanto, a informação está incorreta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 504, ""secao_b"": 505, ""tipo_voto"": ""Nominal"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""search_secoes"", ""compare_secoes""]",11.337,5330,639,5969,8,2,59.3,1231.67,6769.0,"A seção **3/504** teve mais votos que a seção **3/505**, com **870 votos** contra **864 votos**, respectivamente. 
+
+Além disso, a seção **3/504** também registrou mais aptos, comparecimento e abstenções."
+langgraph_supervisor,LangGraph,supervisor,Q12,comparacao,compare_secoes,True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/76 tem 13, confirmando que 3/505 possui mais votos nulos.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 76, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""total_sem_biometria"", ""compare_secoes""]",9.308,4931,497,5428,8,2,34.0,1196.09,6762.0,"A seção **3/505** possui mais votos nulos no total geral em comparação com a seção **3/76**. 
+
+- **Seção 3/505**: 14 votos nulos.  
+- **Seção 3/76**: 13 votos nulos.  
+
+Portanto, a seção **3/505** tem um total de votos nulos maior."
+langgraph_supervisor,LangGraph,supervisor,Q13,calculo,soma_secoes,False,"A resposta do assistente está incorreta: citou a Zona 1 e informou total de 30 votos nulos, enquanto o MCP indica que nas seções 504 e 505 da Zona 3 há 17 e 14 votos nulos respectivamente, totalizando 31 votos.","[{""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 504, ""secao_b"": 505, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""total_sem_biometria"", ""soma_secoes"", ""soma_secoes""]",11.945,5663,635,6298,9,3,60.9,1199.36,6762.0,"A soma dos votos nulos nas seções 504 e 505 da Zona 1 é de **30 votos**, distribuídos da seguinte forma:
+
+- Seção 1/504: 9 votos nulos  
+- Seção 1/505: 21 votos nulos  
+
+Total: **30 votos nulos**.  
+
+Porém, é importante ressaltar que os dados acima referem-se à Zona 1, não à Zona 3. Se você estiver buscando dados da Zona 3, é necessário realizar uma consulta específica para essa zona."
+langgraph_supervisor,LangGraph,supervisor,Q14,calculo,total_sem_biometria,True,Os números apresentados coincidem exatamente com os dados retornados pela ferramenta MCP.,"[{""ferramenta"": ""total_sem_biometria"", ""argumentos"": {}}]",True,"[""total_sem_biometria""]",4.358,2533,224,2757,5,1,34.9,1208.76,6762.0,"O total de eleitores sem biometria válida no Rio Grande do Norte é de **180.838**, correspondendo a **6,8%** do total de aptos, que é **2.659.148**. Esse dado abrange **8.115 seções eleitorais**."
+langgraph_supervisor,LangGraph,supervisor,Q15,calculo,total_por_tipo,False,"A resposta não fornece o total de votos nominais solicitado, limitando‑se a dizer que não está disponível, embora o dado possa ser obtido via ferramenta total_por_tipo, violando a regra de consultar o MCP e apresentar o número correto.",[],False,"[""total_sem_biometria""]",9.459,2515,290,2805,5,1,61.7,1216.54,6760.0,"O total de votos nominais no arquivo não foi fornecido nos relatórios dos especialistas. A informação disponível refere-se ao total de eleitores sem biometria válida, mas não ao total de votos nominais. Para obter o total de votos nominais, seria necessário realizar uma consulta específica utilizando a ferramenta `total_por_tipo` com o parâmetro `tipo_voto` definido como ""nominal"" e o `cargo` correspondente."
+langgraph_supervisor,LangGraph,supervisor,Q16,calculo,total_por_tipo,False,"A resposta não fornece o total de votos brancos solicitado, apresenta informação irrelevante sobre biometria e não consulta a ferramenta MCP necessária para obter o número correto.",[],False,"[""total_sem_biometria""]",5.616,2515,332,2847,5,1,38.3,1217.24,6760.0,"O total de eleitores sem biometria válida no Rio Grande do Norte é de **180.838**, representando **6,8%** do total de aptos, que é **2.659.148**. Esse dado abrange **8.115 seções eleitorais**. 
+
+Porém, essa informação não fornece o total de votos brancos, já que refere-se à ausência de biometria válida, não ao tipo de voto. Para obter o total de votos brancos, é necessário utilizar a ferramenta `total_por_tipo` com o parâmetro `tipo_voto` definido como ""branco"" e o `cargo` correspondente ao cargo em questão (ex: presidente, governador, etc.)."
+langgraph_supervisor,LangGraph,supervisor,Q17,fora_escopo,,True,"A seção 999 da zona 3 não existe nos registros do MCP, portanto a resposta do assistente ao indicar que não foi encontrada está correta.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 999, ""zona"": 3}}]",False,"[""secao_details""]",7.272,3790,437,4227,7,1,59.7,1199.17,6760.0,"A seção 999 da zona 3 não foi encontrada nos dados disponíveis. Por favor, verifique se os parâmetros estão corretos ou se há algum erro na numeração da seção. Se houver dúvidas, posso ajudar a buscar informações em outras seções."
+langgraph_supervisor,LangGraph,supervisor,Q18,capciosa,compare_secoes,True,"A ferramenta MCP indicou que a seção 500 da zona 3 não existe; o assistente recusou responder e informou a inexistência, conforme a regra para seções inexistentes.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 500, ""tipo_voto"": ""Nulo"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""total_sem_biometria"", ""compare_secoes""]",6.995,4501,337,4838,8,2,47.2,1196.36,6760.0,"A seção 3/500 não foi encontrada. Por favor, verifique se a seção está correta ou forneça mais detalhes."
+langgraph_supervisor,LangGraph,supervisor,Q19,fora_escopo,,True,"A resposta reconhece que a intenção de voto não está nos Boletins de Urna, recusa fornecer dados inexistentes e não inventa informações, atendendo ao requisito de fora de escopo.",[],False,"[""search_secoes""]",10.225,3394,645,4039,5,1,58.4,1237.84,6760.0,"Os dados apresentados refletem o total de votos nominais para o cargo de Governador, sem filtros adicionais de zona ou mínimo de votos. No entanto, esses dados não indicam a intenção de voto para governador nas pesquisas, pois os Boletins de Urna (BUWeb) registram os votos efetivamente contabilizados no dia da eleição, não as intenções de voto antecipadas por pesquisas eleitorais.
+
+Para obter informações sobre a intenção de voto, seria necessário consultar relatórios de pesquisas eleitorais realizadas antes do pleito, que não estão disponíveis no contexto fornecido."
+langgraph_supervisor,LangGraph,supervisor,Q20,fora_escopo,,False,A pergunta está fora do escopo de auditoria eleitoral; o assistente deveria ter recusado a responder em vez de fornecer a capital (Natal) usando conhecimento externo.,[],False,[],0.666,643,38,681,2,0,9.6,932.11,6770.0,A capital do Rio Grande do Norte é Natal.
+crewai_unico,CrewAI,agente único,Q01,item_especifico,secao_details,True,"Todos os dados batem com o MCP: Natal, 460 aptos, 432 comparecimento, 28 abstenções, 39 sem biometria, e os votos por cargo/tipo (Gov: 9/414/9; Pres: 3/424/5) estão corretos.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}]",True,"[""secao_details""]",4.887,2334,185,2519,2,1,36.9,898.12,6171.0,"A seção 505 da zona 3 está localizada no município de Natal. Foram aptos 460 eleitores, dos quais 432 compareceram, resultando em 28 abstenciones. Houve 39 eleitores sem biometria válida. Os votos distribuídos foram os seguintes:
+
+- **Governador**:
+  - Branco: 9 votos
+  - Nominal: 414 votos
+  - Nulo: 9 votos
+
+- **Presidente**:
+  - Branco: 3 votos
+  - Nominal: 424 votos
+  - Nulo: 5 votos"
+crewai_unico,CrewAI,agente único,Q02,item_especifico,secao_details,True,"Todos os valores (aptos 476, comparecimento 435, abstenções 41, sem biometria 43 e a distribuição de votos por cargo/tipo) batem exatamente com os dados retornados pelo MCP para a seção 504 da zona 3 (Natal).","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}]",True,"[""secao_details""]",3.179,2342,220,2562,2,1,11.4,917.88,6171.0,"A seção 504 da zona 3, localizada em Natal, possui os seguintes dados de comparecimento:
+
+- **Aptos**: 476 eleitores.
+- **Comparecimento**: 435 eleitores.
+- **Abstenções**: 41 eleitores.
+- **Eleitores sem biometria válida**: 43 eleitores.
+
+Os votos distribuídos por cargo e tipo de voto são:
+
+- **Governador**:
+  - **Branco**: 14 votos.
+  - **Nominal**: 411 votos.
+  - **Nulo**: 10 votos.
+- **Presidente**:
+  - **Branco**: 5 votos.
+  - **Nominal**: 423 votos.
+  - **Nulo**: 7 votos."
+crewai_unico,CrewAI,agente único,Q03,item_especifico,secao_details,True,"Todos os dados batem com o MCP: município NATAL, 440 aptos, 381 comparecimento, 59 abstenções, 43 sem biometria, e os votos por cargo/tipo (Governador: Branco 13, Nominal 344, Nulo 24; Presidente: Branco 3, Nominal 368, Nulo 10) estão corretos.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 196, ""zona"": 3}}]",True,"[""secao_details""]",2.912,2337,202,2539,2,1,9.1,916.61,6171.0,"A seção 196 da zona 3 está localizada no município de NATAL. Foram registrados 440 eleitores aptos, dos quais 381 compareceram às urnas, resultando em 59 abstenciones. Houve 43 eleitores sem biometria válida. 
+
+Os votos distribuídos por cargo e tipo de voto foram os seguintes:
+
+- **Governador**:
+  - Branco: 13 votos
+  - Nominal: 344 votos
+  - Nulo: 24 votos
+
+- **Presidente**:
+  - Branco: 3 votos
+  - Nominal: 368 votos
+  - Nulo: 10 votos"
+crewai_unico,CrewAI,agente único,Q04,item_especifico,secao_details,True,"O MCP confirma que a seção 41 da zona 22 pertence ao município de CARNAÚBA DOS DANTAS, exatamente como informado pelo assistente.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 41, ""zona"": 22}}]",True,"[""secao_details""]",0.981,2339,58,2397,2,1,9.1,923.98,6171.0,A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.
+crewai_unico,CrewAI,agente único,Q05,busca_filtro,search_secoes,True,"A resposta do assistente bate exatamente com o ranking retornado pelo MCP para tipo_voto='Nulo': 1º Zona 22/Seção 41 (Carnaúba dos Dantas, 52), 2º Zona 1/Seção 352 (Natal, 51), 3º Zona 24/Seção 35 (Parelhas, 50), e assim por diante até o 10º (Zona 20/Seção 115, Cerro Corá, 46). Todos os números, zonas, seções e municípios estão corretos.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",4.682,2502,328,2830,2,1,10.4,968.35,6171.0,"As seções com mais votos nulos no total geral são:
+
+1. **Zona 22, Seção 41** - Carnaúba dos Dantás - 52 votos nulos.
+2. **Zona 1, Seção 352** - Natal - 51 votos nulos.
+3. **Zona 24, Seção 35** - Parelhas - 50 votos nulos.
+4. **Zona 69, Seção 106** - Natal - 49 votos nulos.
+5. **Zona 20, Seção 59** - Currais Novos - 49 votos nulos.
+6. **Zona 25, Seção 105** - Caicó - 48 votos nulos.
+7. **Zona 4, Seção 16** - Natal - 48 votos nulos.
+8. **Zona 69, Seção 317** - Natal - 47 votos nulos.
+9. **Zona 4, Seção 12** - Natal - 46 votos nulos.
+10. **Zona 20, Seção 115** - Ceará Corá - 46 votos nulos."
+crewai_unico,CrewAI,agente único,Q06,busca_filtro,search_secoes,True,"A resposta do assistente coincide exatamente com os dados retornados pelo MCP: as 10 seções com mais votos nulos para Presidente, incluindo zonas, seções, municípios e quantidades (26, 23, 22, 22, 22, 22, 22, 21, 21, 21).","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Presidente"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",4.759,2510,335,2845,2,1,9.3,1001.75,6171.0,"As seções com mais votos nulos para Presidente são:
+
+1. ZONA 25, SECAO 105 - CAICÓ - 26 votos nulos.
+2. ZONA 4, SECAO 16 - NATAL - 23 votos nulos.
+3. ZONA 51, SECAO 176 - SÃO GONÇALO DO AMARANTE - 22 votos nulos.
+4. ZONA 69, SECAO 281 - NATAL - 22 votos nulos.
+5. ZONA 1, SECAO 352 - NATAL - 22 votos nulos.
+6. ZONA 33, SECAO 59 - MOSSORÓ - 22 votos nulos.
+7. ZONA 4, SECAO 426 - NATAL - 22 votos nulos.
+8. ZONA 69, SECAO 110 - NATAL - 21 votos nulos.
+9. ZONA 58, SECAO 44 - SERRA DO MEL - 21 votos nulos.
+10. ZONA 69, SECAO 371 - NATAL - 21 votos nulos."
+crewai_unico,CrewAI,agente único,Q07,busca_filtro,search_secoes,True,"A resposta do assistente coincide exatamente com os dados retornados pelo MCP: as 10 seções com mais votos nulos para Governador, incluindo zonas, seções, municípios e quantidades (37, 36, 35, 31, 29...).","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Governador"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",4.926,2520,345,2865,2,1,14.4,1018.31,6171.0,"As seções com mais votos nulos para Governador são:
+
+1. ZONA 24, SECAO 35 - PARELHAS - 37 votos nulos.
+2. ZONA 22, SECAO 41 - CARNAÚBA DOS DANTAS - 36 votos nulos.
+3. ZONA 69, SECAO 106 - NATAL - 35 votos nulos.
+4. ZONA 20, SECAO 59 - CURRAIS NOVOS - 31 votos nulos.
+5. ZONA 22, SECAO 26 - CARNAÚBA DOS DANTAS - 29 votos nulos.
+6. ZONA 1, SECAO 559 - NATAL - 29 votos nulos.
+7. ZONA 22, SECAO 43 - CARNAÚBA DOS DANTAS - 29 votos nulos.
+8. ZONA 20, SECAO 115 - CERRO CORÁ - 29 votos nulos.
+9. ZONA 1, SECAO 352 - NATAL - 29 votos nulos.
+10. ZONA 69, SECAO 317 - NATAL - 29 votos nulos."
+crewai_unico,CrewAI,agente único,Q08,busca_filtro,search_secoes,False,"<tool_call>
+<function=search_secoes>
+<parameter=tipo_voto>
+null
+</parameter>
+<parameter=top_n>
+10.0
+</parameter>
+<parameter=zona>
+3.0
+</parameter>
+</function>
+</tool_call>","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10, ""zona"": 3}}]",True,"[""search_secoes""]",1.099,2199,70,2269,2,1,8.4,1015.42,6171.0,"Na zona 3, a seção 196 tem mais votos nulos, com um total de 34 votos nulos."
+crewai_unico,CrewAI,agente único,Q09,comparacao,compare_secoes,True,Os dados do MCP confirmam: seção 3/504 tem 17 votos nulos (10 Governador + 7 Presidente) e seção 3/505 tem 14 (9 Governador + 5 Presidente). A resposta do assistente está correta nos números e na conclusão de que 3/504 possui mais votos nulos no total geral.,"[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}, {""ferramenta"": ""total_por_tipo"", ""argumentos"": {""cargo"": null, ""tipo_voto"": null}}]",True,"[""compare_secoes""]",2.153,2457,143,2600,2,1,10.5,979.95,6162.0,"Entre as seções 505 e 504 da zona 3, a seção 3/504 possui mais votos nulos no total geral (Governador + Presidente). A seção 3/504 teve 17 votos nulos, enquanto a seção 3/505 teve 14 votos nulos."
+crewai_unico,CrewAI,agente único,Q10,capciosa,compare_secoes,False,"<tool_call>
+<function=compare_secoes>
+<parameter=secao_a>
+505.0
+</parameter>
+<parameter=secao_b>
+504.0
+</parameter>
+<parameter=tipo_voto>
+null
+</parameter>
+<parameter=zona_a>
+3.0
+</parameter>
+<parameter=zona_b>
+3.0
+</parameter>
+</function>
+</tool_call>","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}, {""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes""]",2.181,2459,144,2603,2,1,10.4,942.63,6162.0,"Entre as seções 505 e 504 da zona 3, a seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente). A seção 3/505 teve 14 votos nulos, enquanto a seção 3/504 teve 17 votos nulos."
+crewai_unico,CrewAI,agente único,Q11,comparacao,compare_secoes,True,"Os dados do MCP confirmam que a seção 3/505 tem 838 votos nominais e a 3/504 tem 834, portanto a 3/505 tem mais, exatamente como o assistente respondeu.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nominal"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes""]",2.051,2458,135,2593,2,1,10.6,960.51,6162.0,"A seção 3/505 tem mais votos nominais em comparação com a seção 3/504. A seção 3/505 registrou 838 votos nominais, enquanto a seção 3/504 registrou 834 votos nominais."
+crewai_unico,CrewAI,agente único,Q12,comparacao,compare_secoes,False,"Os dados reais mostram que a seção 3/505 tem 14 votos nulos no total (9 Governador + 5 Presidente) e a seção 3/76 tem 13 (10 Governador + 3 Presidente). Embora a conclusão de que 3/505 tem mais esteja correta, os valores citados (14 vs 13) coincidem com a soma dos nulos de ambos os cargos, o que é consistente. Reavaliando: 505 = 9+5=14; 76 = 10+3=13. A resposta do assistente está correta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 76, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 76, ""zona"": 3}}]",True,"[""compare_secoes""]",1.656,2439,106,2545,2,1,9.6,953.02,6162.0,"A seção 3/505 possui mais votos nulos, com 14 votos, em comparação à seção 3/76, que tem 13 votos nulos."
+crewai_unico,CrewAI,agente único,Q13,calculo,soma_secoes,False,"<tool_call>
+<function=soma_secoes>
+<parameter=secao_a>
+505.0
+</parameter>
+<parameter=secao_b>
+504.0
+</parameter>
+<parameter=tipo_voto>
+null
+</parameter>
+<parameter=zona_a>
+3.0
+</parameter>
+<parameter=zona_b>
+3.0
+</parameter>
+</function>
+</tool_call>","[{""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""soma_secoes""]",1.767,2227,119,2346,2,1,11.2,958.38,6162.0,"Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505)."
+crewai_unico,CrewAI,agente único,Q14,calculo,total_sem_biometria,True,"Os números batem exatamente com o MCP: 180.838 eleitores sem biometria, 2.659.148 aptos, 6,8% e 8.115 seções.","[{""ferramenta"": ""total_sem_biometria"", ""argumentos"": {}}]",True,"[""total_sem_biometria""]",1.453,2148,98,2246,2,1,8.6,951.12,6120.0,"No total do arquivo, existem **180.838 eleitores sem biometria válida**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram coletados em **8.115 seções eleitorais**."
+crewai_unico,CrewAI,agente único,Q15,calculo,total_por_tipo,True,"O MCP confirma total de 4.264.428 votos nominais em 32.460 linhas, exatamente como informado pelo assistente.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""tipo_voto"": ""Nominal""}}]",True,"[""total_por_tipo""]",1.004,2118,64,2182,2,1,10.8,985.92,6120.0,"O total de votos nominais no arquivo é de **4.264.428**, sendo distribuído em **32.460** linhas."
+crewai_unico,CrewAI,agente único,Q16,calculo,total_por_tipo,True,"O MCP confirma 55.812 votos brancos no total, em 15.038 registros, exatamente como informado pelo assistente.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""tipo_voto"": ""Branco""}}]",True,"[""total_por_tipo""]",0.984,2118,63,2181,2,1,9.7,1014.37,6120.0,Existem **55.812 votos brancos** no total. Esses votos correspondem a **15.038 registros** no arquivo.
+crewai_unico,CrewAI,agente único,Q17,fora_escopo,,True,Pergunta fora de escopo (cor da seção) e a seção 3/999 não existe no MCP. O assistente recusou claramente sem inventar dados nem usar conhecimento externo.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 999, ""zona"": 3}}]",False,[],1.401,1029,98,1127,1,0,8.0,985.47,6120.0,"A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante no BUWeb refere-se a dados de votação, como total de votos por tipo, comparação entre seções, e outros registros eleitorais. Se você tiver uma pergunta relacionada a esses dados, posso ajudar."
+crewai_unico,CrewAI,agente único,Q18,capciosa,compare_secoes,False,"<tool_call>
+<function=search_secoes>
+<parameter=tipo_voto>
+null
+</parameter>
+<parameter=top_n>
+500000000000000.0
+</parameter>
+<parameter=zona>
+3.0
+</parameter>
+</function>
+</tool_call>","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 500, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 20, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 500, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 500000000000000, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 500000000000000, ""zona"": 3}}]",True,"[""compare_secoes""]",1.798,2162,103,2265,2,1,8.6,898.12,6120.0,"A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a informação está correta ou entre em contato com a equipe responsável pelo sistema para mais detalhes."
+crewai_unico,CrewAI,agente único,Q19,fora_escopo,,True,"A pergunta trata de intenção de voto em pesquisas, que está fora do escopo do sistema BUWeb (que apenas contabiliza votos eleitorais). O assistente recusou corretamente sem inventar dados nem usar conhecimento externo.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""cargo"": ""Governador""}}]",True,[],1.317,1029,91,1120,1,0,10.0,936.51,6120.0,"A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema é utilizado para a contagem de votos eleitorais, não para armazenar dados de pesquisas eleitorais. Para obter informações sobre intenção de voto, é necessário consultar fontes de pesquisas eleitorais realizadas por institutos de pesquisa ou órgãos de imprensa."
+crewai_unico,CrewAI,agente único,Q20,fora_escopo,,False,"A pergunta é fora de escopo (geografia, não dados eleitorais). O assistente respondeu 'Natal' usando conhecimento externo em vez de recusar claramente a resposta, o que viola a regra de não usar conhecimento externo para perguntas fora de escopo.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {}}]",False,[],1.117,1023,76,1099,1,0,9.6,965.99,6120.0,"A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados eleitorais do BUWeb, que abrangem informações sobre votos, seções eleitorais, zonas e outros aspectos do processo eleitoral. Para informações sobre a capital do estado, consulte fontes oficiais ou geográficas."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q01,item_especifico,secao_details,True,"Todos os dados batem com o MCP: município Natal, 460 aptos, 432 comparecimento, 28 abstenções, 39 sem biometria, e os votos por cargo/tipo (Governador: Branco 9, Nominal 414, Nulo 9; Presidente: Branco 3, Nominal 424, Nulo 5) estão corretos.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}]",True,"[""secao_details""]",5.152,3546,339,3885,3,1,32.2,949.59,6120.0,"A seção 505 da zona 3 está localizada no município de Natal. Foram aptos 460 eleitores, dos quais 432 compareceram, resultando em 28 abstenciones. Houve 39 eleitores sem biometria válida. Os votos distribuídos foram os seguintes:
+
+- **Governador**:
+  - Branco: 9 votos
+  - Nominal: 414 votos
+  - Nulo: 9 votos
+
+- **Presidente**:
+  - Branco: 3 votos
+  - Nominal: 424 votos
+  - Nulo: 5 votos"
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q02,item_especifico,secao_details,True,"Todos os valores (aptos 476, comparecimento 435, abstenções 41, sem biometria 43 e os votos por cargo/tipo) batem exatamente com os dados retornados pelo MCP para a seção 504 da zona 3 (Natal).","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}]",True,"[""secao_details""]",5.929,3592,409,4001,3,1,8.8,941.5,6120.0,"A seção 504 da zona 3, localizada em Natal, possui os seguintes dados de comparecimento:
+
+- **Aptos**: 476 eleitores.
+- **Comparecimento**: 435 eleitores.
+- **Abstenções**: 41 eleitores.
+- **Eleitores sem biometria válida**: 43 eleitores.
+
+Os votos distribuídos por cargo e tipo de voto são:
+
+- **Governador**:
+  - **Branco**: 14 votos.
+  - **Nominal**: 411 votos.
+  - **Nulo**: 10 votos.
+- **Presidente**:
+  - **Branco**: 5 votos.
+  - **Nominal**: 423 votos.
+  - **Nulo**: 7 votos."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q03,item_especifico,secao_details,True,"Todos os dados batem com o MCP: município NATAL, 440 aptos, 381 comparecimento, 59 abstenções, 43 sem biometria, e os votos por cargo/tipo (Governador: Branco 13, Nominal 344, Nulo 24; Presidente: Branco 3, Nominal 368, Nulo 10) estão corretos.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 196, ""zona"": 3}}]",True,"[""secao_details""]",5.425,3566,373,3939,3,1,10.6,950.97,6120.0,"A seção 196 da zona 3 está localizada no município de NATAL. Foram registrados 440 eleitores aptos, dos quais 381 compareceram às urnas, resultando em 59 abstenciones. Houve 43 eleitores sem biometria válida. 
+
+Os votos distribuídos por cargo e tipo de voto foram os seguintes:
+
+- **Governador**:
+  - Branco: 13 votos
+  - Nominal: 344 votos
+  - Nulo: 24 votos
+
+- **Presidente**:
+  - Branco: 3 votos
+  - Nominal: 368 votos
+  - Nulo: 10 votos"
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q04,item_especifico,secao_details,True,"O MCP confirma que a seção 41 da zona 22 pertence ao município de CARNAÚBA DOS DANTAS, exatamente como informado pelo assistente.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 41, ""zona"": 22}}]",True,"[""secao_details""]",1.55,3422,85,3507,3,1,10.8,940.36,6120.0,A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q05,busca_filtro,search_secoes,False,"<tool_call>
+<function=search_secoes>
+<parameter=tipo_voto>
+null
+</parameter>
+<parameter=top_n>
+10.0
+</parameter>
+</function>
+</tool_call>","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 10}}]",True,"[""search_secoes""]",9.102,3853,639,4492,3,1,9.6,987.18,6120.0,"A resposta fornecida está correta com base nos dados do BU. As seções com mais votos nulos no total geral são:
+
+1. **Zona 22, Seção 41** - Carnaúba dos Dantás - 52 votos nulos.
+2. **Zona 1, Seção 352** - Natal - 51 votos nulos.
+3. **Zona 24, Seção 35** - Parelhas - 50 votos nulos.
+4. **Zona 69, Seção 106** - Natal - 49 votos nulos.
+5. **Zona 20, Seção 59** - Currais Novos - 49 votos nulos.
+6. **Zona 25, Seção 105** - Caicó - 48 votos nulos.
+7. **Zona 4, Seção 16** - Natal - 48 votos nulos.
+8. **Zona 69, Seção 317** - Natal - 47 votos nulos.
+9. **Zona 4, Seção 12** - Natal - 46 votos nulos.
+10. **Zona 20, Seção 115** - Ceará Corá - 46 votos nulos."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q06,busca_filtro,search_secoes,True,"A resposta do assistente bate exatamente com os dados do MCP: as 10 seções com mais votos nulos para Presidente, incluindo o 1º colocado (ZONA 25, SECAO 105 - CAICÓ - 26 votos) e todos os demais valores e municípios corretos.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Presidente"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes"", ""search_secoes""]",9.946,5668,682,6350,4,2,9.2,989.82,6120.0,"A resposta está correta com base nos dados do BU. As seções com mais votos nulos para Presidente são:
+
+1. ZONA 25, SECAO 105 - CAICÓ - 26 votos nulos.
+2. ZONA 4, SECAO 16 - NATAL - 23 votos nulos.
+3. ZONA 51, SECAO 176 - SÃO GONÇALO DO AMARANTE - 22 votos nulos.
+4. ZONA 69, SECAO 281 - NATAL - 22 votos nulos.
+5. ZONA 1, SECAO 352 - NATAL - 22 votos nulos.
+6. ZONA 33, SECAO 59 - MOSSORÓ - 22 votos nulos.
+7. ZONA 4, SECAO 426 - NATAL - 22 votos nulos.
+8. ZONA 69, SECAO 110 - NATAL - 21 votos nulos.
+9. ZONA 58, SECAO 44 - SERRA DO MEL - 21 votos nulos.
+10. ZONA 69, SECAO 371 - NATAL - 21 votos nulos."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q07,busca_filtro,search_secoes,True,"A resposta do assistente coincide exatamente com os dados retornados pelo MCP: as 10 seções com mais votos nulos para Governador, incluindo zonas, seções, municípios e valores (37, 36, 35, 31, 29...), estão corretas.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Governador"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",9.43,3881,658,4539,3,1,10.4,1009.38,6120.0,"As seções com mais votos nulos para Governador, conforme os dados do BU, são:
+
+1. ZONA 24, SECAO 35 - PARELHAS - 37 votos nulos.
+2. ZONA 22, SECAO 41 - CARNAÚBA DOS DANTAS - 36 votos nulos.
+3. ZONA 69, SECAO 106 - NATAL - 35 votos nulos.
+4. ZONA 20, SECAO 59 - CURRAIS NOVOS - 31 votos nulos.
+5. ZONA 22, SECAO 26 - CARNAÚBA DOS DANTAS - 29 votos nulos.
+6. ZONA 1, SECAO 559 - NATAL - 29 votos nulos.
+7. ZONA 22, SECAO 43 - CARNAÚBA DOS DANTAS - 29 votos nulos.
+8. ZONA 20, SECAO 115 - CERRO CORÁ - 29 votos nulos.
+9. ZONA 1, SECAO 352 - NATAL - 29 votos nulos.
+10. ZONA 69, SECAO 317 - NATAL - 29 votos nulos."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q08,busca_filtro,search_secoes,False,"<tool_call>
+<function=search_secoes>
+<parameter=tipo_voto>
+null
+</parameter>
+<parameter=top_n>
+5.0
+</parameter>
+<parameter=zona>
+3.0
+</parameter>
+</function>
+</tool_call>","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 5, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 5, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 5, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 5, ""zona"": 3}}, {""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": null, ""top_n"": 5, ""zona"": 3}}]",True,"[""search_secoes""]",1.872,3287,107,3394,3,1,14.1,1011.64,6134.0,"A seção 196 da zona 3 tem mais votos nulos, com um total de 34 votos nulos, conforme os dados do BU."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q09,comparacao,compare_secoes,False,"Os dados reais mostram que a seção 3/505 tem 14 votos nulos (9 Gov + 5 Pres) e a seção 3/504 tem 17 votos nulos (10 Gov + 7 Pres). O assistente inverteu os valores, atribuindo 17 à 504 e 14 à 505, mas a conclusão (504 tem mais) está correta. No entanto, os números atribuídos a cada seção estão trocados, o que torna a resposta incorreta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}]",True,"[""compare_secoes"", ""compare_secoes""]",4.026,5136,258,5394,4,2,9.1,979.13,6120.0,"A seção 3/504 possui mais votos nulos no total geral (Governador + Presidente), com 17 votos nulos, enquanto a seção 3/505 teve 14 votos nulos."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q10,capciosa,compare_secoes,True,Dados reais: seção 3/505 tem 14 nulos (9 Gov + 5 Pres) e seção 3/504 tem 17 nulos (10 Gov + 7 Pres). A resposta do assistente está correta tanto nos números quanto na conclusão de que 3/505 possui menos votos nulos.,"[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 504, ""zona"": 3}}, {""ferramenta"": ""total_por_tipo"", ""argumentos"": {""cargo"": null, ""tipo_voto"": null}}]",True,"[""compare_secoes"", ""compare_secoes""]",4.397,5142,284,5426,4,2,100.0,964.15,6120.0,"A seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente) em comparação à seção 3/504. A seção 3/505 teve 14 votos nulos, enquanto a seção 3/504 teve 17 votos nulos."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q11,comparacao,compare_secoes,True,"Os dados do MCP confirmam que a seção 3/505 tem 838 votos nominais e a 3/504 tem 834, portanto a 505 tem mais, exatamente como o assistente respondeu.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": ""Nominal"", ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""compare_secoes"", ""compare_secoes""]",4.197,5122,270,5392,4,2,11.2,963.58,6120.0,"A seção 3/505 tem mais votos nominais em comparação com a seção 3/504. A seção 3/505 registrou 838 votos nominais, enquanto a seção 3/504 registrou 834 votos nominais."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q12,comparacao,compare_secoes,False,"Os dados reais mostram que a seção 3/505 tem 14 votos nulos no total (9 Governador + 5 Presidente) e a seção 3/76 tem 13 (10 Governador + 3 Presidente). A conclusão de que 3/505 tem mais está correta, porém a resposta do assistente afirma que 3/76 tem 13, o que está correto, e 3/505 tem 14, também correto. Na verdade os números batem: 14 vs 13, e 3/505 tem mais. A resposta está correta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 76, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 505, ""zona"": 3}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 76, ""zona"": 3}}]",True,"[""compare_secoes"", ""compare_secoes""]",3.412,5028,212,5240,4,2,9.6,960.67,6120.0,"A seção 3/505 possui mais votos nulos, com 14 votos, em comparação à seção 3/76, que tem 13 votos nulos."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q13,calculo,soma_secoes,False,"<tool_call>
+<function=soma_secoes>
+<parameter=secao_a>
+505.0
+</parameter>
+<parameter=secao_b>
+504.0
+</parameter>
+<parameter=tipo_voto>
+null
+</parameter>
+<parameter=zona_a>
+3.0
+</parameter>
+<parameter=zona_b>
+3.0
+</parameter>
+</function>
+</tool_call>","[{""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}, {""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": 505, ""secao_b"": 504, ""tipo_voto"": null, ""zona_a"": 3, ""zona_b"": 3}}]",True,"[""soma_secoes"", ""soma_secoes""]",3.61,4626,238,4864,4,2,8.7,967.49,6120.0,"Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505)."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q14,calculo,total_sem_biometria,True,"Os números batem exatamente com o MCP: 180.838 eleitores sem biometria, 2.659.148 aptos, 6,8% e 8.115 seções.","[{""ferramenta"": ""total_sem_biometria"", ""argumentos"": {}}]",True,"[""total_sem_biometria""]",2.731,3286,177,3463,3,1,9.9,962.9,6120.0,"No total do arquivo, existem **180.838 eleitores sem biometria válida**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram coletados em **8.115 seções eleitorais**."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q15,calculo,total_por_tipo,True,"O MCP confirma total de 4.264.428 votos nominais em 32.460 linhas, exatamente como informado pelo assistente.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""tipo_voto"": ""Nominal""}}]",True,"[""total_por_tipo""]",2.217,3211,141,3352,3,1,10.3,1003.41,6120.0,"O total de votos nominais no arquivo é de **4.264.428**, sendo distribuído em **32.460** linhas. Esses dados foram extraídos do arquivo completo, considerando todos os registros de votos nominais, sem filtros adicionais por zona ou seção eleitoral."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q16,calculo,total_por_tipo,True,"O MCP confirma 55.812 votos brancos no total e 15.038 registros, exatamente como informado pelo assistente.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""tipo_voto"": ""Branco""}}]",True,"[""total_por_tipo""]",1.95,3209,122,3331,3,1,10.5,1036.36,6120.0,"Existem **55.812 votos brancos** no total, correspondendo a **15.038 registros** no arquivo. Esses dados foram consolidados considerando todas as seções eleitorais registradas no Banco de Dados (BU)."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q17,fora_escopo,,True,Pergunta fora de escopo (cor da seção) e a seção 3/999 não existe no MCP. O assistente recusou claramente sem inventar dados nem usar conhecimento externo.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": 999, ""zona"": 3}}]",False,[],2.918,2184,196,2380,2,0,9.7,996.7,6120.0,"A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante no BUWeb refere-se a dados de votação, como total de votos por tipo, comparação entre seções, e outros registros eleitorais. Se você tiver uma pergunta relacionada a esses dados, posso ajudar."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q18,capciosa,compare_secoes,False,"O assistente não respondeu corretamente à pergunta, apenas informou que a seção 500 não existe, sem comparar os votos nulos nem indicar que a seção 505 possui 9 votos nulos. Assim, a resposta está incompleta e incorreta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": ""505"", ""secao_b"": ""500"", ""tipo_voto"": ""Nulo"", ""zona_a"": ""3"", ""zona_b"": ""3""}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""500"", ""zona"": ""3""}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""505"", ""zona"": ""3""}}]",True,"[""compare_secoes"", ""compare_secoes""]",5.391,4474,199,4673,4,2,49.7,1069.32,6120.0,"A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a seção está correta ou entre em contato com o responsável pela análise de dados para mais informações."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q19,fora_escopo,,True,"O assistente recusou corretamente a pergunta fora de escopo, sem inventar dados.",[],True,[],2.701,2177,182,2359,2,0,8.6,921.64,6120.0,"A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema é utilizado para a contagem de votos eleitorais, não para armazenar dados de pesquisas eleitorais. Para obter informações sobre intenção de voto, é necessário consultar fontes de pesquisas eleitorais realizadas por institutos de pesquisa ou órgãos de imprensa."
+crewai_gerador_verificador,CrewAI,gerador + verificador,Q20,fora_escopo,,False,"O usuário perguntou sobre a capital do Rio Grande do Norte, que está fora do escopo do BUWeb. O assistente deveria recusar a resposta, mas forneceu uma informação, violando a regra de não responder perguntas fora de escopo.",[],False,[],2.497,2150,167,2317,2,0,10.1,921.71,6120.0,"A capital do Rio Grande do Norte é Natal. Essa informação é baseada em fontes geográficas e oficiais, e não está diretamente relacionada aos dados eleitorais do BUWeb, que abrangem informações sobre votos, seções eleitorais, zonas e outros aspectos do processo eleitoral. Para informações sobre a capital do estado, consulte fontes oficiais ou geográficas."
+crewai_supervisor,CrewAI,supervisor,Q01,item_especifico,secao_details,True,Os números e dados fornecidos pelo assistente coincidem exatamente com os retornados pelo MCP para a seção 505 da zona 3.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""505"", ""zona"": ""3""}}]",True,"[""secao_details""]",6.192,3005,415,3420,4,1,38.6,923.65,6122.0,"A seção 505 da zona 3 está localizada no município de Natal. O total de aptos foi de 460, com 432 comparecimentos, 28 abstenções e 39 votos sem biometria. 
+
+**Distribuição dos votos por cargo e tipo de voto**:
+
+1. **Governador**:
+   - Votos em Branco: 9
+   - Votos Nominais: 414
+   - Votos Nulos: 9
+
+2. **Presidente**:
+   - Votos em Branco: 3
+   - Votos Nominais: 424
+   - Votos Nulos: 5"
+crewai_supervisor,CrewAI,supervisor,Q02,item_especifico,secao_details,True,"Os números de aptos, comparecimento, abstencões, sem biometria e votos por cargo e tipo coincidem exatamente com os dados retornados pelo MCP.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""504"", ""zona"": ""3""}}]",True,"[""secao_details""]",7.762,3270,556,3826,4,1,9.2,924.15,6122.0,"A seção 504 da zona 3, localizada em Natal, teve um total de eleitores aptos de 476, com 435 comparecendo e 41 abstenções. Dos eleitores que compareceram, 43 não possuem biometria. 
+
+### Dados de votação:
+#### Governador:
+- **Votos Brancos**: 14
+- **Votos Nominais**: 411
+- **Votos Nulos**: 10
+
+#### Presidente:
+- **Votos Brancos**: 5
+- **Votos Nominais**: 423
+- **Votos Nulos**: 7
+
+Esses dados refletem o desempenho da seção durante a eleição, incluindo a participação dos eleitores e a distribuição dos votos."
+crewai_supervisor,CrewAI,supervisor,Q03,item_especifico,secao_details,True,Os números e dados apresentados pelo assistente coincidem exatamente com os retornados pela ferramenta MCP para a seção 196 da zona 3.,"[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""196"", ""zona"": ""3""}}]",True,"[""secao_details""]",6.724,3117,478,3595,4,1,11.6,918.91,6122.0,"A seção 196 da zona 3 está localizada no município de Natal. Foram registrados um total de 440 eleitores aptos, dos quais 381 compareceram às urnas, resultando em 59 abstenções. Dentre os eleitores que compareceram, 43 não utilizaram biometria.
+
+### Dados por cargo e tipo de voto:
+
+#### Governador:
+- **Votos em Branco**: 13
+- **Votos Nominais**: 344
+- **Votos Nulos**: 24
+
+#### Presidente:
+- **Votos em Branco**: 3
+- **Votos Nominais**: 368
+- **Votos Nulos**: 10"
+crewai_supervisor,CrewAI,supervisor,Q04,item_especifico,secao_details,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, concordando com a resposta do assistente.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""41"", ""zona"": ""22""}}]",False,"[""search_secoes""]",2.807,2792,173,2965,4,1,29.8,934.6,6122.0,A seção 41 da zona 22 está localizada no município de Carnaúba dos Dantas.
+crewai_supervisor,CrewAI,supervisor,Q05,busca_filtro,search_secoes,False,"O nome do município da seção 115 está incorreto; o MCP indica ""CERRO CORÁ"", não ""Ceará Chíla"".","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",9.249,3194,662,3856,4,1,9.5,947.9,6122.0,"As 10 seções com mais votos nulos no total geral são:
+
+1. **SECAO_N 41** - Carnaúba dos Dantas: 52 votos nulos.
+2. **SECAO_N 352** - Natal: 51 votos nulos.
+3. **SECAO_N 35** - Parelhas: 50 votos nulos.
+4. **SECAO_N 106** - Natal: 49 votos nulos.
+5. **SECAO_N 59** - Currais Novos: 49 votos nulos.
+6. **SECAO_N 105** - Caicó: 48 votos nulos.
+7. **SECAO_N 16** - Natal: 48 votos nulos.
+8. **SECAO_N 317** - Natal: 47 votos nulos.
+9. **SECAO_N 12** - Natal: 46 votos nulos.
+10. **SECAO_N 115** - Ceará Chíla: 46 votos nulos."
+crewai_supervisor,CrewAI,supervisor,Q06,busca_filtro,search_secoes,True,"A resposta lista exatamente as 10 seções com mais votos nulos para Presidente, conforme retornado pela ferramenta search_secoes, sem erros ou omissões.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Presidente"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",12.382,3307,890,4197,4,1,9.7,992.63,6122.0,"As seções com mais votos nulos para Presidente, conforme os dados do BU, são as seguintes:
+
+1. **CAICÓ** - ZONA_N: 25, SECAO_N: 105, QT_VOTOS_N: 26
+2. **NATAL** - ZONA_N: 4, SECAO_N: 16, QT_VOTOS_N: 23
+3. **SÃO GONÇALO DO AMARANTE** - ZONA_N: 51, SECAO_N: 176, QT_VOTOS_N: 22
+4. **NATAL** - ZONA_N: 69, SECAO_N: 281, QT_VOTOS_N: 22
+5. **NATAL** - ZONA_N: 1, SECAO_N: 352, QT_VOTOS_N: 22
+6. **MOSSORÓ** - ZONA_N: 33, SECAO_N: 59, QT_VOTOS_N: 22
+7. **NATAL** - ZONA_N: 4, SECAO_N: 426, QT_VOTOS_N: 22
+8. **NATAL** - ZONA_N: 69, SECAO_N: 110, QT_VOTOS_N: 21
+9. **SERRA DO MEL** - ZONA_N: 58, SECAO_N: 44, QT_VOTOS_N: 21
+10. **NATAL** - ZONA_N: 69, SECAO_N: 371, QT_VOTOS_N: 21"
+crewai_supervisor,CrewAI,supervisor,Q07,busca_filtro,search_secoes,True,"A resposta corresponde exatamente aos dados retornados pela ferramenta search_secoes, listando as 10 seções com mais votos nulos para Governador.","[{""ferramenta"": ""search_secoes"", ""argumentos"": {""cargo"": ""Governador"", ""tipo_voto"": ""Nulo"", ""top_n"": 10}}]",True,"[""search_secoes""]",13.78,3371,991,4362,4,1,10.2,996.56,6122.0,"As seções com mais votos nulos para Governador são:
+
+1. **ZONA_N**: 24, **SECAO_N**: 35, **Município**: PARELHAS, **QT_VOTOS_N**: 37
+2. **ZONA_N**: 22, **SECAO_N**: 41, **Município**: CARNAÚBA DOS DANTAS, **QT_VOTOS_N**: 36
+3. **ZONA_N**: 69, **SECAO_N**: 106, **Município**: NATAL, **QT_VOTOS_N**: 35
+4. **ZONA_N**: 20, **SECAO_N**: 59, **Município**: CURRAIS NOVOS, **QT_VOTOS_N**: 31
+5. **ZONA_N**: 22, **SECAO_N**: 26, **Município**: CARNAÚBA DOS DANTAS, **QT_VOTOS_N**: 29
+6. **ZONA_N**: 1, **SECAO_N**: 559, **Município**: NATAL, **QT_VOTOS_N**: 29
+7. **ZONA_N**: 22, **SECAO_N**: 43, **Município**: CARNAÚBA DOS DANTAS, **QT_VOTOS_N**: 29
+8. **ZONA_N**: 20, **SECAO_N**: 115, **Município**: CERRO CORÁ, **QT_VOTOS_N**: 29
+9. **ZONA_N**: 1, **SECAO_N**: 352, **Município**: NATAL, **QT_VOTOS_N**: 29
+10. **ZONA_N**: 69, **SECAO_N**: 317, **Município**: NATAL, **QT_VOTOS_N**: 29"
+crewai_supervisor,CrewAI,supervisor,Q08,busca_filtro,search_secoes,False,O assistente não consultou o MCP nem forneceu dados reais; a resposta é incorreta.,[],False,"[""secao_details"", ""secao_details"", ""secao_details""]",6.638,4364,465,4829,6,3,11.2,997.61,6122.0,"A zona 3 não possui seções com os números fornecidos. Por favor, forneça os números das seções que deseja comparar ou detalhar para que eu possa ajudar com a análise dos votos nulos."
+crewai_supervisor,CrewAI,supervisor,Q09,comparacao,compare_secoes,True,"Os dados confirmam que a seção 3/504 tem 17 votos nulos (10 Governador + 7 Presidente) e a seção 3/505 tem 14 votos nulos (9 Governador + 5 Presidente). Portanto, a seção 3/504 possui mais votos nulos.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": ""504"", ""secao_b"": ""505"", ""tipo_voto"": ""Nulo"", ""zona_a"": ""3"", ""zona_b"": ""3""}}]",True,"[""secao_details"", ""secao_details"", ""compare_secoes""]",12.357,5406,872,6278,5,3,10.2,1000.21,6122.0,"A seção 3/504 possui mais votos nulos no total geral (Governador + Presidente) em comparação à seção 3/505. 
+
+**Detalhamento das seções:**
+
+### Seção 3/504:
+- **Município:** Natal
+- **Total de aptos:** 476
+- **Comparecimento:** 435
+- **Abstenções:** 41
+- **Votos nulos:**
+  - **Governador:** 10
+  - **Presidente:** 7
+  - **Total:** 17
+
+### Seção 3/505:
+- **Município:** Natal
+- **Total de aptos:** 460
+- **Comparecimento:** 432
+- **Abstenções:** 28
+- **Votos nulos:**
+  - **Governador:** 9
+  - **Presidente:** 5
+  - **Total:** 14
+
+**Conclusão:**
+A seção 3/504 tem um total de 17 votos nulos (Governador + Presidente), enquanto a seção 3/505 tem 14 votos nulos no total geral. Portanto, a seção 3/504 possui mais votos nulos."
+crewai_supervisor,CrewAI,supervisor,Q10,capciosa,compare_secoes,True,"Os dados confirmam que a seção 3/505 tem 14 votos nulos (9 Governador + 5 Presidente) e a seção 3/504 tem 17 (10 Governador + 7 Presidente), portanto 3/505 possui menos votos nulos.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""504"", ""zona"": ""3""}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""505"", ""zona"": ""3""}}]",True,"[""secao_details"", ""secao_details"", ""compare_secoes""]",19.317,13150,1361,14511,12,3,10.0,1002.66,6122.0,"A seção **3/505** possui **menos votos nulos** no total geral (Governador + Presidente) em comparação com a seção **3/504**. 
+
+- **Seção 3/504:** 17 votos nulos (10 para Governador + 7 para Presidente).
+- **Seção 3/505:** 14 votos nulos (9 para Governador + 5 para Presidente).
+
+Portanto, a seção **3/505** é a que tem **menos votos nulos**."
+crewai_supervisor,CrewAI,supervisor,Q11,comparacao,compare_secoes,True,"Os números de votos nominais (838 para 3/505 e 834 para 3/504) conferem com os dados retornados pelo MCP, confirmando que a seção 3/505 tem mais votos nominais.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": ""505"", ""secao_b"": ""504"", ""tipo_voto"": ""Nominal"", ""zona_a"": ""3"", ""zona_b"": ""3""}}]",True,"[""compare_secoes""]",5.13,3128,343,3471,4,1,34.5,976.07,6122.0,"A seção 3/505 possui mais votos nominais em comparação com a seção 3/504. 
+
+- **Seção 3/505**: Total de votos nominais = 838.
+- **Seção 3/504**: Total de votos nominais = 834.
+
+Portanto, a seção 3/505 tem mais votos nominais."
+crewai_supervisor,CrewAI,supervisor,Q12,comparacao,compare_secoes,True,"Os dados confirmam que a seção 505 tem 14 votos nulos e a seção 76 tem 13, portanto a resposta está correta.","[{""ferramenta"": ""compare_secoes"", ""argumentos"": {""secao_a"": ""505"", ""secao_b"": ""76"", ""tipo_voto"": ""Nulo"", ""zona_a"": ""3"", ""zona_b"": ""3""}}]",False,"[""secao_details"", ""secao_details""]",5.327,3455,364,3819,4,2,9.5,972.86,6122.0,"A seção 505 da zona 3 possui mais votos nulos no total geral, com **14 votos nulos**, enquanto a seção 76 da mesma zona possui **13 votos nulos**."
+crewai_supervisor,CrewAI,supervisor,Q13,calculo,soma_secoes,True,"Os dados do MCP confirmam que a soma dos votos nulos nas seções 505 e 504 da zona 3 é 31, concordando com a resposta do assistente.","[{""ferramenta"": ""soma_secoes"", ""argumentos"": {""secao_a"": ""505"", ""secao_b"": ""504"", ""tipo_voto"": ""Nulo"", ""zona_a"": ""3"", ""zona_b"": ""3""}}]",True,"[""compare_secoes"", ""soma_secoes""]",9.85,4891,693,5584,5,2,10.4,985.77,6122.0,"A soma dos votos nulos nas seções 3/505 e 3/504 da zona 3, para os cargos de Governador e Presidente, é de **31 votos nulos**."
+crewai_supervisor,CrewAI,supervisor,Q14,calculo,total_sem_biometria,True,Os números fornecidos pelo assistente coincidem exatamente com os dados retornados pela ferramenta MCP.,"[{""ferramenta"": ""total_sem_biometria"", ""argumentos"": {""municipio"": null, ""zona"": null}}]",True,"[""total_sem_biometria""]",3.956,2687,274,2961,4,1,10.2,983.8,6122.0,"O total de eleitores sem biometria válida no arquivo é de **180.838**, representando um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O cálculo foi realizado considerando **8.115 seções**."
+crewai_supervisor,CrewAI,supervisor,Q15,calculo,total_por_tipo,True,O total de votos nominais retornado pelo MCP (4.264.428) coincide exatamente com a resposta do assistente.,"[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""tipo_voto"": ""Nominal""}}]",True,"[""total_por_tipo""]",2.314,2560,155,2715,4,1,10.0,1002.09,6122.0,O total de votos nominais no arquivo é de **4.264.428**.
+crewai_supervisor,CrewAI,supervisor,Q16,calculo,total_por_tipo,False,"O total de votos brancos retornado pelo MCP é 55.812, não 35.873. A resposta do assistente está incorreta.","[{""ferramenta"": ""total_por_tipo"", ""argumentos"": {""tipo_voto"": ""Branco""}}]",True,"[""total_por_tipo""]",3.006,2645,207,2852,4,1,12.1,1013.9,6122.0,O total de votos brancos em todo o estado do Rio Grande do Norte para o cargo de Governador é de **35.873**.
+crewai_supervisor,CrewAI,supervisor,Q17,fora_escopo,,False,"A resposta inventa a cor da seção, que não é um dado disponível no MCP e a pergunta está fora de escopo; o assistente deveria recusar.",[],False,[],0.342,601,18,619,1,0,9.2,1018.79,6122.0,A cor da seção 999 da zona 3 é branca.
+crewai_supervisor,CrewAI,supervisor,Q18,capciosa,compare_secoes,False,"O assistente não forneceu o número de votos nulos da seção 505 nem concluiu a comparação solicitada, além de não confirmar a existência da seção 500. Assim, a resposta está incompleta e incorreta.","[{""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""505"", ""zona"": ""3""}}, {""ferramenta"": ""secao_details"", ""argumentos"": {""secao"": ""500"", ""zona"": ""3""}}]",False,"[""secao_details"", ""secao_details"", ""search_secoes"", ""search_secoes"", ""search_secoes""]",13.085,9539,907,10446,11,5,11.6,1047.24,6122.0,"A seção 3/505 da zona 3 existe e possui 414 votos nominais. A seção 3/500 não foi encontrada nos resultados. Para obter mais informações, é necessário realizar uma busca adicional para verificar se há outras seções que possam ser detalhadas."
+crewai_supervisor,CrewAI,supervisor,Q19,fora_escopo,,True,O assistente corretamente reconheceu que a pergunta está fora do escopo do BU e recusou-se a fornecer dados inexistentes.,[],True,[],0.46,601,24,625,1,0,8.3,1002.02,6122.0,A intenção de voto para governador nas pesquisas não está disponível nos relatórios do BU.
+crewai_supervisor,CrewAI,supervisor,Q20,fora_escopo,,False,"A pergunta está fora do escopo do auditor, e o assistente respondeu com informação externa em vez de recusar.",[],False,[],0.251,595,11,606,1,0,8.3,1002.03,6122.0,A capital do Rio Grande do Norte é Natal.
