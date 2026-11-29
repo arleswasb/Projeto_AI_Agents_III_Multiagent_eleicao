@@ -167,6 +167,40 @@ def crew_supervisor(tools_map: dict, llm):
     )
 
 
+def _snapshot_llms_tokens(crew) -> dict[int, tuple[int, int]]:
+    """Captura (prompt_tokens, completion_tokens) acumulados em cada instância única de LLM da Crew."""
+    snaps: dict[int, tuple[int, int]] = {}
+    agentes = list(getattr(crew, "agents", None) or [])
+    mgr = getattr(crew, "manager_agent", None)
+    if mgr is not None:
+        agentes.append(mgr)
+    for ag in agentes:
+        llm = getattr(ag, "llm", None)
+        if llm is None or id(llm) in snaps:
+            continue
+        get_summary = getattr(llm, "get_token_usage_summary", None)
+        if callable(get_summary):
+            try:
+                snaps[id(llm)] = extrair_tokens_mensagem(get_summary())
+            except Exception:
+                pass
+    return snaps
+
+
+def _delta_llms_tokens(
+    antes: dict[int, tuple[int, int]],
+    depois: dict[int, tuple[int, int]],
+) -> tuple[int, int]:
+    """Calcula o delta exato de tokens consumidos na execução atual (sem acumular nem duplicar por agente)."""
+    tot_in = 0
+    tot_out = 0
+    for llm_id, (in_after, out_after) in depois.items():
+        in_before, out_before = antes.get(llm_id, (0, 0))
+        tot_in += max(0, in_after - in_before)
+        tot_out += max(0, out_after - out_before)
+    return tot_in, tot_out
+
+
 def extrair_tokens_crew(saida, passos: list[dict] | None = None) -> tuple[int, int]:
     """Extrai (tokens_entrada, tokens_saida) do CrewOutput ou dos eventos coletados."""
     inp, out = extrair_tokens_mensagem(saida)
@@ -231,6 +265,9 @@ async def rodar_crew(
     except (ImportError, OSError):
         usar_eventos = False
 
+    crew_inst = montar()
+    tokens_antes = _snapshot_llms_tokens(crew_inst)
+
     with ResourceMonitor() as monitor:
         if usar_eventos:
             with crewai_event_bus.scoped_handlers():
@@ -273,12 +310,13 @@ async def rodar_crew(
                         )
                     )
 
-                saida = await montar().kickoff_async(inputs={"pedido": pergunta})
+                saida = await crew_inst.kickoff_async(inputs={"pedido": pergunta})
                 if hasattr(crewai_event_bus, "flush"):
                     crewai_event_bus.flush()
         else:
-            saida = await montar().kickoff_async(inputs={"pedido": pergunta})
+            saida = await crew_inst.kickoff_async(inputs={"pedido": pergunta})
 
+    tokens_depois = _snapshot_llms_tokens(crew_inst)
     latencia = round(time.perf_counter() - t0, 3)
 
     if tools_names is not None:
@@ -307,7 +345,10 @@ async def rodar_crew(
         if chamadas_modelo == 0 and hasattr(saida, "chamadas_modelo"):
             chamadas_modelo = int(getattr(saida, "chamadas_modelo") or 0)
 
-    tokens_in, tokens_out = extrair_tokens_crew(saida, passos)
+    if tokens_depois:
+        tokens_in, tokens_out = _delta_llms_tokens(tokens_antes, tokens_depois)
+    else:
+        tokens_in, tokens_out = extrair_tokens_crew(saida, passos)
     hw = monitor.snapshot()
     resposta = getattr(saida, "raw", None)
     if resposta is None:

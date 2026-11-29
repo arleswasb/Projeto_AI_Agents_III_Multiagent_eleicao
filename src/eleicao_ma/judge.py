@@ -164,7 +164,7 @@ def _build_default_client(
                 "Configure GROQ_API_KEY com sua chave da API do Groq para usar o juiz "
                 f"({GROQ_JUDGE_MODEL_DEFAULT})."
             )
-        return AsyncOpenAI(base_url=resolved_url, api_key=token)
+        return AsyncOpenAI(base_url=resolved_url, api_key=token, timeout=60.0)
 
     resolved_url = base_url or os.getenv("HF_BASE_URL", HF_BASE_URL)
     token = (api_key or os.getenv("HF_TOKEN") or "").strip()
@@ -173,7 +173,7 @@ def _build_default_client(
             "Variável de ambiente HF_TOKEN não definida. "
             "Configure HF_TOKEN com seu token da Hugging Face Inference API para usar o juiz."
         )
-    return AsyncOpenAI(base_url=resolved_url, api_key=token)
+    return AsyncOpenAI(base_url=resolved_url, api_key=token, timeout=60.0)
 
 
 def _extract_verdict_from_tool_use_failed(exc: BadRequestError) -> tuple[bool, str] | None:
@@ -326,9 +326,13 @@ class MCPJudge:
             if attempt < self.max_retries:
                 retry_after = _retry_after_seconds(last_exc)
                 backoff = (
-                    retry_after
+                    min(retry_after, 60.0)
                     if retry_after is not None
-                    else self.retry_delay_s * (2**attempt)
+                    else min(self.retry_delay_s * (2**attempt), 60.0)
+                )
+                print(
+                    f"  [juiz retry {attempt + 1}/{self.max_retries}] {type(last_exc).__name__} — aguardando {backoff:.1f}s",
+                    flush=True,
                 )
                 await asyncio.sleep(backoff)
 
@@ -349,7 +353,10 @@ class MCPJudge:
             bloco_user.append(
                 f"REFERÊNCIA AUXILIAR (confirme via MCP quando aplicável):\n{esperado}"
             )
-        bloco_user.append(f"RESPOSTA DO ASSISTENTE:\n{resposta}")
+        resposta_curta = (resposta or "")
+        if len(resposta_curta) > 2500:
+            resposta_curta = resposta_curta[:2500] + "\n...[resposta truncada]"
+        bloco_user.append(f"RESPOSTA DO ASSISTENTE:\n{resposta_curta}")
 
         messages: list[dict[str, Any]] = [
             {"role": "system", "content": JUDGE_SYSTEM_PROMPT},
@@ -410,6 +417,8 @@ class MCPJudge:
                         args = {}
 
                     resultado_mcp = await self._execute_mcp_tool(nome, args)
+                    if len(resultado_mcp) > 2500:
+                        resultado_mcp = resultado_mcp[:2500] + " ...[truncado]"
                     consultas_mcp.append({"ferramenta": nome, "argumentos": args})
                     messages.append(
                         {

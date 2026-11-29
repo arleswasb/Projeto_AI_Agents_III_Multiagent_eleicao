@@ -374,6 +374,8 @@ async def executar_benchmark(
     modelo_local: str = MODEL,
     salvar_copia_timestamp: bool = True,
     salvar_csvs: bool = True,
+    resume: bool = False,
+    timeout_pergunta_s: float = 180.0,
     verbose: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Path]]:
     """
@@ -396,6 +398,41 @@ async def executar_benchmark(
 
     linhas_resultados: list[dict[str, Any]] = []
     linhas_manual: list[dict[str, Any]] = []
+    concluidos: set[tuple[str, str]] = set()
+
+    if resume and (out / "resultados_execucoes.csv").is_file():
+        df_prev = pd.read_csv(out / "resultados_execucoes.csv", keep_default_na=False)
+        for row in df_prev.to_dict(orient="records"):
+            row["veredito_juiz"] = _parse_bool_manual(row.get("veredito_juiz"))
+            row["trajetoria_ok"] = _parse_bool_manual(row.get("trajetoria_ok"))
+            for col_num in ("latencia_s", "cpu_percent_max", "ram_mb_max"):
+                row[col_num] = float(row[col_num]) if row.get(col_num) != "" else 0.0
+            row["gpu_mem_mb_max"] = (
+                float(row["gpu_mem_mb_max"])
+                if row.get("gpu_mem_mb_max") not in ("", None)
+                else None
+            )
+            for col_int in (
+                "tokens_entrada",
+                "tokens_saida",
+                "tokens_total",
+                "chamadas_modelo",
+                "chamadas_ferramentas",
+            ):
+                row[col_int] = int(float(row[col_int])) if row.get(col_int) != "" else 0
+            if row.get("ferramenta_esperada") == "":
+                row["ferramenta_esperada"] = None
+            linhas_resultados.append(row)
+            concluidos.add((str(row["sistema"]), str(row["pergunta_id"])))
+        if (out / "verificacao_manual.csv").is_file():
+            df_prev_man = pd.read_csv(
+                out / "verificacao_manual.csv", keep_default_na=False
+            )
+            for row in df_prev_man.to_dict(orient="records"):
+                row["veredito_juiz"] = _parse_bool_manual(row.get("veredito_juiz"))
+                linhas_manual.append(row)
+        if verbose:
+            print(f"♻️ Retomando benchmark: {len(concluidos)} execuções já salvas.", flush=True)
 
     async def _rodar_com_juiz(active_judge: MCPJudge):
         for nome_sistema, sistema_obj in sistemas.items():
@@ -403,18 +440,23 @@ async def executar_benchmark(
                 print(f"\n=== Executando sistema: {nome_sistema} ===", flush=True)
             for p in lista_perguntas:
                 pid = p["id"]
+                if (nome_sistema, pid) in concluidos:
+                    continue
                 pergunta_txt = p["pergunta"]
                 categoria = p["categoria"]
                 ferr_esp = p.get("ferramenta_esperada")
 
                 try:
-                    res = await sistema_obj.answer(pergunta_txt)
+                    res = await asyncio.wait_for(
+                        sistema_obj.answer(pergunta_txt),
+                        timeout=timeout_pergunta_s,
+                    )
                 except Exception as exc:
                     res = {
                         "sistema": nome_sistema,
                         "framework": getattr(sistema_obj, "framework", "?"),
                         "arquitetura": getattr(sistema_obj, "arquitetura", "?"),
-                        "resposta": f"ERRO DE EXECUÇÃO: {exc}",
+                        "resposta": f"ERRO DE EXECUÇÃO: {type(exc).__name__}: {exc}",
                         "ferramentas_chamadas": [],
                         "chamadas_modelo": 0,
                         "chamadas_ferramentas": 0,
@@ -492,14 +534,14 @@ async def executar_benchmark(
                         flush=True,
                     )
 
-            # Checkpoint parcial por sistema para não perder progresso em execuções longas
-            if salvar_csvs and linhas_resultados:
-                pd.DataFrame(linhas_resultados, columns=list(COLUNAS_RESULTADOS)).to_csv(
-                    out / "resultados_execucoes.csv", index=False
-                )
-                pd.DataFrame(linhas_manual, columns=list(COLUNAS_VERIFICACAO_MANUAL)).to_csv(
-                    out / "verificacao_manual.csv", index=False
-                )
+                # Checkpoint imediato por pergunta para nunca perder progresso
+                if salvar_csvs and linhas_resultados:
+                    pd.DataFrame(linhas_resultados, columns=list(COLUNAS_RESULTADOS)).to_csv(
+                        out / "resultados_execucoes.csv", index=False
+                    )
+                    pd.DataFrame(linhas_manual, columns=list(COLUNAS_VERIFICACAO_MANUAL)).to_csv(
+                        out / "verificacao_manual.csv", index=False
+                    )
 
     if judge is not None:
         await _rodar_com_juiz(judge)
@@ -547,6 +589,7 @@ async def executar_benchmark_completo_cli(
     judge_delay_s: float = 1.0,
     sistemas_filtro: list[str] | None = None,
     data_path: str | Path | None = None,
+    resume: bool = False,
 ):
     """Inicializa LangGraph + CrewAI com o servidor MCP unificado e executa o benchmark."""
     from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -605,6 +648,7 @@ async def executar_benchmark_completo_cli(
             judge_delay_s=judge_delay_s,
             output_dir=output_dir,
             modelo_local=modelo_local,
+            resume=resume,
         )
     finally:
         if mcp_crew is not None:
@@ -656,6 +700,11 @@ def main(argv: list[str] | None = None):
         default=None,
         help="Subconjunto opcional de sistemas (ex.: langgraph_unico crewai_unico)",
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Retoma de results/resultados_execucoes.csv pulando pares (sistema, pergunta_id) já salvos",
+    )
     args = parser.parse_args(argv)
 
     df_res, _df_manual, arquivos = asyncio.run(
@@ -667,6 +716,7 @@ def main(argv: list[str] | None = None):
             judge_model=args.judge_model,
             judge_delay_s=args.delay_judge,
             sistemas_filtro=args.sistemas,
+            resume=args.resume,
         )
     )
     print("\n=== RESUMO POR SISTEMA ===")

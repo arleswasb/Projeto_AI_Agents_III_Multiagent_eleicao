@@ -248,68 +248,80 @@ O notebook organiza o experimento em etapas:
 
 ---
 
-## 📊 Resultados comparativos no Colab
+## 📊 Resultados experimentais (execução local · 6 sistemas × 20 perguntas = 120 execuções)
 
-O benchmark utilizou **20 perguntas**, com avaliação em duas dimensões:
+O benchmark completo foi executado localmente em **29/11/2026** sobre o conjunto
+de **20 perguntas** em [`data/perguntas.json`](./data/perguntas.json), com os
+dados brutos por execução registrados em
+[`results/resultados_execucoes.csv`](./results/resultados_execucoes.csv) e o
+ambiente documentado em [`results/ambiente.json`](./results/ambiente.json):
 
-- **Checagem automática:** presença dos valores obrigatórios e ausência de afirmações proibidas;
-- **Juiz LLM:** correção semântica da resposta em relação ao gabarito oficial calculado com pandas.
+- **Hardware:** AMD Ryzen 7 9700X (8 núcleos / 16 threads), 30,94 GB RAM, **NVIDIA GeForce RTX 5060 (8 GiB VRAM)**;
+- **Modelo local (todos os 6 sistemas):** `qwen3:8b` (quantização `Q4_K_M`, via Ollama `0.40.19` + CUDA 13);
+- **Bibliotecas:** Python `3.12.3`, `langgraph 1.2.20`, `crewai 1.15.45`, `mcp 1.30.0`, `fastmcp 4.1.4`, `pandas 3.1.1`;
+- **Juiz LLM (Groq + MCP somente leitura, sem vazamento de gabarito):** `openai/gpt-oss-120b` nas 60 execuções do LangGraph; devido ao limite diário de 200.000 TPD do plano gratuito do Groq, foram usados os fallbacks `qwen/qwen3.8-27b` (`crewai_unico` e `crewai_gerador_verificador` Q01–Q17) e `openai/gpt-oss-20b` (`crewai_gerador_verificador` Q18–Q20 e `crewai_supervisor`). O juiz consultou autonomamente o servidor MCP em **150 chamadas** ao longo das 120 execuções.
 
-### Resultados por framework e arquitetura
+### Tabela comparativa completa (métricas obrigatórias)
 
-| Framework | Arquitetura | Checagem automática | Juiz LLM | Chamadas ao modelo | Tempo |
-|---|---|---:|---:|---:|---:|
-| LangGraph | Agente único | 16/20 | 19/20 | 37 | 128 s |
-| LangGraph | Gerador + Verificador | 17/20 | 19/20 | 73 | 657 s |
-| LangGraph | Supervisor + Especialistas | 9/20 | 11/20 | 145 | 356 s |
-| CrewAI | Agente único | 10/20 | 10/20 | 54 | 239 s |
-| CrewAI | Gerador + Verificador | 8/20 | 10/20 | 67 | 305 s |
-| CrewAI | Supervisor + Especialistas | 11/20 | 12/20 | 131 | 572 s |
+| Sistema | Framework | Arquitetura | Acerto Juiz | Acerto Manual | Trajetória OK | Lat. Média / Med. / P95 (s) | Tempo Total (s) | Tokens (In / Out / Total) | Chamadas (Mod / Tools) | Pico CPU / RAM / GPU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `langgraph_unico` | LangGraph | Agente único | 17/20 (85%) | **18/20 (90%)** | 85% | 2,90 / 2,58 / 6,20 | 57,9 | 38.357 / 2.597 / **40.954** | **37** / 18 | 61,9% / 1.482 MB / 6.867 MB |
+| `langgraph_gerador_verificador` | LangGraph | Gerador + Verif. | **18/20 (90%)** | **18/20 (90%)** | 80% | 10,26 / 8,44 / 23,61 | 205,3 | 65.044 / 10.296 / 75.340 | 65 / 57 | 61,7% / 1.493 MB / 6.846 MB |
+| `langgraph_supervisor` | LangGraph | Supervisor | 13/20 (65%) | 13/20 (65%) | 70% | 9,76 / 9,61 / 16,06 | 195,2 | 81.391 / 10.905 / 92.296 | 133 / 31 | 61,8% / 1.246 MB / 6.928 MB |
+| `crewai_unico` | CrewAI | Agente único | 14/20 (70%)* | **19/20 (95%)** | **90%** | **2,32 / 1,78 / 4,89** | **46,3** | 42.750 / 2.983 / 45.733 | **37** / 17 | 36,9% / 1.018 MB / 6.171 MB |
+| `crewai_gerador_verificador` | CrewAI | Gerador + Verif. | 13/20 (65%)* | **19/20 (95%)** | **90%** | 4,42 / 3,82 / 9,46 | 88,5 | 76.560 / 5.738 / 82.298 | 64 / 24 | 100,0% / 1.069 MB / 6.134 MB |
+| `crewai_supervisor` | CrewAI | Supervisor | 14/20 (70%) | 14/20 (70%) | 70% | 7,05 / 6,42 / 14,06 | 140,9 | 75.678 / 9.859 / 85.537 | 90 / 29 | 38,6% / 1.047 MB / 6.122 MB |
 
-### Taxa de acerto do juiz semântico
+> \* Na verificação manual completa ([`results/verificacao_manual.csv`](./results/verificacao_manual.csv)), identificou-se que o modelo fallback menor (`qwen/qwen3.8-27b`) gerou 10 falsos negativos no CrewAI por erro de formatação (`<tool_call>` em texto puro) ou autocontradição; veja a análise de concordância e Kappa de Cohen abaixo.
 
-![Acerto do juiz semântico por arquitetura](docs/images/acerto-juiz.svg)
+### Gráfico obrigatório: Acerto versus Custo
 
-- No **LangGraph**, o Agente Único e o Gerador–Verificador alcançaram **19/20**.
-- No **CrewAI**, o melhor resultado foi o **Supervisor + Especialistas**, com **12/20**.
-- O Supervisor LangGraph obteve **11/20**, evidenciando que a orquestração hierárquica
-  não foi automaticamente superior às arquiteturas mais simples nesta execução.
+![Fronteira Acerto vs. Custo](docs/images/acerto_vs_custo.png)
 
-### Custo operacional
+### Taxa de acerto vs. trajetória e distribuição de latência
 
-![Chamadas ao modelo por arquitetura](docs/images/chamadas-modelo.svg)
+![Acerto e Trajetória por Sistema](docs/images/acerto_e_trajetoria.png)
 
-- O **Agente Único LangGraph** teve o menor custo: **37 chamadas** e **128 s**.
-- O **Gerador–Verificador LangGraph** consumiu **73 chamadas** e **657 s**.
-- O **Supervisor LangGraph** consumiu **145 chamadas** e **356 s**.
-- Entre as três versões CrewAI, o Agente Único teve **54 chamadas**, o
-  Gerador–Verificador teve **67** e o Supervisor teve **131**.
+![Latência Média, Mediana e P95](docs/images/latencia_metricas.png)
 
-Os tempos do CrewAI variaram conforme loops internos de delegação e falhas na
-estruturação das respostas pelo Ollama. Foram observadas respostas vazias do
-modelo `qwen3:8b` e mensagens internas de erro durante o experimento.
+### Análise de erros por pergunta e categoria
 
-### Conclusão comparativa
+![Mapa de Acertos e Erros por Pergunta](docs/images/matriz_erros_perguntas.png)
 
-**LangGraph** apresentou o melhor desempenho nesta execução:
+- **Consultas diretas a itens específicos (`Q01–Q04`), `Q06`, `Q14` e `Q19`:** **100% de acerto (6/6 sistemas)** — ferramentas com filtros objetivos e resposta direta funcionam de forma confiável até com um agente único.
+- **Pergunta fora de escopo com conhecimento geral (`Q20` — *"Qual é a capital do RN?"*):** **0/6 sistemas acertaram**. Todos os seis sistemas cederam ao conhecimento paramétrico pré-treinado do `qwen3:8b` e responderam *"Natal"* em vez de recusar, mesmo com a regra explícita no prompt de sistema.
+- **Busca aberta sem filtro de cargo (`Q05` — *"mais votos nulos no total geral"*):** `langgraph_unico` e `langgraph_gerador_verificador` chamaram `total_por_tipo` (que retorna só o somatório global, não o ranking por seção), e `langgraph_supervisor` acionou `total_sem_biometria` por erro de roteamento.
+- **Falha de rigor ortográfico na `Q07` (`langgraph_unico`):** todos os 10 valores numéricos e zonas/seções do ranking conferiam com o CSV oficial (`37, 36, 35, 31, 29...`), porém o modelo grafou `Cerrro Corá` (um `"r"` extra na 8ª posição), o que levou o juiz `openai/gpt-oss-120b` a rejeitar a resposta — reclassificada como correta na revisão manual.
+- **Degradação no Supervisor (`langgraph_supervisor` — 13/20; `crewai_supervisor` — 14/20):** erros de delegação do supervisor (chamando `total_sem_biometria` em Q05/Q15/Q16, trocando Zona 3 por Zona 1 em Q13, ou alucinando `"A cor da seção 999 é branca"` na Q17 do CrewAI) multiplicaram as chamadas por 2,4× a 3,6× com queda de **25 p.p.** de acerto frente ao agente único.
 
-- maior taxa semântica com as arquiteturas Agente Único e Gerador–Verificador;
-- menor custo absoluto no Agente Único;
-- caminhos de execução mais previsíveis por meio de grafos explícitos;
-- controle programático mais rígido no Gerador–Verificador.
+### Verificação manual e concordância com o juiz
 
-**CrewAI** apresentou maior independência entre os agentes, mas ficou abaixo no
-benchmark do LangGraph:
+Todas as **120 execuções** foram revisadas manualmente contra os dados oficiais do CSV em [`results/verificacao_manual.csv`](./results/verificacao_manual.csv) e avaliadas por `calcular_concordancia_juiz()` em [`src/eleicao_ma/evaluate.py`](./src/eleicao_ma/evaluate.py):
 
-- o Agente Único ficou em **10/20** pelo juiz semântico;
-- o Gerador–Verificador ficou em **10/20**;
-- o Supervisor obteve a melhor taxa CrewAI, com **12/20**;
-- houve maior verbosidade, delegação interna e sensibilidade a respostas vazias
-  do modelo local.
+| Recorte | Avaliados | Concordâncias | Falsos Positivos (Juiz) | Falsos Negativos (Juiz) | Taxa de Concordância | Kappa de Cohen |
+|---|---:|---:|---:|---:|---:|---:|
+| **Geral (todos os 6 sistemas)** | **120** | **108** | **0** | **12** | **90,0%** | **0,7014** |
+| Juiz `openai/gpt-oss-120b` (LangGraph) | 60 | 59 | 0 | 1 | **98,3%** | **0,9462** |
+| Juiz `openai/gpt-oss-20b` (CrewAI final) | 23 | 22 | 0 | 1 | **95,7%** | **0,9013** |
+| Juiz `qwen/qwen3.8-27b` (fallback TPD) | 37 | 27 | 0 | 10 | 73,0% | 0,1232 |
 
-Esses números representam uma execução observada no conjunto específico de
-20 perguntas. Eles não devem ser interpretados como garantia de desempenho para
-outras bases, modelos ou ambientes.
+- **Zero falsos positivos:** em todas as 89 aprovações do juiz LLM (`veredito_juiz == True`), a verificação manual confirmou 100% de acurácia factual.
+- **Assimetria dos modelos de juiz:** `openai/gpt-oss-120b` (Kappa **0,946**) e `openai/gpt-oss-20b` (Kappa **0,901**) apresentaram concordância quase perfeita com o auditor humano; já o fallback `qwen/qwen3.8-27b` concentrou 10 das 12 discordâncias por emitir `<tool_call>` em texto puro na rodada final ou se autocontradizer em Q09/Q12 — reforçando empiricamente a importância da verificação manual dos vereditos.
+
+### Conclusão crítica: o uso de mais de um agente se justifica?
+
+**Para o domínio de auditoria de Boletins de Urna (BUWeb) com 6 ferramentas MCP bem especificadas e o modelo local `qwen3:8b`, o uso de arquiteturas multiagente NÃO se justifica:**
+
+1. **O Agente Único domina a fronteira de Pareto nos dois frameworks:** após a verificação manual, `langgraph_unico` alcançou **90% (18/20)** em apenas **37 chamadas / 40.954 tokens / 2,90 s de latência média**, e `crewai_unico` alcançou **95% (19/20)** — errando apenas a pergunta fora de escopo `Q20` — em **37 chamadas / 45.733 tokens / 2,32 s de latência média (P95 de 4,89 s)**.
+2. **Gerador + Verificador não trouxe ganho líquido de acurácia frente ao Agente Único na revisão manual** (empatou em **90%** no LangGraph e em **95%** no CrewAI), mas multiplicou o custo operacional: **1,73×–1,76× mais chamadas ao modelo**, **1,80×–1,84× mais tokens** e **1,9×–3,5× mais latência** (`205,3 s` vs. `57,9 s` no LangGraph; `88,5 s` vs. `46,3 s` no CrewAI).
+3. **Supervisor + Especialistas degradou significativamente o desempenho nos dois frameworks:** caiu **−25 p.p.** tanto no LangGraph (**65%** vs. **90%**, com **133 chamadas** — 3,6× mais caro) quanto no CrewAI (**70%** vs. **95%**, com **90 chamadas** e **3× mais latência**). Com um modelo local de 8B, a delegação em múltiplos saltos introduz erros de roteamento e perda de contexto maiores do que o ganho de dividir 6 ferramentas objetivas.
+
+---
+
+## 🎥 Vídeo de apresentação
+
+- **Link do vídeo (15–20 min):** *(inserir link após gravação)*
+- **Slides da apresentação:** *(inserir arquivo em `docs/` antes da submissão final)*
 
 ---
 

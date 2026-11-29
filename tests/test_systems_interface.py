@@ -321,3 +321,48 @@ def test_gerador_verificador_propagates_base_url_and_avoids_false_positive_on_mi
     # As 2 consultas proativas (3/500 e 3/505) feitas pelo verificador entram na contagem de ferramentas
     assert res["ferramentas_chamadas"] == ["secao_details", "secao_details"]
     assert res["chamadas_ferramentas"] == 2
+
+
+def test_crew_delta_tokens_avoids_cross_run_and_multi_agent_double_counting():
+    from eleicao_ma.crew_arqs import rodar_crew
+
+    class SharedLLM:
+        def __init__(self):
+            self.prompt_tokens = 0
+            self.completion_tokens = 0
+
+        def get_token_usage_summary(self):
+            return {
+                "prompt_tokens": self.prompt_tokens,
+                "completion_tokens": self.completion_tokens,
+            }
+
+    shared_llm = SharedLLM()
+
+    class MultiAgentFakeCrew:
+        def __init__(self, delta_in: int, delta_out: int):
+            self._delta_in = delta_in
+            self._delta_out = delta_out
+            # 2 agentes compartilhando o mesmo LLM (caso de Gerador + Verificador)
+            self.agents = [SimpleNamespace(llm=shared_llm), SimpleNamespace(llm=shared_llm)]
+            self.manager_agent = SimpleNamespace(llm=shared_llm)
+
+        async def kickoff_async(self, inputs=None):
+            shared_llm.prompt_tokens += self._delta_in
+            shared_llm.completion_tokens += self._delta_out
+            # Simula o comportamento do CrewAI que devolve soma acumulada x N agentes
+            return SimpleNamespace(
+                raw="Resposta validada.",
+                token_usage={
+                    "prompt_tokens": shared_llm.prompt_tokens * 3,
+                    "completion_tokens": shared_llm.completion_tokens * 3,
+                    "successful_requests": 2,
+                },
+                ferramentas_chamadas=["secao_details"],
+            )
+
+    r1 = asyncio.run(rodar_crew(lambda: MultiAgentFakeCrew(500, 100), "Q01"))
+    r2 = asyncio.run(rodar_crew(lambda: MultiAgentFakeCrew(700, 150), "Q02"))
+
+    assert (r1["tokens_entrada"], r1["tokens_saida"], r1["tokens_total"]) == (500, 100, 600)
+    assert (r2["tokens_entrada"], r2["tokens_saida"], r2["tokens_total"]) == (700, 150, 850)
