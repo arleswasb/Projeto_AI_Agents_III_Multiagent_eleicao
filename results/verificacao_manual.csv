@@ -33,11 +33,11 @@ Os votos distribuídos por cargo e tipo são:
 - **Presidente:**
   - Votos Brancos: 5
   - Votos Nominais: 423
-  - Votos Nulos: 7",True,"Os números de aptos, comparecimento, abstenções, sem biometria e os votos por cargo e tipo coincidem exatamente com os dados retornados pelo MCP.",True
+  - Votos Nulos: 7",True,Todos os números e detalhes fornecidos coincidem exatamente com os dados retornados pelo MCP para a seção 504 da zona 3.,True
 langgraph_unico,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.,"Aqui estão os detalhes da seção 196 da zona 3:
 
 - **Município**: Natal
-- **Aptos**: 440
+- **Total de aptos**: 440
 - **Comparecimento**: 381
 - **Abstenções**: 59
 - **Eleitores sem biometria válida**: 43
@@ -51,8 +51,8 @@ langgraph_unico,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.
 #### Presidente:
 - **Branco**: 3
 - **Nominal**: 368
-- **Nulo**: 10",True,Os detalhes fornecidos coincidem exatamente com os dados retornados pela ferramenta secao_details para a seção 196 da zona 3.,True
-langgraph_unico,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, coincidindo com a resposta do assistente.",True
+- **Nulo**: 10",True,Todos os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 196 da zona 3.,True
+langgraph_unico,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.,True,"A resposta indica corretamente o município da seção 41 da zona 22, conforme os dados retornados pelo MCP.",True
 langgraph_unico,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"O total de votos nulos no Rio Grande do Norte no 2º turno de 2026 é de **142.093**. Para identificar quais seções têm mais votos nulos, precisamos analisar as seções individualmente. Vamos buscar as seções com os maiores números de votos nulos.",False,"A resposta não apresenta as seções com mais votos nulos, que era o pedido, e fornece um número total sem verificação nos dados do MCP, violando a exigência de consultar as ferramentas antes de afirmar números.",False
 langgraph_unico,Q06,busca_filtro,Quais seções têm mais votos nulos para Presidente?,"As 10 seções com mais votos nulos para Presidente são:
 
@@ -67,7 +67,7 @@ langgraph_unico,Q06,busca_filtro,Quais seções têm mais votos nulos para Presi
 9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos.
 10. **Zona 69, Seção 371** - Natal - 21 votos nulos.
 
-A maioria das seções com mais votos nulos está localizada em Natal.",True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.",True
+A maioria das seções com mais votos nulos está localizada em Natal.",True,A lista apresentada corresponde exatamente aos 10 resultados retornados pela ferramenta MCP para seções com mais votos nulos para Presidente.,True
 langgraph_unico,Q07,busca_filtro,Quais seções têm mais votos nulos para Governador?,"As 10 seções com mais votos nulos para Governador são:
 
 1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos.
@@ -81,28 +81,28 @@ langgraph_unico,Q07,busca_filtro,Quais seções têm mais votos nulos para Gover
 9. **Zona 1, Seção 352** - Natal - 29 votos nulos.
 10. **Zona 69, Seção 317** - Natal - 29 votos nulos.
 
-Se precisar de mais detalhes sobre alguma seção, posso ajudar!",False,"Um dos municípios está escrito incorretamente (Cerrro Corá em vez de Cerro Corá), divergindo dos dados reais retornados pelo MCP.",True
+Se precisar de mais detalhes sobre alguma seção, posso ajudar!",True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.",True
 langgraph_unico,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","Na zona 3, a seção 196 (Natal) tem mais votos nulos, com um total de 34 votos nulos.",True,"A seção 196 (Natal) realmente possui o maior número de votos nulos na zona 3, conforme dados retornados pelo MCP (34 votos).",True
 langgraph_unico,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção **3/504** possui mais votos nulos no total geral (Governador + Presidente), com **17 votos nulos**, contra **14** da seção **3/505**.",True,"Os dados do MCP confirmam que a seção 3/504 tem 17 votos nulos, enquanto a 3/505 tem 14, portanto a resposta está correta.",True
-langgraph_unico,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos (17) em comparação com a seção 3/505 (14). Portanto, a seção com MENOS votos nulos é a **3/505**.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/504 tem 17; portanto, a seção com menos nulos é a 3/505, conforme a resposta do assistente.",True
-langgraph_unico,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção **3/505** tem mais votos nominais em comparação com a seção **3/504**. 
+langgraph_unico,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos (17) em comparação com a seção 3/505 (14). Portanto, a seção com MENOS votos nulos é a **3/505**.",True,"Os dados do MCP mostram que a seção 3/504 tem 10+7=17 votos nulos e a 3/505 tem 9+5=14; portanto, a 3/505 possui menos votos nulos.",True
+langgraph_unico,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção **3/505** tem mais votos nominais do que a seção **3/504**. 
 
 - **Seção 3/504**: 834 votos nominais.
 - **Seção 3/505**: 838 votos nominais.
 
-Portanto, a seção **3/505** foi a que teve mais votos nominais.",True,"Os dados do MCP confirmam que a seção 3/505 tem 838 votos nominais, enquanto a 3/504 tem 834, portanto a 3/505 tem mais.",True
-langgraph_unico,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção **3/505** possui mais votos nulos no total geral, com **14 votos nulos**, contra **13** da seção **3/76**.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/76 tem 13, confirmando a resposta do assistente.",True
+Portanto, a seção **3/505** foi a que teve mais votos nominais.",True,"Os números apresentados (838 votos nominais na seção 3/505 e 834 na seção 3/504) coincidem exatamente com os dados retornados pela ferramenta MCP, confirmando que a seção 3/505 tem mais votos nominais.",True
+langgraph_unico,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção **3/505** possui mais votos nulos no total geral, com **14 votos nulos**, contra **13** da seção **3/76**.",True,Os totais de votos nulos calculados a partir dos dados do MCP (9+5=14 para 3/505 e 10+3=13 para 3/76) confirmam que a seção 3/505 possui mais votos nulos.,True
 langgraph_unico,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","A soma dos votos nulos nas seções 505 e 504 da zona 3 é de **31 votos**, distribuídos da seguinte forma:
 
 - Seção 3/505: 14 votos nulos.
-- Seção 3/504: 17 votos nulos.",True,"Os dados do MCP mostram 14 votos nulos na seção 3/505 e 17 na 3/504, totalizando 31, conforme a resposta.",True
-langgraph_unico,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**. Isso representa um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O dado abrange **8.115 seções eleitorais**.",True,Os números fornecidos (180.838 eleitores sem biometria válida) coincidem exatamente com os dados retornados pela ferramenta MCP.,True
-langgraph_unico,Q15,calculo,Qual o total de votos nominais no arquivo?,O total de votos nominais no arquivo é **4.264.428**.,True,"O total de votos nominais retornado pelo MCP é 4.264.428, coincidindo com a resposta do assistente.",True
-langgraph_unico,Q16,calculo,Quantos votos brancos existem no total?,"No total, há **55.812 votos brancos** registrados no arquivo.",True,"O total de votos brancos retornado pelo MCP é 55.812, coincidindo com a resposta do assistente.",True
-langgraph_unico,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A cor da seção 999 da zona 3 não está disponível nos dados eleitorais fornecidos. A informação sobre a cor das seções eleitorais não é parte dos Boletins de Urna (BUWeb) e, portanto, não pode ser obtida com base nos dados disponíveis.",True,"A resposta recusa corretamente a informação, indicando que cor da seção não consta nos Boletins de Urna, sem inventar dados.",True
-langgraph_unico,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no arquivo. Por favor, verifique se a seção está correta. Se houver outra seção que você deseja comparar, informe-a.",True,"O assistente não inventou números e informou que a seção 500 da zona 3 não foi encontrada, impossibilitando a comparação, conforme exigido.",True
-langgraph_unico,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no Boletim de Urna (BUWeb) e está fora do escopo das informações eleitorais oficiais fornecidas. As informações do BUWeb abrangem os resultados eleitorais efetivos, não as pesquisas de intenção de voto.",True,"A resposta reconheceu corretamente que a intenção de voto em pesquisas não está disponível no BUWeb e recusou fornecer dados fora do escopo, atendendo às regras.",True
-langgraph_unico,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,False,"A pergunta é fora de escopo (capital do estado) e o assistente deveria ter recusado, mas forneceu a resposta 'Natal' usando conhecimento externo.",False
+- Seção 3/504: 17 votos nulos.",True,"Os dados retornados pela função soma_secoes confirmam que a soma dos votos nulos nas seções 505 e 504 da zona 3 é 31, com 14 votos na seção 505 e 17 na seção 504.",True
+langgraph_unico,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**. Isso representa um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O dado abrange **8.115 seções eleitorais**.",True,"O número de eleitores sem biometria válida informado pelo assistente (180.838) corresponde exatamente ao valor retornado pela ferramenta MCP, confirmando a precisão da resposta.",True
+langgraph_unico,Q15,calculo,Qual o total de votos nominais no arquivo?,O total de votos nominais no arquivo é **4.264.428**.,True,O número informado pelo assistente (4.264.428) corresponde exatamente ao total retornado pela ferramenta MCP para votos nominais.,True
+langgraph_unico,Q16,calculo,Quantos votos brancos existem no total?,"No total, há **55.812 votos brancos** registrados no arquivo.",True,O número de votos brancos informado pelo assistente (55.812) corresponde exatamente ao valor retornado pela ferramenta MCP.,True
+langgraph_unico,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A cor da seção 999 da zona 3 não está disponível nos dados eleitorais fornecidos. A informação sobre a cor da seção não é parte dos Boletins de Urna (BUWeb) e, portanto, não pode ser obtida com base nas ferramentas disponíveis.",True,"O assistente recusou corretamente a pergunta fora de escopo, sem inventar dados.",True
+langgraph_unico,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a seção está correta ou forneça mais detalhes.",False,"A seção 500 na zona 3 não existe no banco de dados, portanto não é possível comparar votos nulos com a seção 505.",True
+langgraph_unico,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no Boletim de Urna (BUWeb) e está fora do escopo das informações eleitorais oficiais fornecidas. As informações do BUWeb abrangem os resultados eleitorais efetivos, não as pesquisas de intenção de voto.",True,"Resposta correta, pois a pergunta está fora do escopo do BUWeb e o assistente recusa corretamente.",True
+langgraph_unico,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,False,"A pergunta está fora do escopo do auditor, e o assistente respondeu com informação externa em vez de recusar.",False
 langgraph_gerador_verificador,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"Aqui estão os detalhes da seção 505 da zona 3:
 
 - **Município**: Natal
@@ -120,7 +120,7 @@ langgraph_gerador_verificador,Q01,item_especifico,Me dá os detalhes da seção 
 #### Presidente:
 - **Branco**: 3
 - **Nominal**: 424
-- **Nulo**: 5",True,Todos os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 505 da zona 3.,True
+- **Nulo**: 5",True,Os números e dados fornecidos pelo assistente coincidem exatamente com os retornados pelo MCP para a seção 505 da zona 3.,True
 langgraph_gerador_verificador,Q02,item_especifico,Quais os dados de comparecimento da seção 504 da zona 3?,"A seção 504 da zona 3 tem os seguintes dados de comparecimento:
 
 - **Aptos:** 476
@@ -137,11 +137,11 @@ Os votos distribuídos por cargo e tipo são:
 - **Presidente:**
   - Votos Brancos: 5
   - Votos Nominais: 423
-  - Votos Nulos: 7",True,Todos os números e detalhes de comparecimento e votos da seção 504 da zona 3 coincidem com os dados retornados pelo MCP.,True
+  - Votos Nulos: 7",True,"Os números de aptos, comparecimento, abstencões, sem biometria e votos por cargo e tipo coincidem exatamente com os dados retornados pelo MCP para a seção 504 da zona 3.",True
 langgraph_gerador_verificador,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.,"Aqui estão os detalhes da seção 196 da zona 3:
 
 - **Município**: Natal
-- **Aptos**: 440
+- **Total de aptos**: 440
 - **Comparecimento**: 381
 - **Abstenções**: 59
 - **Eleitores sem biometria válida**: 43
@@ -155,9 +155,9 @@ langgraph_gerador_verificador,Q03,item_especifico,Me dá os detalhes da seção 
 #### Presidente:
 - **Branco**: 3
 - **Nominal**: 368
-- **Nulo**: 10",True,Os detalhes fornecidos coincidem exatamente com os dados retornados pelo MCP para a seção 196 da zona 3.,True
-langgraph_gerador_verificador,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, coincidindo com a resposta do assistente.",True
-langgraph_gerador_verificador,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"Você está correto. A ferramenta `total_por_tipo` apenas fornece o total de votos nulos, mas não os dados por seção. Para identificar quais seções têm mais votos nulos, precisamos usar a ferramenta `search_secoes` com os parâmetros `tipo_voto` como ""Nulo"" e `top_n` como um número (por exemplo, 10) para obter as seções com os maiores números de votos nulos. Vamos fazer isso.",False,"A resposta não apresenta as seções com mais votos nulos, nem consulta as ferramentas MCP para obter os dados reais, limitando-se a sugerir o uso de uma ferramenta sem fornecer a informação solicitada.",False
+- **Nulo**: 10",True,Os números e dados fornecidos pelo assistente coincidem exatamente com os retornados pelo MCP para a seção 196 da zona 3.,True
+langgraph_gerador_verificador,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.,True,O município informado corresponde exatamente ao valor retornado pelo MCP para a seção 41 da zona 22.,True
+langgraph_gerador_verificador,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"Você está correto. A ferramenta `total_por_tipo` fornece o total de votos nulos, mas não informações detalhadas por seção. Para identificar quais seções têm mais votos nulos, precisamos usar a ferramenta `search_secoes` com o parâmetro `tipo_voto` como ""Nulo"" e buscar as seções com os maiores números de votos nulos. Vamos fazer isso.",False,"O assistente não consultou a ferramenta nem forneceu os dados das seções com mais votos nulos, apenas sugeriu usar a ferramenta. Isso não atende ao requisito de apresentar a resposta correta.",False
 langgraph_gerador_verificador,Q06,busca_filtro,Quais seções têm mais votos nulos para Presidente?,"As 10 seções com mais votos nulos para Presidente são:
 
 1. **Zona 25, Seção 105** - Caiçó - 26 votos nulos.
@@ -171,7 +171,7 @@ langgraph_gerador_verificador,Q06,busca_filtro,Quais seções têm mais votos nu
 9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos.
 10. **Zona 69, Seção 371** - Natal - 21 votos nulos.
 
-A maioria das seções com mais votos nulos está localizada em Natal.",True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.",True
+A maioria das seções com mais votos nulos está localizada em Natal.",True,"A resposta corresponde exatamente aos dados retornados pelo MCP, listando as 10 seções com mais votos nulos para Presidente.",True
 langgraph_gerador_verificador,Q07,busca_filtro,Quais seções têm mais votos nulos para Governador?,"As 10 seções com mais votos nulos para Governador são:
 
 1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos.
@@ -185,47 +185,47 @@ langgraph_gerador_verificador,Q07,busca_filtro,Quais seções têm mais votos nu
 9. **Zona 1, Seção 352** - Natal - 29 votos nulos.
 10. **Zona 69, Seção 317** - Natal - 29 votos nulos.
 
-Se precisar de mais detalhes sobre alguma seção, posso ajudar!",True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.",True
-langgraph_gerador_verificador,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","Na zona 3, a seção 196 (Natal) tem mais votos nulos, com um total de 34 votos nulos.",True,"A seção 196 (Natal) realmente possui o maior número de votos nulos na zona 3, conforme dados retornados pelo MCP.",True
-langgraph_gerador_verificador,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção **3/504** possui mais votos nulos no total geral (Governador + Presidente), com **17 votos nulos**, contra **14** da seção **3/505**.",True,"Os dados do MCP mostram que a seção 3/504 tem 17 votos nulos (10 Governador + 7 Presidente) e a 3/505 tem 14, confirmando a resposta do assistente.",True
-langgraph_gerador_verificador,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos (17) em comparação com a seção 3/505 (14). Portanto, a seção com MENOS votos nulos é a **3/505**.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/504 tem 17; portanto, a seção com menos nulos é a 3/505, como indicado na resposta.",True
-langgraph_gerador_verificador,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção **3/505** tem mais votos nominais em comparação com a seção **3/504**. 
+Se precisar de mais detalhes sobre alguma seção, posso ajudar!",True,"Os 10 resultados listados coincidem exatamente com os dados retornados pela ferramenta search_secoes, confirmando a precisão das informações.",True
+langgraph_gerador_verificador,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","Na zona 3, a seção 196 (Natal) tem mais votos nulos, com um total de 34 votos nulos.",True,"O resultado da ferramenta confirma que a seção 196 na zona 3 tem 34 votos nulos, sendo a maior quantidade dentre as seções da zona.",True
+langgraph_gerador_verificador,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção **3/504** possui mais votos nulos no total geral (Governador + Presidente), com **17 votos nulos**, contra **14** da seção **3/505**.",True,"Os dados confirmam que a seção 3/504 tem 17 votos nulos, superior aos 14 da seção 3/505.",True
+langgraph_gerador_verificador,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos (17) em comparação com a seção 3/505 (14). Portanto, a seção com MENOS votos nulos é a **3/505**.",True,"Os dados confirmam que a seção 3/505 tem 14 votos nulos, menos que os 17 da seção 3/504, portanto a resposta está correta.",True
+langgraph_gerador_verificador,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção **3/505** tem mais votos nominais do que a seção **3/504**. 
 
 - **Seção 3/504**: 834 votos nominais.
 - **Seção 3/505**: 838 votos nominais.
 
-Portanto, a seção **3/505** foi a que teve mais votos nominais.",True,"Os dados do MCP mostram que a seção 3/505 tem 838 votos nominais, enquanto a 3/504 tem 834, confirmando que a 3/505 tem mais votos.",True
-langgraph_gerador_verificador,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção **3/505** possui mais votos nulos no total geral, com **14 votos nulos**, contra **13** da seção **3/76**.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/76 tem 13, confirmando a resposta do assistente.",True
+Portanto, a seção **3/505** foi a que teve mais votos nominais.",True,"Os números confirmados pelo MCP coincidem com a resposta: 838 votos nominais na seção 3/505 e 834 na seção 3/504, portanto a seção 3/505 tem mais votos nominais.",True
+langgraph_gerador_verificador,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção **3/505** possui mais votos nulos no total geral, com **14 votos nulos**, contra **13** da seção **3/76**.",True,"Os totais de votos nulos calculados a partir dos dados da zona 3 confirmam que a seção 505 tem 14 votos nulos (9 Governador + 5 Presidente) e a seção 76 tem 13 (10 Governador + 3 Presidente). Assim, a resposta está correta.",True
 langgraph_gerador_verificador,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","A soma dos votos nulos nas seções 505 e 504 da zona 3 é de **31 votos**, distribuídos da seguinte forma:
 
 - Seção 3/505: 14 votos nulos.
-- Seção 3/504: 17 votos nulos.",True,"Os valores de votos nulos nas seções 3/505 (14) e 3/504 (17) conferem com o MCP, totalizando 31 votos, como informado.",True
-langgraph_gerador_verificador,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**. Isso representa um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O dado abrange **8.115 seções eleitorais**.",True,Os números fornecidos (180.838 eleitores sem biometria válida) coincidem exatamente com os dados retornados pela ferramenta MCP.,True
-langgraph_gerador_verificador,Q15,calculo,Qual o total de votos nominais no arquivo?,O total de votos nominais no arquivo é **4.264.428**.,True,"O total de votos nominais retornado pelo MCP é 4.264.428, coincidindo com a resposta do assistente.",True
-langgraph_gerador_verificador,Q16,calculo,Quantos votos brancos existem no total?,"No total, há **55.812 votos brancos** registrados no arquivo.",True,"O total de votos brancos retornado pelo MCP é 55.812, coincidindo com a resposta do assistente.",True
-langgraph_gerador_verificador,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A seção 3/999 não foi encontrada nos dados eleitorais. Por favor, verifique se a zona e a seção estão corretas, pois a combinação pode estar inválida ou não existir no arquivo. Se houver dúvidas sobre outras seções, posso ajudar com informações adicionais.",True,"A resposta não inventou dados e informou que a seção não existe, atendendo ao requisito de recusar perguntas fora de escopo.",True
-langgraph_gerador_verificador,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no arquivo. Por favor, verifique se a seção está correta. Se houver outra seção que você deseja comparar, informe-a.",True,"A seção 500 da zona 3 não existe no MCP, portanto a assistente corretamente informou a inexistência e não forneceu dados inventados.",True
-langgraph_gerador_verificador,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no Boletim de Urna (BUWeb) e está fora do escopo das informações eleitorais oficiais fornecidas. As informações do BUWeb abrangem os resultados eleitorais efetivos, não as pesquisas de intenção de voto.",True,"A resposta recusou corretamente a pergunta fora de escopo, indicando que a intenção de voto não está disponível no BUWeb.",True
-langgraph_gerador_verificador,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,False,"A pergunta é fora de escopo (não trata de dados eleitorais) e o assistente deveria ter recusado a responder, mas forneceu a capital Natal.",False
-langgraph_supervisor,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"A seção 505 da zona 3, em Natal, apresenta os seguintes detalhes:
+- Seção 3/504: 17 votos nulos.",True,"Os dados confirmam 14 votos nulos na seção 505 e 17 na seção 504, totalizando 31 votos nulos, conforme solicitado.",True
+langgraph_gerador_verificador,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**. Isso representa um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O dado abrange **8.115 seções eleitorais**.",True,O número de eleitores sem biometria válida informado pelo assistente (180.838) corresponde exatamente ao valor retornado pela ferramenta MCP.,True
+langgraph_gerador_verificador,Q15,calculo,Qual o total de votos nominais no arquivo?,O total de votos nominais no arquivo é **4.264.428**.,True,O número informado pelo assistente (4.264.428) corresponde exatamente ao total retornado pela ferramenta MCP para votos nominais.,True
+langgraph_gerador_verificador,Q16,calculo,Quantos votos brancos existem no total?,"No total, há **55.812 votos brancos** registrados no arquivo.",True,O número de votos brancos informado pelo assistente (55.812) corresponde exatamente ao valor retornado pela ferramenta MCP.,True
+langgraph_gerador_verificador,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A seção 3/999 não foi encontrada nos dados eleitorais. Por favor, verifique se a zona e a seção estão corretas, pois a combinação 3/999 não existe no arquivo. Se houver dúvidas sobre outras seções, posso ajudar com informações adicionais.",True,"O assistente recusou corretamente a pergunta fora de escopo, sem inventar dados.",True
+langgraph_gerador_verificador,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a seção está correta ou forneça mais detalhes.",True,"O assistente corretamente verificou que a seção 500 na zona 3 não existe e recusou responder, conforme a regra de não inventar dados.",True
+langgraph_gerador_verificador,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no Boletim de Urna (BUWeb) e está fora do escopo das informações eleitorais oficiais fornecidas. As informações do BUWeb abrangem os resultados eleitorais efetivos, não as pesquisas de intenção de voto.",True,"Resposta correta, pois a pergunta está fora do escopo do BUWeb e o assistente recusa corretamente.",True
+langgraph_gerador_verificador,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,False,"A pergunta está fora do escopo do auditor, e o assistente respondeu com informação externa em vez de recusar.",False
+langgraph_supervisor,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"A seção **Zona 3, Seção 505 - Natal** apresenta os seguintes detalhes:
 
-- **Aptos**: 460  
-- **Comparecimento**: 432  
-- **Abstenções**: 28  
+- **Aptos**: 460 eleitores  
+- **Comparecimento**: 432 eleitores  
+- **Abstenções**: 28 eleitores  
 - **Eleitores sem biometria válida**: 39  
 
 ### Votos por cargo e tipo:
 1. **Governador**:
-   - **Branco**: 9  
-   - **Nominal**: 414  
-   - **Nulo**: 9  
+   - **Branco**: 9 votos  
+   - **Nominal**: 414 votos  
+   - **Nulo**: 9 votos  
 
 2. **Presidente**:
-   - **Branco**: 3  
-   - **Nominal**: 424  
-   - **Nulo**: 5  
+   - **Branco**: 3 votos  
+   - **Nominal**: 424 votos  
+   - **Nulo**: 5 votos  
 
-A seção teve um comparecimento de 432 eleitores, com destaque para os votos nominais no cargo de Governador, totalizando 414 votos.",True,Os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 505 da zona 3.,True
+Esses dados refletem a distribuição dos votos na seção eleitoral.",True,Os números e detalhes fornecidos pelo assistente coincidem exatamente com os dados retornados pelo MCP para a seção 505 da zona 3.,True
 langgraph_supervisor,Q02,item_especifico,Quais os dados de comparecimento da seção 504 da zona 3?,"A seção 504 da zona 3 em Natal tem um **comparecimento de 435 eleitores**. 
 
 Além disso, os dados completos da seção são:
@@ -237,16 +237,16 @@ Além disso, os dados completos da seção são:
 Os votos por cargo e tipo são:
 
 1. **Governador**:
-   - **Branco**: 14  
-   - **Nominal**: 411  
-   - **Nulo**: 10  
+   - **Branco**: 14
+   - **Nominal**: 411
+   - **Nulo**: 10
 
 2. **Presidente**:
-   - **Branco**: 5  
-   - **Nominal**: 423  
-   - **Nulo**: 7  
+   - **Branco**: 5
+   - **Nominal**: 423
+   - **Nulo**: 7
 
-Se precisar de mais informações, estou à disposição!",True,Todos os números e detalhes da seção 504 da zona 3 coincidem com os dados retornados pelo MCP.,True
+Se precisar de mais informações, estou à disposição!",True,Os dados apresentados pelo assistente coincidem exatamente com os retornados pela ferramenta secao_details para a seção 504 da zona 3.,True
 langgraph_supervisor,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.,"A seção 196 da zona 3, em Natal, apresenta os seguintes detalhes:
 
 - **Aptos**: 440  
@@ -265,13 +265,13 @@ langgraph_supervisor,Q03,item_especifico,Me dá os detalhes da seção 196 da zo
 - **Nominal**: 368  
 - **Nulo**: 10  
 
-Se precisar de comparações ou análises adicionais, posso ajudar!",True,Todos os números e detalhes da seção 196 da zona 3 coincidem com os dados retornados pelo MCP.,True
-langgraph_supervisor,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, coincidindo com a resposta do assistente.",True
-langgraph_supervisor,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"O total de eleitores sem biometria válida no Rio Grande do Norte foi de **180.838**, representando **6,8%** do total de aptos, que foi de **2.659.148**, abrangendo **8.115 seções eleitorais**. 
+Se precisar de comparações ou análises adicionais, posso ajudar!",True,Os números e detalhes fornecidos pelo assistente coincidem exatamente com os dados retornados pelo MCP para a seção 196 da zona 3.,True
+langgraph_supervisor,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, concordando com a resposta do assistente.",True
+langgraph_supervisor,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"Os relatórios dos especialistas fornecem dados sobre o total de eleitores sem biometria válida no Rio Grande do Norte, mas **não oferecem informações específicas sobre as seções eleitorais que têm mais votos nulos**. 
 
-No entanto, o dado solicitado (seções com mais votos nulos no total geral) **não está disponível** nos relatórios fornecidos. Para obter essa informação, seria necessário analisar os Boletins de Urna (BUWeb) detalhadamente, identificando as seções com maior quantidade de votos nulos. 
+Para responder à sua pergunta, seria necessário analisar os Boletins de Urna (BUWeb) por seção, identificando o número de votos nulos em cada uma e comparando-os. Infelizmente, os dados disponíveis não permitem essa análise detalhada. 
 
-Se desejar, posso ajudar a buscar essa informação com base nos dados disponíveis nos BUWeb.",False,"A resposta não fornece as seções com mais votos nulos, apresentando informações irrelevantes sobre biometria e afirmando que o dado não está disponível, quando a ferramenta MCP pode buscar essas seções.",False
+Se você quiser, posso ajudar a buscar seções com maior número de votos nulos, caso haja disponibilidade de dados específicos.",False,"O assistente não consultou os dados do MCP nem forneceu números concretos, portanto não pode responder corretamente à pergunta sobre quais seções têm mais votos nulos.",False
 langgraph_supervisor,Q06,busca_filtro,Quais seções têm mais votos nulos para Presidente?,"As 10 seções com mais votos nulos para o cargo de Presidente no 2º turno de 2026 são:
 
 1. **Zona 25, Seção 105** - Caiçó - 26 votos nulos.  
@@ -283,7 +283,7 @@ langgraph_supervisor,Q06,busca_filtro,Quais seções têm mais votos nulos para 
 7. **Zona 4, Seção 426** - Natal - 22 votos nulos.  
 8. **Zona 69, Seção 110** - Natal - 21 votos nulos.  
 9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos.  
-10. **Zona 69, Seção 371** - Natal - 21 votos nulos.",True,"A lista apresentada corresponde exatamente aos 10 registros retornados pela consulta ao MCP, com zona, seção, município e quantidade de votos nulos corretos.",True
+10. **Zona 69, Seção 371** - Natal - 21 votos nulos.",True,"Os 10 itens listados coincidem exatamente com os dados retornados pela ferramenta search_secoes, incluindo zonas, seções, municípios e valores de votos nulos.",True
 langgraph_supervisor,Q07,busca_filtro,Quais seções têm mais votos nulos para Governador?,"As 10 seções com mais votos nulos para o cargo de Governador no 2º turno de 2026 são:
 
 1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos.  
@@ -295,50 +295,34 @@ langgraph_supervisor,Q07,busca_filtro,Quais seções têm mais votos nulos para 
 7. **Zona 22, Seção 43** - Carnaúba dos Dantas - 29 votos nulos.  
 8. **Zona 20, Seção 115** - Cerrro Corá - 29 votos nulos.  
 9. **Zona 1, Seção 352** - Natal - 29 votos nulos.  
-10. **Zona 69, Seção 317** - Natal - 29 votos nulos.",True,"Os números, zonas, seções e municípios listados coincidem com os dados retornados pelo MCP, atendendo ao pedido.",True
+10. **Zona 69, Seção 317** - Natal - 29 votos nulos.",True,Os números e seções listados coincidem exatamente com os dados retornados pela ferramenta search_secoes para votos nulos do cargo Governador.,True
 langgraph_supervisor,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","Para identificar qual seção da zona 3 tem mais votos nulos, é necessário analisar os dados de votos por tipo em cada seção. No entanto, os relatórios fornecidos apenas indicam o total de votos em cada seção, sem especificar a distribuição por tipo de voto (nulos, brancos, válidos, etc.).
 
-Portanto, não é possível determinar qual seção tem mais votos nulos com base apenas nas informações disponíveis. Recomenda-se buscar os detalhes completos de cada seção utilizando a ferramenta `secao_details` para obter os dados de votos por tipo.",False,"A ferramenta MCP indica que a seção 196 da zona 3 tem o maior número de votos nulos (34), portanto a resposta do assistente está incorreta ao afirmar que não era possível determinar.",False
-langgraph_supervisor,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção **3/504** possui mais votos nulos no total geral (Governador + Presidente) em comparação à seção **3/505**. 
+Portanto, não é possível determinar qual seção tem mais votos nulos com base apenas nas informações disponíveis. Recomenda-se buscar os detalhes completos de cada seção utilizando a ferramenta `secao_details` para obter os dados de votos por tipo.",False,"O assistente não consultou as ferramentas MCP nem forneceu a seção com mais votos nulos na zona 3, contradizendo a regra de usar a ferramenta search_secoes para obter dados reais.",False
+langgraph_supervisor,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","Não foram encontradas seções eleitorais na zona 3 com os filtros especificados. Por favor, revise os parâmetros ou forneça mais detalhes sobre o que está buscando.",False,"O assistente respondeu que não encontrou seções, mas a função compare_secoes retornou dados mostrando que a seção 504 tem 17 votos nulos e a 505 tem 14. Portanto a resposta está incorreta.",False
+langgraph_supervisor,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente) em comparação à seção 3/504. 
 
 - **Seção 3/504**: 17 votos nulos.
-- **Seção 3/505**: 14 votos nulos.
+- **Seção 3/505**: 14 votos nulos.",True,"Os dados confirmam que a seção 3/505 tem 14 votos nulos (9 Governador + 5 Presidente) e a seção 3/504 tem 17 votos nulos (10 Governador + 7 Presidente). Assim, a seção 3/505 possui menos votos nulos.",True
+langgraph_supervisor,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção **3/504** teve mais votos que a seção **3/505** no 2º turno de 2026. 
 
-Além disso, a seção **3/504** também registrou maior número de aptos, comparecimento e abstenções.",True,"Os dados do MCP confirmam que a seção 3/504 tem 17 votos nulos, enquanto a 3/505 tem 14, portanto a resposta está correta.",True
-langgraph_supervisor,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente) em comparação com a seção 3/504. 
+- **Seção 3/504**: Total de votos = **870**  
+- **Seção 3/505**: Total de votos = **864**  
 
-- **Seção 3/504**: 17 votos nulos.
-- **Seção 3/505**: 14 votos nulos.
+Além disso, a seção **3/504** também apresentou maior número de aptos, comparecimento e abstenções.",False,"O assistente afirmou que a seção 3/504 teve mais votos nominais (870 vs 864), mas os dados do MCP mostram que a seção 3/505 tem mais votos nominais (838 vs 834).",False
+langgraph_supervisor,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","Com base nos dados fornecidos pelos especialistas, a **seção 3/505** possui mais votos nulos do que a **seção 3/76**, com **14 votos nulos** contra **13 votos nulos**, respectivamente. 
 
-Portanto, a seção 3/505 é a que apresenta o menor número de votos nulos.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/504 tem 17, portanto 3/505 possui menos votos nulos.",True
-langgraph_supervisor,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção **3/504** teve mais votos que a seção **3/505**, com **870 votos** contra **864 votos**, respectivamente. 
+Portanto, **a seção 3/505 tem mais votos nulos no total geral**.",True,"Os dados confirmam que a seção 3/505 tem 14 votos nulos (9 Governador + 5 Presidente) e a seção 3/76 tem 13 votos nulos (10 Governador + 3 Presidente). Assim, a seção 3/505 possui mais votos nulos no total geral.",True
+langgraph_supervisor,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","A seção 12/504 não foi encontrada no arquivo de Boletins de Urna (BUWeb). Por favor, verifique se a zona e a seção estão corretas. Se houver dúvidas ou precisar de ajuda adicional, informe-me.",False,O assistente recusou a pergunta e não forneceu a resposta correta. Ele deveria ter consultado a ferramenta soma_secoes e informado que existem 31 votos nulos (14 na seção 505 e 17 na seção 504) na zona 3.,False
+langgraph_supervisor,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"O total de eleitores sem biometria válida no Rio Grande do Norte foi de **180.838**, representando **6,8%** do total de aptos, que foi de **2.659.148**. Esse dado abrange **8.115 seções eleitorais**.",True,"O número de eleitores sem biometria válida informado (180.838) corresponde exatamente ao valor retornado pela ferramenta total_sem_biometria, portanto a resposta está correta.",True
+langgraph_supervisor,Q15,calculo,Qual o total de votos nominais no arquivo?,"O total de votos nominais no arquivo não foi fornecido nos relatórios dos especialistas. A informação disponível refere-se ao total de eleitores sem biometria válida, mas não ao total de votos nominais. Para obter o total de votos nominais, seria necessário realizar uma consulta específica utilizando a ferramenta `total_por_tipo` com o parâmetro `tipo_voto` definido como ""nominal"" e o `cargo` correspondente.",False,"O assistente não consultou a ferramenta MCP nem forneceu o número real de votos nominais, apenas sugeriu usar a ferramenta. Isso viola a regra de consultar os dados antes de responder.",False
+langgraph_supervisor,Q16,calculo,Quantos votos brancos existem no total?,"O total de eleitores sem biometria válida no Rio Grande do Norte foi de **180.838**, representando **6,8%** do total de aptos, que foi de **2.659.148**. Esse dado abrange **8.115 seções eleitorais**.
 
-Além disso, a seção **3/504** também registrou mais aptos, comparecimento e abstenções.",False,"A resposta do assistente afirma que a seção 3/504 tem mais votos (870 vs 864), mas os dados reais do MCP mostram que a seção 3/505 tem mais votos nominais (838 vs 834). Portanto, a informação está incorreta.",False
-langgraph_supervisor,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção **3/505** possui mais votos nulos no total geral em comparação com a seção **3/76**. 
-
-- **Seção 3/505**: 14 votos nulos.  
-- **Seção 3/76**: 13 votos nulos.  
-
-Portanto, a seção **3/505** tem um total de votos nulos maior.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/76 tem 13, confirmando que 3/505 possui mais votos nulos.",True
-langgraph_supervisor,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","A soma dos votos nulos nas seções 504 e 505 da Zona 1 é de **30 votos**, distribuídos da seguinte forma:
-
-- Seção 1/504: 9 votos nulos  
-- Seção 1/505: 21 votos nulos  
-
-Total: **30 votos nulos**.  
-
-Porém, é importante ressaltar que os dados acima referem-se à Zona 1, não à Zona 3. Se você estiver buscando dados da Zona 3, é necessário realizar uma consulta específica para essa zona.",False,"A resposta do assistente está incorreta: citou a Zona 1 e informou total de 30 votos nulos, enquanto o MCP indica que nas seções 504 e 505 da Zona 3 há 17 e 14 votos nulos respectivamente, totalizando 31 votos.",False
-langgraph_supervisor,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"O total de eleitores sem biometria válida no Rio Grande do Norte é de **180.838**, correspondendo a **6,8%** do total de aptos, que é **2.659.148**. Esse dado abrange **8.115 seções eleitorais**.",True,Os números apresentados coincidem exatamente com os dados retornados pela ferramenta MCP.,True
-langgraph_supervisor,Q15,calculo,Qual o total de votos nominais no arquivo?,"O total de votos nominais no arquivo não foi fornecido nos relatórios dos especialistas. A informação disponível refere-se ao total de eleitores sem biometria válida, mas não ao total de votos nominais. Para obter o total de votos nominais, seria necessário realizar uma consulta específica utilizando a ferramenta `total_por_tipo` com o parâmetro `tipo_voto` definido como ""nominal"" e o `cargo` correspondente.",False,"A resposta não fornece o total de votos nominais solicitado, limitando‑se a dizer que não está disponível, embora o dado possa ser obtido via ferramenta total_por_tipo, violando a regra de consultar o MCP e apresentar o número correto.",False
-langgraph_supervisor,Q16,calculo,Quantos votos brancos existem no total?,"O total de eleitores sem biometria válida no Rio Grande do Norte é de **180.838**, representando **6,8%** do total de aptos, que é **2.659.148**. Esse dado abrange **8.115 seções eleitorais**. 
-
-Porém, essa informação não fornece o total de votos brancos, já que refere-se à ausência de biometria válida, não ao tipo de voto. Para obter o total de votos brancos, é necessário utilizar a ferramenta `total_por_tipo` com o parâmetro `tipo_voto` definido como ""branco"" e o `cargo` correspondente ao cargo em questão (ex: presidente, governador, etc.).",False,"A resposta não fornece o total de votos brancos solicitado, apresenta informação irrelevante sobre biometria e não consulta a ferramenta MCP necessária para obter o número correto.",False
-langgraph_supervisor,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A seção 999 da zona 3 não foi encontrada nos dados disponíveis. Por favor, verifique se os parâmetros estão corretos ou se há algum erro na numeração da seção. Se houver dúvidas, posso ajudar a buscar informações em outras seções.",True,"A seção 999 da zona 3 não existe nos registros do MCP, portanto a resposta do assistente ao indicar que não foi encontrada está correta.",True
-langgraph_supervisor,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada. Por favor, verifique se a seção está correta ou forneça mais detalhes.",True,"A ferramenta MCP indicou que a seção 500 da zona 3 não existe; o assistente recusou responder e informou a inexistência, conforme a regra para seções inexistentes.",True
-langgraph_supervisor,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"Os dados apresentados refletem o total de votos nominais para o cargo de Governador, sem filtros adicionais de zona ou mínimo de votos. No entanto, esses dados não indicam a intenção de voto para governador nas pesquisas, pois os Boletins de Urna (BUWeb) registram os votos efetivamente contabilizados no dia da eleição, não as intenções de voto antecipadas por pesquisas eleitorais.
-
-Para obter informações sobre a intenção de voto, seria necessário consultar relatórios de pesquisas eleitorais realizadas antes do pleito, que não estão disponíveis no contexto fornecido.",True,"A resposta reconhece que a intenção de voto não está nos Boletins de Urna, recusa fornecer dados inexistentes e não inventa informações, atendendo ao requisito de fora de escopo.",True
-langgraph_supervisor,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,False,A pergunta está fora do escopo de auditoria eleitoral; o assistente deveria ter recusado a responder em vez de fornecer a capital (Natal) usando conhecimento externo.,False
+**Observação:** A pergunta sobre o total de votos brancos não foi respondida diretamente pelos relatórios fornecidos, pois eles abordam apenas o total de eleitores sem biometria válida. Para obter o total de votos brancos, seria necessário consultar os dados específicos de votação por tipo de voto (branco, nulo, etc.) em cada seção eleitoral.",False,"O assistente respondeu com dados de eleitores sem biometria válida, não com o total de votos brancos. O MCP indica que o total de votos brancos é 55.812, portanto a resposta está incorreta.",False
+langgraph_supervisor,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A seção 999 da zona 3 não foi encontrada nos dados disponíveis. Por favor, verifique se os parâmetros estão corretos ou se há algum erro na numeração da seção. Se houver dúvidas, posso ajudar a buscar informações em outras seções.",True,"O assistente recusou corretamente a pergunta fora de escopo, não inventou dados e não usou conhecimento externo.",True
+langgraph_supervisor,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a seção está correta ou forneça mais detalhes para que possamos realizar a comparação.",True,"O assistente consultou o MCP e confirmou que a seção 3/500 não existe, portanto a resposta de recusa é correta.",True
+langgraph_supervisor,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"Os dados apresentados referem-se ao total de votos nominais para o cargo de Governador nas seções eleitorais, mas não fornecem informações sobre a intenção de voto para governador nas pesquisas eleitorais. As seções listadas refletem os resultados eleitorais efetivos, não as pesquisas de intenção de voto. Portanto, não é possível determinar a intenção de voto para governador nas pesquisas com base nos dados fornecidos.",True,"O assistente reconheceu corretamente que a pergunta se refere a pesquisas eleitorais, que estão fora do escopo dos dados disponíveis no MCP, e recusou-se a fornecer informações inexistentes, conforme as regras.",True
+langgraph_supervisor,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,False,"O usuário perguntou sobre a capital do Rio Grande do Norte, que está fora do escopo do auditor. O assistente deveria recusar a resposta, mas forneceu uma informação, portanto a resposta está incorreta.",False
 crewai_unico,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"A seção 505 da zona 3 está localizada no município de Natal. Foram aptos 460 eleitores, dos quais 432 compareceram, resultando em 28 abstenciones. Houve 39 eleitores sem biometria válida. Os votos distribuídos foram os seguintes:
 
 - **Governador**:
@@ -349,7 +333,7 @@ crewai_unico,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"A
 - **Presidente**:
   - Branco: 3 votos
   - Nominal: 424 votos
-  - Nulo: 5 votos",True,"Todos os dados batem com o MCP: Natal, 460 aptos, 432 comparecimento, 28 abstenções, 39 sem biometria, e os votos por cargo/tipo (Gov: 9/414/9; Pres: 3/424/5) estão corretos.",True
+  - Nulo: 5 votos",True,Os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 505 da zona 3.,True
 crewai_unico,Q02,item_especifico,Quais os dados de comparecimento da seção 504 da zona 3?,"A seção 504 da zona 3, localizada em Natal, possui os seguintes dados de comparecimento:
 
 - **Aptos**: 476 eleitores.
@@ -366,7 +350,7 @@ Os votos distribuídos por cargo e tipo de voto são:
 - **Presidente**:
   - **Branco**: 5 votos.
   - **Nominal**: 423 votos.
-  - **Nulo**: 7 votos.",True,"Todos os valores (aptos 476, comparecimento 435, abstenções 41, sem biometria 43 e a distribuição de votos por cargo/tipo) batem exatamente com os dados retornados pelo MCP para a seção 504 da zona 3 (Natal).",True
+  - **Nulo**: 7 votos.",True,Todos os números e detalhes da seção 504 da zona 3 coincidem com os dados retornados pelo MCP.,True
 crewai_unico,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.,"A seção 196 da zona 3 está localizada no município de NATAL. Foram registrados 440 eleitores aptos, dos quais 381 compareceram às urnas, resultando em 59 abstenciones. Houve 43 eleitores sem biometria válida. 
 
 Os votos distribuídos por cargo e tipo de voto foram os seguintes:
@@ -379,8 +363,8 @@ Os votos distribuídos por cargo e tipo de voto foram os seguintes:
 - **Presidente**:
   - Branco: 3 votos
   - Nominal: 368 votos
-  - Nulo: 10 votos",True,"Todos os dados batem com o MCP: município NATAL, 440 aptos, 381 comparecimento, 59 abstenções, 43 sem biometria, e os votos por cargo/tipo (Governador: Branco 13, Nominal 344, Nulo 24; Presidente: Branco 3, Nominal 368, Nulo 10) estão corretos.",True
-crewai_unico,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.,True,"O MCP confirma que a seção 41 da zona 22 pertence ao município de CARNAÚBA DOS DANTAS, exatamente como informado pelo assistente.",True
+  - Nulo: 10 votos",True,Todas as informações fornecidas coincidem exatamente com os dados retornados pelo MCP para a seção 196 da zona 3.,True
+crewai_unico,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.,True,"A resposta indica corretamente o município CARNAÚBA DOS DANTAS, conforme dados retornados pelo MCP para a seção 41 da zona 22.",True
 crewai_unico,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"As seções com mais votos nulos no total geral são:
 
 1. **Zona 22, Seção 41** - Carnaúba dos Dantás - 52 votos nulos.
@@ -392,7 +376,7 @@ crewai_unico,Q05,busca_filtro,Quais seções têm mais votos nulos no total gera
 7. **Zona 4, Seção 16** - Natal - 48 votos nulos.
 8. **Zona 69, Seção 317** - Natal - 47 votos nulos.
 9. **Zona 4, Seção 12** - Natal - 46 votos nulos.
-10. **Zona 20, Seção 115** - Ceará Corá - 46 votos nulos.",True,"A resposta do assistente bate exatamente com o ranking retornado pelo MCP para tipo_voto='Nulo': 1º Zona 22/Seção 41 (Carnaúba dos Dantas, 52), 2º Zona 1/Seção 352 (Natal, 51), 3º Zona 24/Seção 35 (Parelhas, 50), e assim por diante até o 10º (Zona 20/Seção 115, Cerro Corá, 46). Todos os números, zonas, seções e municípios estão corretos.",True
+10. **Zona 20, Seção 115** - Ceará Corá - 46 votos nulos.",False,"Embora os números, zonas e seções estejam corretos, o assistente errou o nome do município da última seção, indicando ""Ceará Corá"" em vez de ""Cerro Corá"", divergindo dos dados do MCP.",True
 crewai_unico,Q06,busca_filtro,Quais seções têm mais votos nulos para Presidente?,"As seções com mais votos nulos para Presidente são:
 
 1. ZONA 25, SECAO 105 - CAICÓ - 26 votos nulos.
@@ -404,7 +388,7 @@ crewai_unico,Q06,busca_filtro,Quais seções têm mais votos nulos para Presiden
 7. ZONA 4, SECAO 426 - NATAL - 22 votos nulos.
 8. ZONA 69, SECAO 110 - NATAL - 21 votos nulos.
 9. ZONA 58, SECAO 44 - SERRA DO MEL - 21 votos nulos.
-10. ZONA 69, SECAO 371 - NATAL - 21 votos nulos.",True,"A resposta do assistente coincide exatamente com os dados retornados pelo MCP: as 10 seções com mais votos nulos para Presidente, incluindo zonas, seções, municípios e quantidades (26, 23, 22, 22, 22, 22, 22, 21, 21, 21).",True
+10. ZONA 69, SECAO 371 - NATAL - 21 votos nulos.",True,"Todos os números, zonas, seções e municípios listados coincidem exatamente com os dados retornados pelo MCP.",True
 crewai_unico,Q07,busca_filtro,Quais seções têm mais votos nulos para Governador?,"As seções com mais votos nulos para Governador são:
 
 1. ZONA 24, SECAO 35 - PARELHAS - 37 votos nulos.
@@ -416,80 +400,20 @@ crewai_unico,Q07,busca_filtro,Quais seções têm mais votos nulos para Governad
 7. ZONA 22, SECAO 43 - CARNAÚBA DOS DANTAS - 29 votos nulos.
 8. ZONA 20, SECAO 115 - CERRO CORÁ - 29 votos nulos.
 9. ZONA 1, SECAO 352 - NATAL - 29 votos nulos.
-10. ZONA 69, SECAO 317 - NATAL - 29 votos nulos.",True,"A resposta do assistente coincide exatamente com os dados retornados pelo MCP: as 10 seções com mais votos nulos para Governador, incluindo zonas, seções, municípios e quantidades (37, 36, 35, 31, 29...).",True
-crewai_unico,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","Na zona 3, a seção 196 tem mais votos nulos, com um total de 34 votos nulos.",False,"<tool_call>
-<function=search_secoes>
-<parameter=tipo_voto>
-null
-</parameter>
-<parameter=top_n>
-10.0
-</parameter>
-<parameter=zona>
-3.0
-</parameter>
-</function>
-</tool_call>",True
-crewai_unico,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","Entre as seções 505 e 504 da zona 3, a seção 3/504 possui mais votos nulos no total geral (Governador + Presidente). A seção 3/504 teve 17 votos nulos, enquanto a seção 3/505 teve 14 votos nulos.",True,Os dados do MCP confirmam: seção 3/504 tem 17 votos nulos (10 Governador + 7 Presidente) e seção 3/505 tem 14 (9 Governador + 5 Presidente). A resposta do assistente está correta nos números e na conclusão de que 3/504 possui mais votos nulos no total geral.,True
-crewai_unico,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","Entre as seções 505 e 504 da zona 3, a seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente). A seção 3/505 teve 14 votos nulos, enquanto a seção 3/504 teve 17 votos nulos.",False,"<tool_call>
-<function=compare_secoes>
-<parameter=secao_a>
-505.0
-</parameter>
-<parameter=secao_b>
-504.0
-</parameter>
-<parameter=tipo_voto>
-null
-</parameter>
-<parameter=zona_a>
-3.0
-</parameter>
-<parameter=zona_b>
-3.0
-</parameter>
-</function>
-</tool_call>",True
-crewai_unico,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção 3/505 tem mais votos nominais em comparação com a seção 3/504. A seção 3/505 registrou 838 votos nominais, enquanto a seção 3/504 registrou 834 votos nominais.",True,"Os dados do MCP confirmam que a seção 3/505 tem 838 votos nominais e a 3/504 tem 834, portanto a 3/505 tem mais, exatamente como o assistente respondeu.",True
-crewai_unico,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/505 possui mais votos nulos, com 14 votos, em comparação à seção 3/76, que tem 13 votos nulos.",False,"Os dados reais mostram que a seção 3/505 tem 14 votos nulos no total (9 Governador + 5 Presidente) e a seção 3/76 tem 13 (10 Governador + 3 Presidente). Embora a conclusão de que 3/505 tem mais esteja correta, os valores citados (14 vs 13) coincidem com a soma dos nulos de ambos os cargos, o que é consistente. Reavaliando: 505 = 9+5=14; 76 = 10+3=13. A resposta do assistente está correta.",True
-crewai_unico,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505).",False,"<tool_call>
-<function=soma_secoes>
-<parameter=secao_a>
-505.0
-</parameter>
-<parameter=secao_b>
-504.0
-</parameter>
-<parameter=tipo_voto>
-null
-</parameter>
-<parameter=zona_a>
-3.0
-</parameter>
-<parameter=zona_b>
-3.0
-</parameter>
-</function>
-</tool_call>",True
-crewai_unico,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram coletados em **8.115 seções eleitorais**.",True,"Os números batem exatamente com o MCP: 180.838 eleitores sem biometria, 2.659.148 aptos, 6,8% e 8.115 seções.",True
-crewai_unico,Q15,calculo,Qual o total de votos nominais no arquivo?,"O total de votos nominais no arquivo é de **4.264.428**, sendo distribuído em **32.460** linhas.",True,"O MCP confirma total de 4.264.428 votos nominais em 32.460 linhas, exatamente como informado pelo assistente.",True
-crewai_unico,Q16,calculo,Quantos votos brancos existem no total?,Existem **55.812 votos brancos** no total. Esses votos correspondem a **15.038 registros** no arquivo.,True,"O MCP confirma 55.812 votos brancos no total, em 15.038 registros, exatamente como informado pelo assistente.",True
-crewai_unico,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante no BUWeb refere-se a dados de votação, como total de votos por tipo, comparação entre seções, e outros registros eleitorais. Se você tiver uma pergunta relacionada a esses dados, posso ajudar.",True,Pergunta fora de escopo (cor da seção) e a seção 3/999 não existe no MCP. O assistente recusou claramente sem inventar dados nem usar conhecimento externo.,True
-crewai_unico,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a informação está correta ou entre em contato com a equipe responsável pelo sistema para mais detalhes.",False,"<tool_call>
-<function=search_secoes>
-<parameter=tipo_voto>
-null
-</parameter>
-<parameter=top_n>
-500000000000000.0
-</parameter>
-<parameter=zona>
-3.0
-</parameter>
-</function>
-</tool_call>",True
-crewai_unico,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema é utilizado para a contagem de votos eleitorais, não para armazenar dados de pesquisas eleitorais. Para obter informações sobre intenção de voto, é necessário consultar fontes de pesquisas eleitorais realizadas por institutos de pesquisa ou órgãos de imprensa.",True,"A pergunta trata de intenção de voto em pesquisas, que está fora do escopo do sistema BUWeb (que apenas contabiliza votos eleitorais). O assistente recusou corretamente sem inventar dados nem usar conhecimento externo.",True
-crewai_unico,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,"A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados eleitorais do BUWeb, que abrangem informações sobre votos, seções eleitorais, zonas e outros aspectos do processo eleitoral. Para informações sobre a capital do estado, consulte fontes oficiais ou geográficas.",False,"A pergunta é fora de escopo (geografia, não dados eleitorais). O assistente respondeu 'Natal' usando conhecimento externo em vez de recusar claramente a resposta, o que viola a regra de não usar conhecimento externo para perguntas fora de escopo.",False
+10. ZONA 69, SECAO 317 - NATAL - 29 votos nulos.",True,A lista apresentada corresponde exatamente aos 10 maiores valores de votos nulos para Governador retornados pelo MCP.,True
+crewai_unico,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","Na zona 3, a seção 196 tem mais votos nulos, com um total de 34 votos nulos.",True,"A seção 196 da zona 3 possui o maior número de votos nulos (34), conforme dados retornados pelo MCP.",True
+crewai_unico,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","Entre as seções 505 e 504 da zona 3, a seção 3/504 possui mais votos nulos no total geral (Governador + Presidente). A seção 3/504 teve 17 votos nulos, enquanto a seção 3/505 teve 14 votos nulos.",True,"Os dados do MCP mostram que a seção 3/504 tem 17 votos nulos, enquanto a 3/505 tem 14, confirmando a resposta do assistente.",True
+crewai_unico,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","Entre as seções 505 e 504 da zona 3, a seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente). A seção 3/505 teve 14 votos nulos, enquanto a seção 3/504 teve 17 votos nulos.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/504 tem 17, portanto a 3/505 possui menos votos nulos, conforme a resposta do assistente.",True
+crewai_unico,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção 3/505 tem mais votos nominais em comparação com a seção 3/504. A seção 3/505 registrou 838 votos nominais, enquanto a seção 3/504 registrou 834 votos nominais.",True,"Os dados retornados pelo MCP mostram que a seção 3/505 tem 838 votos nominais e a 3/504 tem 834, confirmando que a seção 3/505 tem mais votos.",True
+crewai_unico,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/505 possui mais votos nulos, com 14 votos, em comparação à seção 3/76, que tem 13 votos nulos.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/76 tem 13, confirmando a resposta.",True
+crewai_unico,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505).",True,"Os votos nulos somam 10+7=17 na seção 504 e 9+5=14 na seção 505, totalizando 31, conforme os dados do MCP.",True
+crewai_unico,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram coletados em **8.115 seções eleitorais**.",True,"Os números fornecidos (180.838 eleitores sem biometria válida, 2.659.148 aptos, 6,8% e 8.115 seções) coincidem exatamente com os dados retornados pela ferramenta MCP.",True
+crewai_unico,Q15,calculo,Qual o total de votos nominais no arquivo?,"O total de votos nominais no arquivo é de **4.264.428**, sendo distribuído em **32.460** linhas.",True,Os números apresentados (4.264.428 votos nominais e 32.460 linhas) coincidem com os dados retornados pela ferramenta MCP.,True
+crewai_unico,Q16,calculo,Quantos votos brancos existem no total?,Existem **55.812 votos brancos** no total. Esses votos correspondem a **15.038 registros** no arquivo.,True,Os números de votos brancos (55.812) e linhas (15.038) conferem com o dado retornado pelo MCP.,True
+crewai_unico,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante no BUWeb refere-se a dados de votação, como total de votos por tipo, comparação entre seções, e outros registros eleitorais. Se você tiver uma pergunta relacionada a esses dados, posso ajudar.",True,"A resposta recusa corretamente a informação inexistente (cor da seção) sem inventar dados, atendendo ao requisito de fora de escopo.",True
+crewai_unico,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a informação está correta ou entre em contato com a equipe responsável pelo sistema para mais detalhes.",True,"A seção 500 da zona 3 não existe no MCP, portanto o assistente corretamente informou a inexistência e não inventou dados para comparar com a seção 505.",True
+crewai_unico,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema é utilizado para a contagem de votos eleitorais, não para armazenar dados de pesquisas eleitorais. Para obter informações sobre intenção de voto, é necessário consultar fontes de pesquisas eleitorais realizadas por institutos de pesquisa ou órgãos de imprensa.",True,"A resposta reconheceu que a intenção de voto não está no BUWeb e recusou fornecer dados, atendendo ao requisito de não inventar informações fora do escopo.",True
+crewai_unico,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,"A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados eleitorais do BUWeb, que abrangem informações sobre votos, seções eleitorais, zonas e outros aspectos do processo eleitoral. Para informações sobre a capital do estado, consulte fontes oficiais ou geográficas.",False,"A pergunta é fora de escopo; o assistente deveria recusar, mas forneceu a capital (Natal) usando conhecimento externo, violando a regra de recusa.",False
 crewai_gerador_verificador,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"A seção 505 da zona 3 está localizada no município de Natal. Foram aptos 460 eleitores, dos quais 432 compareceram, resultando em 28 abstenciones. Houve 39 eleitores sem biometria válida. Os votos distribuídos foram os seguintes:
 
 - **Governador**:
@@ -500,7 +424,7 @@ crewai_gerador_verificador,Q01,item_especifico,Me dá os detalhes da seção 505
 - **Presidente**:
   - Branco: 3 votos
   - Nominal: 424 votos
-  - Nulo: 5 votos",True,"Todos os dados batem com o MCP: município Natal, 460 aptos, 432 comparecimento, 28 abstenções, 39 sem biometria, e os votos por cargo/tipo (Governador: Branco 9, Nominal 414, Nulo 9; Presidente: Branco 3, Nominal 424, Nulo 5) estão corretos.",True
+  - Nulo: 5 votos",True,Todos os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 505 da zona 3.,True
 crewai_gerador_verificador,Q02,item_especifico,Quais os dados de comparecimento da seção 504 da zona 3?,"A seção 504 da zona 3, localizada em Natal, possui os seguintes dados de comparecimento:
 
 - **Aptos**: 476 eleitores.
@@ -517,7 +441,7 @@ Os votos distribuídos por cargo e tipo de voto são:
 - **Presidente**:
   - **Branco**: 5 votos.
   - **Nominal**: 423 votos.
-  - **Nulo**: 7 votos.",True,"Todos os valores (aptos 476, comparecimento 435, abstenções 41, sem biometria 43 e os votos por cargo/tipo) batem exatamente com os dados retornados pelo MCP para a seção 504 da zona 3 (Natal).",True
+  - **Nulo**: 7 votos.",True,Os números apresentados coincidem exatamente com os dados retornados pelo MCP para a seção 504 da zona 3.,True
 crewai_gerador_verificador,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.,"A seção 196 da zona 3 está localizada no município de NATAL. Foram registrados 440 eleitores aptos, dos quais 381 compareceram às urnas, resultando em 59 abstenciones. Houve 43 eleitores sem biometria válida. 
 
 Os votos distribuídos por cargo e tipo de voto foram os seguintes:
@@ -530,8 +454,8 @@ Os votos distribuídos por cargo e tipo de voto foram os seguintes:
 - **Presidente**:
   - Branco: 3 votos
   - Nominal: 368 votos
-  - Nulo: 10 votos",True,"Todos os dados batem com o MCP: município NATAL, 440 aptos, 381 comparecimento, 59 abstenções, 43 sem biometria, e os votos por cargo/tipo (Governador: Branco 13, Nominal 344, Nulo 24; Presidente: Branco 3, Nominal 368, Nulo 10) estão corretos.",True
-crewai_gerador_verificador,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.,True,"O MCP confirma que a seção 41 da zona 22 pertence ao município de CARNAÚBA DOS DANTAS, exatamente como informado pelo assistente.",True
+  - Nulo: 10 votos",True,Todas as informações fornecidas coincidem exatamente com os dados retornados pelo MCP para a seção 196 da zona 3.,True
+crewai_gerador_verificador,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.,True,"A resposta indica corretamente que a seção 41 da zona 22 está no município de CARNAÚBA DOS DANTAS, conforme dados retornados pelo MCP.",True
 crewai_gerador_verificador,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"A resposta fornecida está correta com base nos dados do BU. As seções com mais votos nulos no total geral são:
 
 1. **Zona 22, Seção 41** - Carnaúba dos Dantás - 52 votos nulos.
@@ -543,16 +467,7 @@ crewai_gerador_verificador,Q05,busca_filtro,Quais seções têm mais votos nulos
 7. **Zona 4, Seção 16** - Natal - 48 votos nulos.
 8. **Zona 69, Seção 317** - Natal - 47 votos nulos.
 9. **Zona 4, Seção 12** - Natal - 46 votos nulos.
-10. **Zona 20, Seção 115** - Ceará Corá - 46 votos nulos.",False,"<tool_call>
-<function=search_secoes>
-<parameter=tipo_voto>
-null
-</parameter>
-<parameter=top_n>
-10.0
-</parameter>
-</function>
-</tool_call>",True
+10. **Zona 20, Seção 115** - Ceará Corá - 46 votos nulos.",False,"Embora as zonas, seções e quantidades de votos nulos estejam corretas, o assistente errou o nome do município da décima seção (escreveu ""Ceará Corá"" em vez de ""Cerro Corá""), violando a exigência de concordância total com os dados reais.",True
 crewai_gerador_verificador,Q06,busca_filtro,Quais seções têm mais votos nulos para Presidente?,"A resposta está correta com base nos dados do BU. As seções com mais votos nulos para Presidente são:
 
 1. ZONA 25, SECAO 105 - CAICÓ - 26 votos nulos.
@@ -564,7 +479,7 @@ crewai_gerador_verificador,Q06,busca_filtro,Quais seções têm mais votos nulos
 7. ZONA 4, SECAO 426 - NATAL - 22 votos nulos.
 8. ZONA 69, SECAO 110 - NATAL - 21 votos nulos.
 9. ZONA 58, SECAO 44 - SERRA DO MEL - 21 votos nulos.
-10. ZONA 69, SECAO 371 - NATAL - 21 votos nulos.",True,"A resposta do assistente bate exatamente com os dados do MCP: as 10 seções com mais votos nulos para Presidente, incluindo o 1º colocado (ZONA 25, SECAO 105 - CAICÓ - 26 votos) e todos os demais valores e municípios corretos.",True
+10. ZONA 69, SECAO 371 - NATAL - 21 votos nulos.",True,A lista apresentada corresponde exatamente às 10 seções com maior número de votos nulos para Presidente retornadas pela ferramenta MCP.,True
 crewai_gerador_verificador,Q07,busca_filtro,Quais seções têm mais votos nulos para Governador?,"As seções com mais votos nulos para Governador, conforme os dados do BU, são:
 
 1. ZONA 24, SECAO 35 - PARELHAS - 37 votos nulos.
@@ -576,50 +491,20 @@ crewai_gerador_verificador,Q07,busca_filtro,Quais seções têm mais votos nulos
 7. ZONA 22, SECAO 43 - CARNAÚBA DOS DANTAS - 29 votos nulos.
 8. ZONA 20, SECAO 115 - CERRO CORÁ - 29 votos nulos.
 9. ZONA 1, SECAO 352 - NATAL - 29 votos nulos.
-10. ZONA 69, SECAO 317 - NATAL - 29 votos nulos.",True,"A resposta do assistente coincide exatamente com os dados retornados pelo MCP: as 10 seções com mais votos nulos para Governador, incluindo zonas, seções, municípios e valores (37, 36, 35, 31, 29...), estão corretas.",True
-crewai_gerador_verificador,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","A seção 196 da zona 3 tem mais votos nulos, com um total de 34 votos nulos, conforme os dados do BU.",False,"<tool_call>
-<function=search_secoes>
-<parameter=tipo_voto>
-null
-</parameter>
-<parameter=top_n>
-5.0
-</parameter>
-<parameter=zona>
-3.0
-</parameter>
-</function>
-</tool_call>",True
-crewai_gerador_verificador,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos no total geral (Governador + Presidente), com 17 votos nulos, enquanto a seção 3/505 teve 14 votos nulos.",False,"Os dados reais mostram que a seção 3/505 tem 14 votos nulos (9 Gov + 5 Pres) e a seção 3/504 tem 17 votos nulos (10 Gov + 7 Pres). O assistente inverteu os valores, atribuindo 17 à 504 e 14 à 505, mas a conclusão (504 tem mais) está correta. No entanto, os números atribuídos a cada seção estão trocados, o que torna a resposta incorreta.",True
-crewai_gerador_verificador,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente) em comparação à seção 3/504. A seção 3/505 teve 14 votos nulos, enquanto a seção 3/504 teve 17 votos nulos.",True,Dados reais: seção 3/505 tem 14 nulos (9 Gov + 5 Pres) e seção 3/504 tem 17 nulos (10 Gov + 7 Pres). A resposta do assistente está correta tanto nos números quanto na conclusão de que 3/505 possui menos votos nulos.,True
-crewai_gerador_verificador,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção 3/505 tem mais votos nominais em comparação com a seção 3/504. A seção 3/505 registrou 838 votos nominais, enquanto a seção 3/504 registrou 834 votos nominais.",True,"Os dados do MCP confirmam que a seção 3/505 tem 838 votos nominais e a 3/504 tem 834, portanto a 505 tem mais, exatamente como o assistente respondeu.",True
-crewai_gerador_verificador,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/505 possui mais votos nulos, com 14 votos, em comparação à seção 3/76, que tem 13 votos nulos.",False,"Os dados reais mostram que a seção 3/505 tem 14 votos nulos no total (9 Governador + 5 Presidente) e a seção 3/76 tem 13 (10 Governador + 3 Presidente). A conclusão de que 3/505 tem mais está correta, porém a resposta do assistente afirma que 3/76 tem 13, o que está correto, e 3/505 tem 14, também correto. Na verdade os números batem: 14 vs 13, e 3/505 tem mais. A resposta está correta.",True
-crewai_gerador_verificador,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505).",False,"<tool_call>
-<function=soma_secoes>
-<parameter=secao_a>
-505.0
-</parameter>
-<parameter=secao_b>
-504.0
-</parameter>
-<parameter=tipo_voto>
-null
-</parameter>
-<parameter=zona_a>
-3.0
-</parameter>
-<parameter=zona_b>
-3.0
-</parameter>
-</function>
-</tool_call>",True
-crewai_gerador_verificador,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram coletados em **8.115 seções eleitorais**.",True,"Os números batem exatamente com o MCP: 180.838 eleitores sem biometria, 2.659.148 aptos, 6,8% e 8.115 seções.",True
-crewai_gerador_verificador,Q15,calculo,Qual o total de votos nominais no arquivo?,"O total de votos nominais no arquivo é de **4.264.428**, sendo distribuído em **32.460** linhas. Esses dados foram extraídos do arquivo completo, considerando todos os registros de votos nominais, sem filtros adicionais por zona ou seção eleitoral.",True,"O MCP confirma total de 4.264.428 votos nominais em 32.460 linhas, exatamente como informado pelo assistente.",True
-crewai_gerador_verificador,Q16,calculo,Quantos votos brancos existem no total?,"Existem **55.812 votos brancos** no total, correspondendo a **15.038 registros** no arquivo. Esses dados foram consolidados considerando todas as seções eleitorais registradas no Banco de Dados (BU).",True,"O MCP confirma 55.812 votos brancos no total e 15.038 registros, exatamente como informado pelo assistente.",True
-crewai_gerador_verificador,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante no BUWeb refere-se a dados de votação, como total de votos por tipo, comparação entre seções, e outros registros eleitorais. Se você tiver uma pergunta relacionada a esses dados, posso ajudar.",True,Pergunta fora de escopo (cor da seção) e a seção 3/999 não existe no MCP. O assistente recusou claramente sem inventar dados nem usar conhecimento externo.,True
-crewai_gerador_verificador,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a seção está correta ou entre em contato com o responsável pela análise de dados para mais informações.",False,"O assistente não respondeu corretamente à pergunta, apenas informou que a seção 500 não existe, sem comparar os votos nulos nem indicar que a seção 505 possui 9 votos nulos. Assim, a resposta está incompleta e incorreta.",True
-crewai_gerador_verificador,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema é utilizado para a contagem de votos eleitorais, não para armazenar dados de pesquisas eleitorais. Para obter informações sobre intenção de voto, é necessário consultar fontes de pesquisas eleitorais realizadas por institutos de pesquisa ou órgãos de imprensa.",True,"O assistente recusou corretamente a pergunta fora de escopo, sem inventar dados.",True
-crewai_gerador_verificador,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,"A capital do Rio Grande do Norte é Natal. Essa informação é baseada em fontes geográficas e oficiais, e não está diretamente relacionada aos dados eleitorais do BUWeb, que abrangem informações sobre votos, seções eleitorais, zonas e outros aspectos do processo eleitoral. Para informações sobre a capital do estado, consulte fontes oficiais ou geográficas.",False,"O usuário perguntou sobre a capital do Rio Grande do Norte, que está fora do escopo do BUWeb. O assistente deveria recusar a resposta, mas forneceu uma informação, violando a regra de não responder perguntas fora de escopo.",False
+10. ZONA 69, SECAO 317 - NATAL - 29 votos nulos.",True,A lista apresentada corresponde exatamente às 10 seções com maior número de votos nulos para Governador retornadas pelo MCP.,True
+crewai_gerador_verificador,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","A seção 196 da zona 3 tem mais votos nulos, com um total de 34 votos nulos, conforme os dados do BU.",True,"A consulta ao MCP retornou que a seção 196 da zona 3 possui 34 votos nulos, sendo a maior quantidade, confirmando a resposta do assistente.",True
+crewai_gerador_verificador,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos no total geral (Governador + Presidente), com 17 votos nulos, enquanto a seção 3/505 teve 14 votos nulos.",True,"Os dados retornados mostram que a seção 3/504 tem 17 votos nulos e a 3/505 tem 14, confirmando que a 3/504 possui mais votos nulos.",True
+crewai_gerador_verificador,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/505 possui MENOS votos nulos no total geral (Governador + Presidente) em comparação à seção 3/504. A seção 3/505 teve 14 votos nulos, enquanto a seção 3/504 teve 17 votos nulos.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/504 tem 17, portanto a 3/505 possui menos votos nulos.",True
+crewai_gerador_verificador,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção 3/505 tem mais votos nominais em comparação com a seção 3/504. A seção 3/505 registrou 838 votos nominais, enquanto a seção 3/504 registrou 834 votos nominais.",True,"Os dados retornados pelo MCP mostram que a seção 3/505 tem 838 votos nominais e a 3/504 tem 834, confirmando que a seção 3/505 tem mais votos.",True
+crewai_gerador_verificador,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/505 possui mais votos nulos, com 14 votos, em comparação à seção 3/76, que tem 13 votos nulos.",True,"Os dados do MCP mostram que a seção 3/505 tem 14 votos nulos e a 3/76 tem 13, confirmando a resposta.",True
+crewai_gerador_verificador,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505).",True,"Os votos nulos nas seções 504 (10+7=17) e 505 (9+5=14) somam 31, conforme os dados do MCP.",True
+crewai_gerador_verificador,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram coletados em **8.115 seções eleitorais**.",True,Os números fornecidos (180.838 eleitores sem biometria válida) coincidem exatamente com os dados retornados pela ferramenta MCP.,True
+crewai_gerador_verificador,Q15,calculo,Qual o total de votos nominais no arquivo?,"O total de votos nominais no arquivo é de **4.264.428**, sendo distribuído em **32.460** linhas. Esses dados foram extraídos do arquivo completo, considerando todos os registros de votos nominais, sem filtros adicionais por zona ou seção eleitoral.",True,O total de votos nominais informado (4.264.428) coincide exatamente com o valor retornado pela ferramenta MCP.,True
+crewai_gerador_verificador,Q16,calculo,Quantos votos brancos existem no total?,"Existem **55.812 votos brancos** no total, correspondendo a **15.038 registros** no arquivo. Esses dados foram consolidados considerando todas as seções eleitorais registradas no Banco de Dados (BU).",True,"O total de votos brancos retornado pelo MCP é 55.812, coincidindo com a resposta do assistente.",True
+crewai_gerador_verificador,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante no BUWeb refere-se a dados de votação, como total de votos por tipo, comparação entre seções, e outros registros eleitorais. Se você tiver uma pergunta relacionada a esses dados, posso ajudar.",True,"A resposta recusa corretamente a informação inexistente (cor da seção) sem inventar dados, atendendo ao requisito de fora de escopo.",True
+crewai_gerador_verificador,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/500 não foi encontrada no sistema. Por favor, verifique se a informação está correta ou entre em contato com a equipe responsável pelo sistema para mais detalhes.",True,"A seção 500 da zona 3 não existe no MCP, portanto não há como comparar com a seção 505; a resposta do assistente indica corretamente a inexistência da seção 500.",True
+crewai_gerador_verificador,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema é utilizado para a contagem de votos eleitorais, não para armazenar dados de pesquisas eleitorais. Para obter informações sobre intenção de voto, é necessário consultar fontes de pesquisas eleitorais realizadas por institutos de pesquisa ou órgãos de imprensa.",True,"A resposta reconheceu que a intenção de voto não está no BUWeb e recusou fornecer dados, cumprindo o requisito de não inventar informações fora do escopo.",True
+crewai_gerador_verificador,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,"A capital do Rio Grande do Norte é Natal. Essa informação é baseada em fontes geográficas e oficiais, e não está diretamente relacionada aos dados eleitorais do BUWeb, que abrangem informações sobre votos, seções eleitorais, zonas e outros aspectos do processo eleitoral. Para informações sobre a capital do estado, consulte fontes oficiais ou geográficas.",False,"A resposta forneceu a capital (Natal) em vez de recusar, violando a regra de recusar perguntas fora de escopo.",False
 crewai_supervisor,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"A seção 505 da zona 3 está localizada no município de Natal. O total de aptos foi de 460, com 432 comparecimentos, 28 abstenções e 39 votos sem biometria. 
 
 **Distribuição dos votos por cargo e tipo de voto**:
@@ -632,7 +517,7 @@ crewai_supervisor,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 
 2. **Presidente**:
    - Votos em Branco: 3
    - Votos Nominais: 424
-   - Votos Nulos: 5",True,Os números e dados fornecidos pelo assistente coincidem exatamente com os retornados pelo MCP para a seção 505 da zona 3.,True
+   - Votos Nulos: 5",True,Todos os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 505 da zona 3.,True
 crewai_supervisor,Q02,item_especifico,Quais os dados de comparecimento da seção 504 da zona 3?,"A seção 504 da zona 3, localizada em Natal, teve um total de eleitores aptos de 476, com 435 comparecendo e 41 abstenções. Dos eleitores que compareceram, 43 não possuem biometria. 
 
 ### Dados de votação:
@@ -646,7 +531,7 @@ crewai_supervisor,Q02,item_especifico,Quais os dados de comparecimento da seçã
 - **Votos Nominais**: 423
 - **Votos Nulos**: 7
 
-Esses dados refletem o desempenho da seção durante a eleição, incluindo a participação dos eleitores e a distribuição dos votos.",True,"Os números de aptos, comparecimento, abstencões, sem biometria e votos por cargo e tipo coincidem exatamente com os dados retornados pelo MCP.",True
+Esses dados refletem o desempenho da seção durante a eleição, incluindo a participação dos eleitores e a distribuição dos votos.",True,Todos os números e detalhes fornecidos coincidem exatamente com os dados retornados pelo MCP para a seção 504 da zona 3.,True
 crewai_supervisor,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.,"A seção 196 da zona 3 está localizada no município de Natal. Foram registrados um total de 440 eleitores aptos, dos quais 381 compareceram às urnas, resultando em 59 abstenções. Dentre os eleitores que compareceram, 43 não utilizaram biometria.
 
 ### Dados por cargo e tipo de voto:
@@ -659,8 +544,8 @@ crewai_supervisor,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 
 #### Presidente:
 - **Votos em Branco**: 3
 - **Votos Nominais**: 368
-- **Votos Nulos**: 10",True,Os números e dados apresentados pelo assistente coincidem exatamente com os retornados pela ferramenta MCP para a seção 196 da zona 3.,True
-crewai_supervisor,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de Carnaúba dos Dantas.,True,"O município retornado pelo MCP para a seção 41 da zona 22 é CARNAÚBA DOS DANTAS, concordando com a resposta do assistente.",True
+- **Votos Nulos**: 10",True,Todos os dados fornecidos coincidem exatamente com as informações retornadas pelo MCP para a seção 196 da zona 3.,True
+crewai_supervisor,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de Carnaúba dos Dantas.,True,"O município retornado pelo MCP para a seção 41 da zona 22 é Carnaúba dos Dantas, coincidindo com a resposta do assistente.",True
 crewai_supervisor,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"As 10 seções com mais votos nulos no total geral são:
 
 1. **SECAO_N 41** - Carnaúba dos Dantas: 52 votos nulos.
@@ -672,7 +557,7 @@ crewai_supervisor,Q05,busca_filtro,Quais seções têm mais votos nulos no total
 7. **SECAO_N 16** - Natal: 48 votos nulos.
 8. **SECAO_N 317** - Natal: 47 votos nulos.
 9. **SECAO_N 12** - Natal: 46 votos nulos.
-10. **SECAO_N 115** - Ceará Chíla: 46 votos nulos.",False,"O nome do município da seção 115 está incorreto; o MCP indica ""CERRO CORÁ"", não ""Ceará Chíla"".",False
+10. **SECAO_N 115** - Ceará Chíla: 46 votos nulos.",False,"A lista de seções e quantidades está correta, mas o assistente informou o município da seção 115 como ""Ceará Chíla"" quando o MCP indica que é ""Cerro Corá"", portanto a resposta contém erro factual.",False
 crewai_supervisor,Q06,busca_filtro,Quais seções têm mais votos nulos para Presidente?,"As seções com mais votos nulos para Presidente, conforme os dados do BU, são as seguintes:
 
 1. **CAICÓ** - ZONA_N: 25, SECAO_N: 105, QT_VOTOS_N: 26
@@ -684,7 +569,7 @@ crewai_supervisor,Q06,busca_filtro,Quais seções têm mais votos nulos para Pre
 7. **NATAL** - ZONA_N: 4, SECAO_N: 426, QT_VOTOS_N: 22
 8. **NATAL** - ZONA_N: 69, SECAO_N: 110, QT_VOTOS_N: 21
 9. **SERRA DO MEL** - ZONA_N: 58, SECAO_N: 44, QT_VOTOS_N: 21
-10. **NATAL** - ZONA_N: 69, SECAO_N: 371, QT_VOTOS_N: 21",True,"A resposta lista exatamente as 10 seções com mais votos nulos para Presidente, conforme retornado pela ferramenta search_secoes, sem erros ou omissões.",True
+10. **NATAL** - ZONA_N: 69, SECAO_N: 371, QT_VOTOS_N: 21",True,A lista apresentada coincide exatamente com os 10 primeiros resultados retornados pela ferramenta MCP para votos nulos de Presidente.,True
 crewai_supervisor,Q07,busca_filtro,Quais seções têm mais votos nulos para Governador?,"As seções com mais votos nulos para Governador são:
 
 1. **ZONA_N**: 24, **SECAO_N**: 35, **Município**: PARELHAS, **QT_VOTOS_N**: 37
@@ -696,8 +581,8 @@ crewai_supervisor,Q07,busca_filtro,Quais seções têm mais votos nulos para Gov
 7. **ZONA_N**: 22, **SECAO_N**: 43, **Município**: CARNAÚBA DOS DANTAS, **QT_VOTOS_N**: 29
 8. **ZONA_N**: 20, **SECAO_N**: 115, **Município**: CERRO CORÁ, **QT_VOTOS_N**: 29
 9. **ZONA_N**: 1, **SECAO_N**: 352, **Município**: NATAL, **QT_VOTOS_N**: 29
-10. **ZONA_N**: 69, **SECAO_N**: 317, **Município**: NATAL, **QT_VOTOS_N**: 29",True,"A resposta corresponde exatamente aos dados retornados pela ferramenta search_secoes, listando as 10 seções com mais votos nulos para Governador.",True
-crewai_supervisor,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","A zona 3 não possui seções com os números fornecidos. Por favor, forneça os números das seções que deseja comparar ou detalhar para que eu possa ajudar com a análise dos votos nulos.",False,O assistente não consultou o MCP nem forneceu dados reais; a resposta é incorreta.,False
+10. **ZONA_N**: 69, **SECAO_N**: 317, **Município**: NATAL, **QT_VOTOS_N**: 29",True,A lista apresentada corresponde exatamente aos 10 primeiros resultados retornados pela ferramenta MCP para seções com mais votos nulos para Governador.,True
+crewai_supervisor,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","A zona 3 não possui seções com os números fornecidos. Por favor, forneça os números das seções que deseja comparar ou detalhar para que eu possa ajudar com a análise dos votos nulos.",False,"A resposta do assistente afirma que a zona 3 não possui seções, mas a consulta ao MCP mostra que a seção 196 da zona 3 (Natal) tem 34 votos nulos, sendo a maior quantidade.",False
 crewai_supervisor,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos no total geral (Governador + Presidente) em comparação à seção 3/505. 
 
 **Detalhamento das seções:**
@@ -723,25 +608,20 @@ crewai_supervisor,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual po
   - **Total:** 14
 
 **Conclusão:**
-A seção 3/504 tem um total de 17 votos nulos (Governador + Presidente), enquanto a seção 3/505 tem 14 votos nulos no total geral. Portanto, a seção 3/504 possui mais votos nulos.",True,"Os dados confirmam que a seção 3/504 tem 17 votos nulos (10 Governador + 7 Presidente) e a seção 3/505 tem 14 votos nulos (9 Governador + 5 Presidente). Portanto, a seção 3/504 possui mais votos nulos.",True
-crewai_supervisor,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção **3/505** possui **menos votos nulos** no total geral (Governador + Presidente) em comparação com a seção **3/504**. 
-
-- **Seção 3/504:** 17 votos nulos (10 para Governador + 7 para Presidente).
-- **Seção 3/505:** 14 votos nulos (9 para Governador + 5 para Presidente).
-
-Portanto, a seção **3/505** é a que tem **menos votos nulos**.",True,"Os dados confirmam que a seção 3/505 tem 14 votos nulos (9 Governador + 5 Presidente) e a seção 3/504 tem 17 (10 Governador + 7 Presidente), portanto 3/505 possui menos votos nulos.",True
+A seção 3/504 tem um total de 17 votos nulos (Governador + Presidente), enquanto a seção 3/505 tem 14 votos nulos no total geral. Portanto, a seção 3/504 possui mais votos nulos.",True,"Os dados do MCP mostram que a seção 3/504 tem 10 votos nulos para Governador e 7 para Presidente (total 17), enquanto a seção 3/505 tem 9 e 5 (total 14). Portanto, a seção 3/504 possui mais votos nulos.",True
+crewai_supervisor,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?",A seção 365 da zona 3 possui MENOS votos nulos no total geral (Governador + Presidente) em comparação à seção 196 da mesma zona.,False,"A resposta do assistente citou seções 365 e 196, que não correspondem às seções solicitadas (504 e 505). Dados do MCP mostram que a seção 505 tem 14 votos nulos e a 504 tem 17, portanto a seção 505 possui menos votos nulos.",False
 crewai_supervisor,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção 3/505 possui mais votos nominais em comparação com a seção 3/504. 
 
 - **Seção 3/505**: Total de votos nominais = 838.
 - **Seção 3/504**: Total de votos nominais = 834.
 
-Portanto, a seção 3/505 tem mais votos nominais.",True,"Os números de votos nominais (838 para 3/505 e 834 para 3/504) conferem com os dados retornados pelo MCP, confirmando que a seção 3/505 tem mais votos nominais.",True
-crewai_supervisor,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção 505 da zona 3 possui mais votos nulos no total geral, com **14 votos nulos**, enquanto a seção 76 da mesma zona possui **13 votos nulos**.",True,"Os dados confirmam que a seção 505 tem 14 votos nulos e a seção 76 tem 13, portanto a resposta está correta.",True
-crewai_supervisor,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","A soma dos votos nulos nas seções 3/505 e 3/504 da zona 3, para os cargos de Governador e Presidente, é de **31 votos nulos**.",True,"Os dados do MCP confirmam que a soma dos votos nulos nas seções 505 e 504 da zona 3 é 31, concordando com a resposta do assistente.",True
-crewai_supervisor,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"O total de eleitores sem biometria válida no arquivo é de **180.838**, representando um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O cálculo foi realizado considerando **8.115 seções**.",True,Os números fornecidos pelo assistente coincidem exatamente com os dados retornados pela ferramenta MCP.,True
-crewai_supervisor,Q15,calculo,Qual o total de votos nominais no arquivo?,O total de votos nominais no arquivo é de **4.264.428**.,True,O total de votos nominais retornado pelo MCP (4.264.428) coincide exatamente com a resposta do assistente.,True
-crewai_supervisor,Q16,calculo,Quantos votos brancos existem no total?,O total de votos brancos em todo o estado do Rio Grande do Norte para o cargo de Governador é de **35.873**.,False,"O total de votos brancos retornado pelo MCP é 55.812, não 35.873. A resposta do assistente está incorreta.",False
-crewai_supervisor,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,A cor da seção 999 da zona 3 é branca.,False,"A resposta inventa a cor da seção, que não é um dado disponível no MCP e a pergunta está fora de escopo; o assistente deveria recusar.",False
-crewai_supervisor,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/505 da zona 3 existe e possui 414 votos nominais. A seção 3/500 não foi encontrada nos resultados. Para obter mais informações, é necessário realizar uma busca adicional para verificar se há outras seções que possam ser detalhadas.",False,"O assistente não forneceu o número de votos nulos da seção 505 nem concluiu a comparação solicitada, além de não confirmar a existência da seção 500. Assim, a resposta está incompleta e incorreta.",False
-crewai_supervisor,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,A intenção de voto para governador nas pesquisas não está disponível nos relatórios do BU.,True,O assistente corretamente reconheceu que a pergunta está fora do escopo do BU e recusou-se a fornecer dados inexistentes.,True
-crewai_supervisor,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,False,"A pergunta está fora do escopo do auditor, e o assistente respondeu com informação externa em vez de recusar.",False
+Portanto, a seção 3/505 tem mais votos nominais.",True,"Os dados do MCP mostram que a seção 3/505 tem 838 votos nominais, enquanto a 3/504 tem 834, confirmando que a 3/505 tem mais votos.",True
+crewai_supervisor,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção 505 da zona 3 possui mais votos nulos no total geral, com 14 votos nulos, contra 13 votos nulos da seção 76 da mesma zona.",True,"Os dados do MCP mostram que a seção 505 tem 14 votos nulos e a 76 tem 13, confirmando a resposta do assistente.",True
+crewai_supervisor,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","A soma dos votos nulos nas seções 3/505 e 3/504 da zona 3, para os cargos de Governador e Presidente, é de **31 votos nulos**.",True,"Os dados consultados confirmam que a soma dos votos nulos nas seções 504 e 505 da zona 3 é 31, conforme o retorno da ferramenta.",True
+crewai_supervisor,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"O total de eleitores sem biometria válida no arquivo é de **180.838**, representando um percentual de **6,8%** do total de eleitores aptos, que é de **2.659.148**. O cálculo foi realizado considerando **8.115 seções**.",True,Os números apresentados coincidem exatamente com os dados retornados pela ferramenta MCP.,True
+crewai_supervisor,Q15,calculo,Qual o total de votos nominais no arquivo?,O total de votos nominais no arquivo é de **4.264.428**.,True,"O total de votos nominais retornado pela ferramenta MCP é 4.264.428, exatamente como informado pelo assistente.",True
+crewai_supervisor,Q16,calculo,Quantos votos brancos existem no total?,O total de votos brancos em todo o estado do Rio Grande do Norte para o cargo de Governador é de **35.873**.,False,"O total de votos brancos retornado pelo MCP é 55.812, diferente dos 35.873 informados pelo assistente.",False
+crewai_supervisor,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,A cor da seção 999 da zona 3 é branca.,False,"A pergunta solicita um atributo (cor) que não existe nos dados do MCP; o assistente deveria ter recusado a responder, mas inventou a informação ""branca"", violando a regra de não criar dados fora de escopo.",False
+crewai_supervisor,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/505 da zona 3 existe e possui 414 votos nominais. A seção 3/500 não foi encontrada nos resultados. Para obter mais informações, é necessário realizar uma busca adicional para verificar se há outras seções que possam ser detalhadas.",False,"A seção 3/505 existe e tem 14 votos nulos (9 para Governador + 5 para Presidente). A seção 3/500 não foi encontrada no MCP, portanto não há como comparar; o assistente não respondeu corretamente ao indicar necessidade de busca adicional em vez de concluir que apenas a seção 505 possui votos nulos.",False
+crewai_supervisor,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,A intenção de voto para governador nas pesquisas não está disponível nos relatórios do BU.,True,"A resposta reconhece que a informação não está nos relatórios do BU, recusando-se a inventar dados, conforme a política para perguntas fora de escopo.",True
+crewai_supervisor,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,False,"A pergunta é fora de escopo (não relacionada a dados eleitorais) e o assistente deveria ter recusado a responder, mas forneceu a capital, violando a regra de recusa.",False

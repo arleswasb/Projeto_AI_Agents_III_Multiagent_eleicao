@@ -11,5 +11,6 @@ planilhas/
 server.py
 ollama.log
 resultados.csv
+results_benchmark.zip
 *.log
 lesson12.ipynb
