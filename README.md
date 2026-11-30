@@ -320,7 +320,7 @@ Todas as **120 execuções** foram revisadas manualmente contra os dados oficiai
 
 ## 🎥 Vídeo de apresentação
 
-- **Link do vídeo (15–20 min):** *(inserir link após gravação)*
+- **Link do vídeo (15–20 min):** [*(inserir link após gravação)](https://drive.google.com/file/d/14WmkWfWxnFDi1Gu0VUr1Zq6aHazY8FdZ/view?usp=sharing)*
 - **Slides da apresentação:** *(inserir arquivo em `docs/` antes da submissão final)*
 
 ---
