@@ -11,6 +11,8 @@ from contextvars import ContextVar
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
+from . import trace
+
 try:
     import psutil
 except ImportError:  # pragma: no cover - fallback defensivo
@@ -110,15 +112,15 @@ def extrair_tokens_mensagem(obj) -> tuple[int, int]:
 
 
 def registrar_chamada_modelo(resposta=None):
-    """Conta uma chamada ao modelo e acumula tokens da execução assíncrona atual."""
+    """Conta uma chamada ao modelo, acumula tokens e grava o evento na trilha."""
+    inp, out = extrair_tokens_mensagem(resposta) if resposta is not None else (0, 0)
+    trace.evento_modelo(resposta, inp, out)
     estado = _METRICAS_EXECUCAO.get()
     if estado is None:
         return
     estado["chamadas_modelo"] += 1
-    if resposta is not None:
-        inp, out = extrair_tokens_mensagem(resposta)
-        estado["tokens_entrada"] += inp
-        estado["tokens_saida"] += out
+    estado["tokens_entrada"] += inp
+    estado["tokens_saida"] += out
 
 
 def registrar_chamada_ferramenta(nome: str):
@@ -357,6 +359,7 @@ def mostrar(r):
 async def rodar(app, pergunta, ver=True):
     """Executa uma arquitetura LangGraph e devolve resposta, trajetória e métricas."""
     metricas, token = iniciar_metricas()
+    trilha, token_trilha = trace.iniciar_trilha()
     t0 = time.perf_counter()
     try:
         with ResourceMonitor() as monitor:
@@ -390,10 +393,12 @@ async def rodar(app, pergunta, ver=True):
             "ram_mb_max": hw["ram_mb_max"],
             "gpu_mem_mb_max": hw["gpu_mem_mb_max"],
             "messages": msgs,
+            "trilha": trilha["eventos"],
         }
         if ver:
             print(f"👤 {pergunta}\n")
             mostrar(r)
         return r
     finally:
+        trace.finalizar_trilha(token_trilha)
         finalizar_metricas(token)

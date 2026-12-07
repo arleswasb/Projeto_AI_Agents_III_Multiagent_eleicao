@@ -21,6 +21,7 @@ from langgraph.graph.message import add_messages
 from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 
+from . import trace
 from .arq_a_gerador_verificador import (
     _ainvoke_structured,
     _build_structured_runner,
@@ -109,7 +110,9 @@ def supervisor_especialistas(ferramentas, llm, max_passos: int = 4):
         )
 
     async def no_supervisor(estado):
+        trace.definir_agente("supervisor")
         if len(estado.get("relatorios", [])) >= max_passos:
+            trace.evento("transicao", "answer", entrada={"motivo": "max_passos"})
             return {"proximo": "answer", "tarefa": ""}
         rota = await _ainvoke_structured(
             roteador,
@@ -118,6 +121,7 @@ def supervisor_especialistas(ferramentas, llm, max_passos: int = 4):
                 HumanMessage(briefing(estado)),
             ],
         )
+        trace.evento("transicao", rota.proximo, entrada={"tarefa": rota.tarefa})
         return {
             "proximo": rota.proximo,
             "tarefa": rota.tarefa,
@@ -128,6 +132,7 @@ def supervisor_especialistas(ferramentas, llm, max_passos: int = 4):
 
     def especialista(nome):
         async def no(estado):
+            trace.definir_agente(nome)
             out = await especialistas[nome].ainvoke(
                 {"messages": [HumanMessage(estado["tarefa"])]}
             )
@@ -140,6 +145,7 @@ def supervisor_especialistas(ferramentas, llm, max_passos: int = 4):
         return no
 
     async def no_redator(estado):
+        trace.definir_agente("redator")
         resp = await redator.ainvoke(
             [
                 SystemMessage(REDATOR_SYS),

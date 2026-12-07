@@ -12,6 +12,7 @@ os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
 os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 from .config import MODEL, OLLAMA_URL
+from . import trace
 from .utils import ResourceMonitor, extrair_tokens_mensagem, resumo
 
 RESPOSTA_PADRAO = (
@@ -290,6 +291,7 @@ async def rodar_crew(
                             t=time.perf_counter() - t0,
                             tokens_entrada=ev_in,
                             tokens_saida=ev_out,
+                            saida=str(getattr(ev, "response", "") or ""),
                         )
                     )
 
@@ -378,6 +380,7 @@ async def rodar_crew(
         "ram_mb_max": hw["ram_mb_max"],
         "gpu_mem_mb_max": hw["gpu_mem_mb_max"],
         "passos": passos,
+        "trilha": trace.de_passos_crew(passos, tools_names),
     }
     if ver:
         print(f"👤 {pergunta}\n")
