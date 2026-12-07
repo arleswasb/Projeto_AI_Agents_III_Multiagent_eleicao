@@ -26,6 +26,19 @@ CAMPOS = {
 }
 
 
+# Preços da API da Anthropic em dólares por milhão de tokens, conferidos em 3 de novembro de 2026.
+# Ordem: entrada, saída, leitura de cache, escrita de cache de 5 minutos, escrita de cache de 1 hora.
+# Escrita de cache custa 1,25x a entrada (5 min) ou 2x (1 h). Atualize antes de usar em outra data.
+# O Haiku 5.5 tem preço maior para prompts acima de 100 mil tokens; aqui vale a faixa menor.
+PRECOS = {
+    "claude-fable-5-2": (8.00, 40.00, 0.20, 10.00, 16.00),
+    "claude-opus-5-5": (4.00, 20.00, 0.20, 5.00, 8.00),
+    "claude-sonnet-5-5": (2.00, 10.00, 0.10, 2.50, 4.00),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125, 0.20),
+}
+PARCELAS = ("entrada", "saida", "leitura", "escrita_5m", "escrita_1h")
+
+
 def pasta_do_projeto(raiz: Path) -> Path:
     """O Claude Code nomeia a pasta trocando por '-' tudo que não é letra ou número no caminho."""
     return Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(raiz.resolve()))
@@ -67,28 +80,65 @@ def analisar(arquivo: Path) -> dict:
                 mensagens_usuario += 1
     tokens: Counter = Counter()
     modelos: Counter = Counter()
+    por_modelo: Counter = Counter()  # (modelo, parcela) -> tokens, para o cálculo de custo
     for uso, modelo in respostas.values():
         modelos[modelo] += 1
         for campo in CAMPOS:
             tokens[campo] += uso.get(campo) or 0
+        escrita = uso.get("cache_creation") or {}
+        escrita_1h = escrita.get("ephemeral_1h_input_tokens") or 0
+        por_modelo[modelo, "entrada"] += uso.get("input_tokens") or 0
+        por_modelo[modelo, "saida"] += uso.get("output_tokens") or 0
+        por_modelo[modelo, "leitura"] += uso.get("cache_read_input_tokens") or 0
+        por_modelo[modelo, "escrita_1h"] += escrita_1h
+        # Sem o detalhe por duração, toda a escrita é tratada como de 5 minutos (a mais barata).
+        por_modelo[modelo, "escrita_5m"] += (uso.get("cache_creation_input_tokens") or 0) - escrita_1h
     return {
         "respostas": len(respostas), "tokens": tokens, "modelos": modelos, "ferramentas": ferramentas,
+        "por_modelo": por_modelo,
         "usuario": mensagens_usuario, "inicio": min(instantes, default=None), "fim": max(instantes, default=None),
     }
 
 
 def somar(partes: list[dict]) -> dict:
-    total = {"respostas": 0, "tokens": Counter(), "modelos": Counter(), "ferramentas": Counter(), "usuario": 0}
+    total = {"respostas": 0, "tokens": Counter(), "modelos": Counter(), "ferramentas": Counter(),
+             "por_modelo": Counter(), "usuario": 0}
     for p in partes:
         total["respostas"] += p["respostas"]
         total["usuario"] += p["usuario"]
-        for chave in ("tokens", "modelos", "ferramentas"):
+        for chave in ("tokens", "modelos", "ferramentas", "por_modelo"):
             total[chave].update(p[chave])
     return total
 
 
 def n(valor: int) -> str:
     return f"{valor:,}".replace(",", ".")
+
+
+def usd(valor: float) -> str:
+    return f"{valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def tabela_de_custo(por_modelo: Counter) -> list[str]:
+    """Custo equivalente na API: tokens de cada parcela vezes o preço do modelo."""
+    linhas = [
+        "| Modelo | Entrada | Saída | Leitura de cache | Escrita de cache | Total (US$) |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    geral, sem_preco = 0.0, []
+    for modelo in sorted({m for m, _ in por_modelo}):
+        if modelo not in PRECOS:
+            sem_preco.append(modelo)
+            continue
+        custo = {p: por_modelo[modelo, p] * preco / 1e6 for p, preco in zip(PARCELAS, PRECOS[modelo])}
+        total = sum(custo.values())
+        geral += total
+        linhas.append(f"| {modelo} | {usd(custo['entrada'])} | {usd(custo['saida'])} | {usd(custo['leitura'])} "
+                      f"| {usd(custo['escrita_5m'] + custo['escrita_1h'])} | {usd(total)} |")
+    linhas.append(f"| **Total** | | | | | **{usd(geral)}** |")
+    if sem_preco:
+        linhas += ["", "Sem preço na tabela do script (fora do total): " + ", ".join(sem_preco)]
+    return linhas
 
 
 def relatorio(sessoes: list[Path]) -> str:
@@ -122,6 +172,7 @@ def relatorio(sessoes: list[Path]) -> str:
         "|---|---:|",
     ]
     linhas += [f"| {nome} | {q} |" for nome, q in geral["ferramentas"].most_common(12)]
+    linhas += ["", "Custo equivalente na API (US$):", ""] + tabela_de_custo(geral["por_modelo"])
     return "\n".join(linhas)
 
 
