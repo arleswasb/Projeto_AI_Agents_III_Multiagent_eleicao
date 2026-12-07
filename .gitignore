@@ -13,3 +13,4 @@ ollama.log
 resultados.csv
 *.log
 lesson12.ipynb
+.DS_Store
