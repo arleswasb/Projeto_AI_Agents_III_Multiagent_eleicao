@@ -560,3 +560,105 @@ def test_calcular_concordancia_juiz():
     assert conc["falsos_positivos_juiz"] == 1
     assert conc["falsos_negativos_juiz"] == 0
     assert conc["kappa_cohen"] is not None
+
+
+def _sistema_falso() -> dict:
+    async def runner(question: str) -> dict:
+        if "biometria" in question.lower():
+            resp, usadas = "180.838 eleitores sem biometria válida.", ["total_sem_biometria"]
+        else:
+            resp, usadas = "Seção 505, NATAL: 460 aptos, 432 comparecimento.", ["secao_details"]
+        return {
+            "resposta": resp,
+            "ferramentas_chamadas": usadas,
+            "chamadas_modelo": 2,
+            "chamadas_ferramentas": 1,
+            "latencia_s": 1.0,
+            "tokens_entrada": 100,
+            "tokens_saida": 20,
+            "tokens_total": 120,
+            "cpu_percent_max": 10.0,
+            "ram_mb_max": 100.0,
+            "gpu_mem_mb_max": None,
+            "trilha": [{"t": 0.5, "dur": 0.5, "tipo": "modelo", "agente": "assistente",
+                        "nome": "", "entrada": None, "saida": resp, "pedidos": None,
+                        "tokens_in": 100, "tokens_out": 20}],
+        }
+
+    return {
+        "langgraph_unico": SistemaAgente(
+            sistema="langgraph_unico",
+            framework="LangGraph",
+            arquitetura="agente único",
+            runner=runner,
+        )
+    }
+
+
+def _amostra_duas() -> list[dict]:
+    perguntas = evaluate.carregar_perguntas(PERGUNTAS_JSON)
+    return [p for p in perguntas if p["id"] in {"Q01", "Q14"}]
+
+
+def test_etapa_run_nao_usa_juiz_e_grava_trilhas(tmp_path: Path):
+    df_res, _df_manual, arquivos = asyncio.run(
+        evaluate.executar_benchmark(
+            _sistema_falso(),
+            perguntas=_amostra_duas(),
+            etapa="run",
+            output_dir=tmp_path,
+            salvar_copia_timestamp=False,
+            verbose=False,
+        )
+    )
+
+    csv_res = pd.read_csv(arquivos["resultados"])
+    assert list(csv_res.columns) == list(evaluate.COLUNAS_RESULTADOS)
+    assert csv_res["veredito_juiz"].isna().all()
+    auto = dict(zip(csv_res["pergunta_id"], csv_res["veredito_auto"]))
+    assert auto == {"Q01": False, "Q14": True}  # Q01 omite abstenções e biometria
+
+    trilha_path = tmp_path / "trilhas" / "langgraph_unico" / "Q14.json"
+    salvo = json.loads(trilha_path.read_text(encoding="utf-8"))
+    assert set(salvo) == {"sistema", "pergunta_id", "pergunta", "resposta", "trilha"}
+    assert salvo["trilha"][0]["tipo"] == "modelo"
+
+
+def test_etapa_judge_preenche_e_nao_rejulga(tmp_path: Path):
+    asyncio.run(
+        evaluate.executar_benchmark(
+            _sistema_falso(),
+            perguntas=_amostra_duas(),
+            etapa="run",
+            output_dir=tmp_path,
+            salvar_copia_timestamp=False,
+            verbose=False,
+        )
+    )
+    fake_client = FakeHFClient(
+        [_make_completion(content='{"veredito_juiz": true, "justificativa_juiz": "Ok."}')]
+    )
+
+    async def julgar():
+        async with judge.MCPJudge(
+            client=fake_client, tools_schema=[], tool_executor=lambda n, a: {}
+        ) as j:
+            primeira = await evaluate.julgar_resultados(
+                tmp_path, perguntas=_amostra_duas(), judge=j, verbose=False
+            )
+            chamadas = fake_client.completions.calls
+            await evaluate.julgar_resultados(
+                tmp_path, perguntas=_amostra_duas(), judge=j, verbose=False
+            )
+            return primeira, chamadas, fake_client.completions.calls
+
+    df, chamadas_1, chamadas_2 = asyncio.run(julgar())
+
+    assert df["veredito_juiz"].tolist() == [True, True]
+    assert chamadas_1 == 2 and chamadas_2 == 2  # a segunda passada não chama o juiz
+
+    csv_res = pd.read_csv(tmp_path / "resultados_execucoes.csv")
+    assert csv_res["veredito_juiz"].all()
+    assert (csv_res["justificativa_juiz"] == "Ok.").all()
+    csv_man = pd.read_csv(tmp_path / "verificacao_manual.csv", keep_default_na=False)
+    assert len(csv_man) == 2 and (csv_man["veredito_manual"] == "").all()
