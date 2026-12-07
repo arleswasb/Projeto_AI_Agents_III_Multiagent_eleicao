@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da urna ao agente · Boletins de Urna do RN</title>
+<meta name="description" content="A apuração do 2º turno de 2026 no Rio Grande do Norte, as ferramentas MCP que consultam os Boletins de Urna e seis sistemas de agentes respondendo à mesma pergunta lado a lado.">
+<script>
+  // Tema: a escolha guardada vale mais que a preferência do sistema. Roda antes do CSS para não piscar.
+  (function () {
+    var salvo = null;
+    try { salvo = localStorage.getItem('tema'); } catch (e) {}
+    var claro = salvo ? salvo === 'claro' : matchMedia('(prefers-color-scheme: light)').matches;
+    document.documentElement.dataset.tema = claro ? 'claro' : 'escuro';
+  })();
+</script>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#apuracao">Pular para o conteúdo</a>
+
+<header class="topo">
+  <nav class="nav" aria-label="Seções">
+    <span class="marca">Da urna ao agente</span>
+    <a href="#apuracao">Apuração</a>
+    <a href="#ferramentas">Ferramentas</a>
+    <a href="#arena">Arena</a>
+    <a href="#placar">Placar</a>
+    <a href="#metodo">Método</a>
+    <button class="botao tema" id="tema" type="button" aria-label="Alternar entre tema claro e escuro"></button>
+  </nav>
+</header>
+
+<main>
+  <section class="palco" id="apuracao" aria-labelledby="t-apuracao">
+    <div class="palco-grade">
+      <div class="palco-texto">
+        <p class="sobretitulo">Eleições 2026 · 2º turno · Rio Grande do Norte</p>
+        <h1 id="t-apuracao">A noite em que <em>8.115 urnas</em> falaram.</h1>
+        <p class="lide">Reviva a apuração boletim a boletim. Depois veja <strong>as ferramentas</strong> que consultam esses dados e <strong>seis sistemas de agentes</strong> disputando a mesma pergunta.</p>
+        <div class="ao-vivo">
+          <div class="relogio"><span id="tempo-hora">--:--</span><small id="tempo-secoes"></small></div>
+          <div class="ao-vivo-controles">
+            <button class="botao primario" id="tempo-play" type="button">▶ Reproduzir</button>
+            <div class="segmentado" role="group" aria-label="Velocidade da apuração" id="tempo-velocidade"></div>
+          </div>
+        </div>
+        <input type="range" id="tempo-slider" min="0" max="1" value="1" step="1" aria-label="Horário da apuração">
+        <div class="placares compacto" id="tempo-placares"></div>
+        <p class="role-dica" aria-hidden="true">Role para a história da noite ↓</p>
+      </div>
+      <ol class="capitulos" id="capitulos" aria-label="A noite em seis capítulos"></ol>
+      <div class="palco-mapa">
+        <div class="mapa-area">
+          <div class="mapa-selo" id="mapa-selo" aria-hidden="true"></div>
+          <svg id="mapa" role="img" aria-label="Mapa dos municípios do Rio Grande do Norte"></svg>
+          <div class="dica" id="mapa-dica" hidden></div>
+        </div>
+        <div class="mapa-barra">
+          <div class="segmentado" role="group" aria-label="Camada do mapa" id="mapa-camadas"></div>
+          <div class="segmentado" role="group" aria-label="Forma do mapa" id="mapa-modo"></div>
+        </div>
+        <div class="legenda" id="mapa-legenda"></div>
+      </div>
+    </div>
+    <div class="tiles" id="hero-tiles"></div>
+    <div class="apuracao-grade">
+      <div class="cartao revelar">
+        <h3>A vantagem que encolheu a noite inteira</h3>
+        <p class="nota" id="corrida-sub" style="margin-top:4px"></p>
+        <div class="corrida-area">
+          <svg id="corrida" role="img"></svg>
+          <div class="dica" id="corrida-dica" hidden></div>
+        </div>
+        <p class="nota" id="tempo-nota"></p>
+      </div>
+      <div class="cartao revelar" id="municipio-painel">
+        <p class="vazio">Clique num município do mapa para ver seus números e suas seções.</p>
+      </div>
+    </div>
+    <div class="cartao" id="secoes-painel" hidden></div>
+  </section>
+
+  <section id="ferramentas" aria-labelledby="t-ferramentas">
+    <div class="cabecalho revelar">
+      <p class="passo">2 · As ferramentas</p>
+      <h2 id="t-ferramentas">O que os agentes podem perguntar aos dados</h2>
+      <p>O modelo não faz contas nem lê o arquivo: ele escolhe uma destas dez ferramentas, publicadas por um servidor MCP, e escreve a resposta a partir do que elas devolvem. Abra uma ferramenta para ver uma chamada real e o seu retorno.</p>
+    </div>
+    <div class="ferramentas-grade" id="ferramentas-grade"></div>
+  </section>
+
+  <section id="arena" aria-labelledby="t-arena">
+    <div class="cabecalho revelar">
+      <p class="passo">3 · Os agentes</p>
+      <h2 id="t-arena">Arena: a mesma pergunta, seis sistemas</h2>
+      <p>Três arquiteturas, cada uma em dois frameworks, com o mesmo modelo local (<code>qwen3:8b</code>). Escolha uma pergunta e reproduza: cada raia mostra, no tempo real da execução, quando o modelo pensou e quando uma ferramenta respondeu.</p>
+    </div>
+    <div class="cartao arena-controle">
+      <label class="campo">
+        <span>Pergunta</span>
+        <select id="arena-pergunta"></select>
+      </label>
+      <div class="arena-pergunta-texto">
+        <p class="pergunta" id="arena-texto"></p>
+        <p class="esperado"><span>Gabarito</span> <span id="arena-esperado"></span></p>
+      </div>
+      <div class="arena-botoes">
+        <button class="botao primario" id="arena-play" type="button">▶ Reproduzir</button>
+        <button class="botao" id="arena-fim" type="button">Ir ao fim</button>
+        <div class="segmentado" role="group" aria-label="Velocidade" id="arena-velocidade"></div>
+        <span class="relogio pequeno" id="arena-relogio">0,0 s</span>
+      </div>
+      <input type="range" id="arena-slider" min="0" max="1000" value="0" step="1" aria-label="Instante da execução">
+      <div class="legenda" id="arena-legenda"></div>
+    </div>
+    <div class="raias" id="arena-raias"></div>
+    <div class="cartao" id="arena-detalhe">
+      <p class="vazio">Clique numa raia para ver, passo a passo, o que o sistema pediu e o que recebeu.</p>
+    </div>
+  </section>
+
+  <section id="placar" aria-labelledby="t-placar">
+    <div class="cabecalho revelar">
+      <p class="passo">Resultado</p>
+      <h2 id="t-placar">Placar geral</h2>
+      <p>Cada célula é uma execução. Clique para abri-la na Arena.</p>
+    </div>
+    <div class="cartao">
+      <div class="rolagem"><div id="placar-matriz"></div></div>
+      <div class="legenda" id="placar-legenda"></div>
+    </div>
+    <div class="cartao">
+      <div class="rolagem"><table class="tabela" id="placar-tabela"></table></div>
+      <p class="nota" id="placar-nota"></p>
+    </div>
+  </section>
+
+  <section id="metodo" aria-labelledby="t-metodo">
+    <div class="cabecalho revelar">
+      <p class="passo">Leia antes de concluir</p>
+      <h2 id="t-metodo">Método e limites</h2>
+    </div>
+    <div class="metodo-grade">
+      <div class="cartao"><h3>De onde vêm os dados</h3><p>Boletins de Urna (BUWeb) do TSE, 2º turno de 2026, Rio Grande do Norte: 8.115 seções em 167 municípios. Todos os números do mapa são calculados pelas mesmas funções que os agentes chamam. A malha municipal é do IBGE.</p></div>
+      <div class="cartao"><h3>O que é "acerto" aqui</h3><p>O veredito automático confere se a resposta contém os termos do gabarito e nenhum termo proibido. É rígido e pode errar nos dois sentidos. O veredito do juiz LLM, com acesso de leitura às ferramentas, é uma segunda etapa; execuções sem ele aparecem como <em>juiz pendente</em>.</p></div>
+      <div class="cartao"><h3>Uma rodada por sistema</h3><p>Cada sistema respondeu cada pergunta uma única vez. Diferenças pequenas entre sistemas podem não se repetir. Os tempos dependem do hardware desta rodada, indicado abaixo, e não são comparáveis aos de outras rodadas.</p></div>
+      <div class="cartao" id="metodo-ambiente"><h3>Ambiente desta rodada</h3></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Projeto acadêmico · DCA0305 Machine Learning-Based Systems Design · UFRN · <a href="https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao">código no GitHub</a></p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
