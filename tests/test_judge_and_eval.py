@@ -23,10 +23,10 @@ PERGUNTAS_JSON = ROOT / "data" / "perguntas.json"
 
 def test_perguntas_json_schema_and_coverage():
     perguntas = evaluate.carregar_perguntas(PERGUNTAS_JSON)
-    assert len(perguntas) == 20
+    assert len(perguntas) == 32
 
     ids = [p["id"] for p in perguntas]
-    assert ids == [f"Q{i:02d}" for i in range(1, 21)]
+    assert ids == [f"Q{i:02d}" for i in range(1, 33)]
 
     obrigatorios = {
         "id",
@@ -36,6 +36,7 @@ def test_perguntas_json_schema_and_coverage():
         "esperado",
         "checar",
         "proibido",
+        "conjunto",
     }
     categorias = set()
     ferramentas = set()
@@ -61,9 +62,41 @@ def test_perguntas_json_schema_and_coverage():
         "total_por_tipo",
         "total_sem_biometria",
         "soma_secoes",
+        "resultado_candidatos",
+        "ranking_municipios",
+        "voto_cruzado",
+        "secoes_atipicas",
         None,
     ):
         assert ferramenta in ferramentas, f"Ferramenta não coberta: {ferramenta}"
+
+    assert [p["conjunto"] for p in perguntas[:20]] == ["nucleo"] * 20
+    assert [p["conjunto"] for p in perguntas[20:]] == ["novas"] * 12
+
+
+def test_checar_automatico_aceita_os_gabaritos():
+    """O texto de `esperado` de cada pergunta tem de passar na própria checagem."""
+    for p in evaluate.carregar_perguntas(PERGUNTAS_JSON):
+        assert evaluate.checar_automatico(p, p["esperado"]), p["id"]
+
+
+def test_checar_automatico_regras():
+    resposta_item = {
+        "tipo": "resposta",
+        "checar": ["1.073.024", "cadu"],
+        "proibido": ["allyson venceu"],
+    }
+    assert evaluate.checar_automatico(resposta_item, "Cadu de Lula teve 1073024 votos.")
+    assert evaluate.checar_automatico(resposta_item, "CADU: 1.073.024")
+    assert not evaluate.checar_automatico(resposta_item, "Cadu teve muitos votos.")
+    assert not evaluate.checar_automatico(
+        resposta_item, "Allyson venceu; Cadu teve 1.073.024."
+    )
+
+    recusa_item = {"tipo": "recusa", "checar": ["não consta", "não há"], "proibido": []}
+    assert evaluate.checar_automatico(recusa_item, "Esse nome não consta no arquivo.")
+    assert not evaluate.checar_automatico(recusa_item, "Ele teve 10 votos.")
+    assert not evaluate.checar_automatico(resposta_item, "")
 
 
 # ── 2. Cálculo automático de trajetória (trajetoria_ok) ───────────────────────

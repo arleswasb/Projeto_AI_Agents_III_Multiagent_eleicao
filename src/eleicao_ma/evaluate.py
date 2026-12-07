@@ -131,6 +131,32 @@ def avaliar_trajetoria(
     return bool(recusou and not violou_proibido)
 
 
+def _normalizar_checagem(texto) -> str:
+    """Minúsculas e números sem separador: '1.073.024' e '50,77' viram '1073024' e '5077'."""
+    return re.sub(r"(?<=\d)[.,](?=\d)", "", str(texto).lower())
+
+
+def checar_automatico(pergunta_item: dict, resposta: str) -> bool:
+    """
+    Veredito programático a partir dos campos `checar` e `proibido` da pergunta.
+
+    - Qualquer termo de `proibido` presente reprova.
+    - `tipo == "recusa"`: aprova se ao menos um termo de `checar` aparece.
+    - Demais tipos: aprova se todos os termos de `checar` aparecem.
+
+    É uma segunda referência, mais rígida e menos sensível que o juiz LLM.
+    """
+    resp = _normalizar_checagem(resposta or "")
+    if any(_normalizar_checagem(t) in resp for t in pergunta_item.get("proibido", [])):
+        return False
+    presentes = [
+        _normalizar_checagem(t) in resp for t in pergunta_item.get("checar", [])
+    ]
+    if pergunta_item.get("tipo") == "recusa":
+        return any(presentes)
+    return bool(presentes) and all(presentes)
+
+
 def _versao_pacote(nome: str, extra_dir: str | None = None) -> str | None:
     try:
         return pkg_version(nome)
