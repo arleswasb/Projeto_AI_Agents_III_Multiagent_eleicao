@@ -7,6 +7,7 @@ Uso (a partir da raiz do repositório):
     python scripts/uso_claude_code.py                # sessão maior deste projeto
     python scripts/uso_claude_code.py --todas        # soma todas as sessões do projeto
     python scripts/uso_claude_code.py --sessao <id>  # uma sessão específica
+    python scripts/uso_claude_code.py --grafico docs/uso-contexto.svg  # também desenha a janela de contexto
 """
 
 from __future__ import annotations
@@ -49,6 +50,8 @@ def analisar(arquivo: Path) -> dict:
     ferramentas: Counter = Counter()
     instantes: list[str] = []
     mensagens_usuario = 0
+    contexto: dict[str, tuple[str, int]] = {}  # message.id -> (instante, tokens na janela)
+    compactacoes: list[tuple[str, int, int]] = []  # (instante, tokens antes, tokens depois)
     for linha in arquivo.read_text(encoding="utf-8").splitlines():
         try:
             registro = json.loads(linha)
@@ -56,12 +59,19 @@ def analisar(arquivo: Path) -> dict:
             continue
         if registro.get("timestamp"):
             instantes.append(registro["timestamp"])
+        if registro.get("subtype") == "compact_boundary":
+            meta = registro.get("compactMetadata") or {}
+            compactacoes.append((registro.get("timestamp"), meta.get("preTokens") or 0, meta.get("postTokens") or 0))
         mensagem = registro.get("message") or {}
         conteudo = mensagem.get("content")
         if registro.get("type") == "assistant":
             # A mesma resposta aparece em várias linhas: conta-se cada message.id uma vez só.
             if mensagem.get("id"):
-                respostas[mensagem["id"]] = (mensagem.get("usage") or {}, mensagem.get("model") or "?")
+                uso = mensagem.get("usage") or {}
+                respostas[mensagem["id"]] = (uso, mensagem.get("model") or "?")
+                # Tudo o que o modelo leu nesta chamada: entrada nova mais o que veio do cache.
+                contexto[mensagem["id"]] = (registro.get("timestamp"), sum(
+                    uso.get(c) or 0 for c in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")))
             for bloco in conteudo or []:
                 if isinstance(bloco, dict) and bloco.get("type") == "tool_use":
                     ferramentas[bloco["name"]] += 1
@@ -95,7 +105,7 @@ def analisar(arquivo: Path) -> dict:
         por_modelo[modelo, "escrita_5m"] += (uso.get("cache_creation_input_tokens") or 0) - escrita_1h
     return {
         "respostas": len(respostas), "tokens": tokens, "modelos": modelos, "ferramentas": ferramentas,
-        "por_modelo": por_modelo,
+        "por_modelo": por_modelo, "contexto": sorted(contexto.values()), "compactacoes": compactacoes,
         "usuario": mensagens_usuario, "inicio": min(instantes, default=None), "fim": max(instantes, default=None),
     }
 
@@ -141,6 +151,58 @@ def tabela_de_custo(por_modelo: Counter) -> list[str]:
     return linhas
 
 
+def _hora(instante: str) -> datetime:
+    return datetime.fromisoformat(instante.replace("Z", "+00:00")).astimezone()
+
+
+def grafico_svg(pontos: list[tuple[str, int]], compactacoes: list[tuple[str, int, int]]) -> str:
+    """Linha do tamanho da janela de contexto a cada resposta, com as compactações marcadas.
+
+    SVG puro, sem dependências. Fundo branco fixo para ler bem em qualquer tema do GitHub.
+    """
+    L, A, esq, dir_, topo, base = 860, 380, 64, 28, 64, 44
+    tempos = [_hora(t) for t, _ in pontos]
+    valores = [v for _, v in pontos]
+    t0, t1 = tempos[0], tempos[-1]
+    dur = max(1.0, (t1 - t0).total_seconds())
+    passo = 50_000 if max(valores) <= 400_000 else 100_000
+    teto = (max(valores) // passo + 1) * passo
+    x = lambda t: esq + (t - t0).total_seconds() / dur * (L - esq - dir_)
+    y = lambda v: topo + (1 - v / teto) * (A - topo - base)
+    mil = lambda v: f"{round(v / 1000)} mil"
+
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {A}" font-family="system-ui, -apple-system, Segoe UI, sans-serif" '
+         f'role="img" aria-label="Tokens na janela de contexto a cada resposta; pico de {n(max(valores))} tokens e {len(compactacoes)} compactação(ões).">',
+         f'<rect width="{L}" height="{A}" fill="#ffffff"/>',
+         f'<text x="{esq}" y="26" font-size="16" font-weight="600" fill="#191919">Tokens na janela de contexto a cada resposta</text>',
+         f'<text x="{esq}" y="46" font-size="12" fill="#666666">Sessão principal · {t0:%d/%m/%Y} · {len(pontos)} respostas · subagentes têm janelas próprias e não entram aqui</text>']
+    for v in range(0, teto + 1, passo):
+        p.append(f'<line x1="{esq}" x2="{L - dir_}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="{"#c2c2c2" if v == 0 else "#e7e7e7"}"/>')
+        p.append(f'<text x="{esq - 8}" y="{y(v) + 4:.1f}" font-size="11" fill="#666666" text-anchor="end">{mil(v) if v else "0"}</text>')
+    # Rótulos de hora cheia e de meia hora.
+    marca = t0.replace(minute=0 if t0.minute < 30 else 30, second=0, microsecond=0)
+    while marca <= t1:
+        if marca >= t0:
+            p.append(f'<text x="{x(marca):.1f}" y="{A - base + 18}" font-size="11" fill="#666666" text-anchor="middle">{marca:%H:%M}</text>')
+        marca = marca.replace(minute=30) if marca.minute == 0 else marca.replace(minute=0, hour=(marca.hour + 1) % 24)
+        if marca.hour == 0 and marca.minute == 0:
+            break
+    for instante, antes, depois in compactacoes:
+        cx = x(_hora(instante))
+        p.append(f'<line x1="{cx:.1f}" x2="{cx:.1f}" y1="{topo - 6}" y2="{A - base}" stroke="#666666" stroke-dasharray="4 4"/>')
+        p.append(f'<text x="{cx + 6:.1f}" y="{topo + 4}" font-size="11" fill="#191919">compactação {_hora(instante):%H:%M}</text>')
+        p.append(f'<text x="{cx + 6:.1f}" y="{topo + 18}" font-size="11" fill="#666666">{mil(antes)} → {mil(depois)} de histórico</text>')
+    caminho = " ".join(f"{'M' if i == 0 else 'L'}{x(t):.1f},{y(v):.1f}" for i, (t, v) in enumerate(zip(tempos, valores)))
+    p.append(f'<path d="{caminho}" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+    pico = max(range(len(valores)), key=valores.__getitem__)
+    for i, ancora, dx in ((pico, "end", -8), (len(valores) - 1, "end", -8)):
+        p.append(f'<circle cx="{x(tempos[i]):.1f}" cy="{y(valores[i]):.1f}" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>')
+        p.append(f'<text x="{x(tempos[i]) + dx:.1f}" y="{y(valores[i]) - 8:.1f}" font-size="11" font-weight="600" fill="#191919" text-anchor="{ancora}">'
+                 f'{"pico " if i == pico else "fim "}{mil(valores[i])}</text>')
+    p.append("</svg>")
+    return "\n".join(p)
+
+
 def relatorio(sessoes: list[Path]) -> str:
     principais = [analisar(s) for s in sessoes]
     arquivos_sub = [a for s in sessoes for a in sorted((s.with_suffix("") / "subagents").glob("*.jsonl"))]
@@ -173,6 +235,11 @@ def relatorio(sessoes: list[Path]) -> str:
     ]
     linhas += [f"| {nome} | {q} |" for nome, q in geral["ferramentas"].most_common(12)]
     linhas += ["", "Custo equivalente na API (US$):", ""] + tabela_de_custo(geral["por_modelo"])
+    janela = [v for p in principais for _, v in p["contexto"]]
+    compactacoes = [c for p in principais for c in p["compactacoes"]]
+    linhas += ["", f"Janela de contexto da sessão principal: começou em {n(janela[0])} tokens, "
+               f"pico de {n(max(janela))}, {len(compactacoes)} compactação(ões)."]
+    linhas += [f"- Compactação às {_hora(t):%H:%M}: {n(antes)} → {n(depois)} tokens de histórico" for t, antes, depois in compactacoes]
     return "\n".join(linhas)
 
 
@@ -181,6 +248,7 @@ def main() -> None:
     parser.add_argument("--projeto", type=Path, default=Path.cwd(), help="Raiz do repositório (padrão: pasta atual)")
     parser.add_argument("--sessao", help="Id da sessão (nome do arquivo .jsonl sem a extensão)")
     parser.add_argument("--todas", action="store_true", help="Soma todas as sessões do projeto")
+    parser.add_argument("--grafico", type=Path, help="Grava um SVG com a janela de contexto ao longo do tempo")
     args = parser.parse_args()
 
     pasta = pasta_do_projeto(args.projeto)
@@ -192,6 +260,10 @@ def main() -> None:
     elif not args.todas:
         sessoes = [max(sessoes, key=lambda s: s.stat().st_size)]
     print(relatorio(sessoes))
+    if args.grafico:
+        # O gráfico é de uma sessão só: com --todas, usa a maior.
+        dados = analisar(max(sessoes, key=lambda s: s.stat().st_size))
+        args.grafico.write_text(grafico_svg(dados["contexto"], dados["compactacoes"]), encoding="utf-8")
 
 
 if __name__ == "__main__":

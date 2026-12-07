@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Tokens na janela de contexto a cada resposta; pico de 365.520 tokens e 1 compactação(ões).">
+<rect width="860" height="380" fill="#ffffff"/>
+<text x="64" y="26" font-size="16" font-weight="600" fill="#191919">Tokens na janela de contexto a cada resposta</text>
+<text x="64" y="46" font-size="12" fill="#666666">Sessão principal · 07/12/2026 · 148 respostas · subagentes têm janelas próprias e não entram aqui</text>
+<line x1="64" x2="832" y1="336.0" y2="336.0" stroke="#c2c2c2"/>
+<text x="56" y="340.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="64" x2="832" y1="302.0" y2="302.0" stroke="#e7e7e7"/>
+<text x="56" y="306.0" font-size="11" fill="#666666" text-anchor="end">50 mil</text>
+<line x1="64" x2="832" y1="268.0" y2="268.0" stroke="#e7e7e7"/>
+<text x="56" y="272.0" font-size="11" fill="#666666" text-anchor="end">100 mil</text>
+<line x1="64" x2="832" y1="234.0" y2="234.0" stroke="#e7e7e7"/>
+<text x="56" y="238.0" font-size="11" fill="#666666" text-anchor="end">150 mil</text>
+<line x1="64" x2="832" y1="200.0" y2="200.0" stroke="#e7e7e7"/>
+<text x="56" y="204.0" font-size="11" fill="#666666" text-anchor="end">200 mil</text>
+<line x1="64" x2="832" y1="166.0" y2="166.0" stroke="#e7e7e7"/>
+<text x="56" y="170.0" font-size="11" fill="#666666" text-anchor="end">250 mil</text>
+<line x1="64" x2="832" y1="132.0" y2="132.0" stroke="#e7e7e7"/>
+<text x="56" y="136.0" font-size="11" fill="#666666" text-anchor="end">300 mil</text>
+<line x1="64" x2="832" y1="98.0" y2="98.0" stroke="#e7e7e7"/>
+<text x="56" y="102.0" font-size="11" fill="#666666" text-anchor="end">350 mil</text>
+<line x1="64" x2="832" y1="64.0" y2="64.0" stroke="#e7e7e7"/>
+<text x="56" y="68.0" font-size="11" fill="#666666" text-anchor="end">400 mil</text>
+<text x="144.2" y="354" font-size="11" fill="#666666" text-anchor="middle">11:30</text>
+<text x="282.7" y="354" font-size="11" fill="#666666" text-anchor="middle">12:00</text>
+<text x="421.3" y="354" font-size="11" fill="#666666" text-anchor="middle">12:30</text>
+<text x="559.8" y="354" font-size="11" fill="#666666" text-anchor="middle">13:00</text>
+<text x="698.3" y="354" font-size="11" fill="#666666" text-anchor="middle">13:30</text>
+<line x1="310.2" x2="310.2" y1="58" y2="336" stroke="#666666" stroke-dasharray="4 4"/>
+<text x="316.2" y="68" font-size="11" fill="#191919">compactação 12:05</text>
+<text x="316.2" y="82" font-size="11" fill="#666666">387 mil → 42 mil de histórico</text>
+<path d="M64.0,272.3 L64.4,268.9 L65.0,261.8 L66.4,260.0 L67.6,259.0 L85.5,257.8 L89.4,257.3 L90.3,256.8 L94.7,256.0 L99.2,255.4 L103.1,254.8 L104.5,253.4 L114.4,252.2 L118.4,247.0 L119.0,243.0 L128.3,242.5 L129.2,240.4 L129.5,228.5 L137.5,214.5 L139.7,204.5 L142.1,201.1 L145.5,196.5 L173.7,192.9 L174.6,159.8 L175.3,158.9 L176.3,157.9 L184.5,157.1 L185.1,151.8 L186.5,147.6 L186.7,146.0 L203.4,145.6 L204.6,144.8 L204.6,143.2 L208.4,141.9 L208.5,139.9 L214.7,139.4 L214.8,137.3 L217.2,136.1 L217.3,134.2 L222.0,133.8 L222.1,131.7 L224.0,130.7 L224.1,128.9 L232.2,128.2 L232.3,126.1 L234.8,125.1 L234.9,122.9 L241.3,122.4 L241.5,120.2 L245.1,118.8 L245.3,116.6 L251.0,116.1 L251.3,113.8 L251.4,113.4 L255.6,111.8 L255.7,109.6 L261.2,109.0 L261.5,106.9 L261.9,106.5 L262.7,106.0 L263.4,104.2 L263.6,103.5 L286.3,103.4 L286.7,100.6 L287.4,96.5 L287.9,95.6 L289.3,95.2 L294.7,94.0 L304.4,87.4 L310.8,253.8 L325.2,249.8 L325.4,233.7 L325.9,232.9 L326.9,230.2 L327.5,225.8 L327.9,224.8 L328.6,224.5 L338.7,223.9 L343.7,221.9 L348.0,217.1 L348.4,211.0 L351.2,208.0 L351.9,205.5 L352.1,205.1 L352.7,204.9 L669.5,204.4 L669.7,204.2 L670.1,203.3 L677.3,203.2 L677.6,202.6 L678.6,202.3 L679.2,201.1 L679.6,200.7 L680.1,200.4 L680.9,199.2 L681.7,199.0 L692.9,198.4 L693.5,194.7 L695.2,193.2 L696.8,190.7 L697.4,188.1 L698.0,187.9 L703.2,187.5 L705.3,181.9 L705.8,181.0 L706.3,180.2 L722.5,179.8 L723.0,176.5 L727.2,175.4 L727.9,171.0 L730.4,167.8 L731.9,163.2 L732.5,162.7 L737.8,162.2 L740.8,161.8 L741.5,161.0 L776.2,159.4 L793.2,158.8 L794.9,158.0 L795.2,157.1 L796.0,156.7 L796.7,156.5 L803.4,156.0 L804.4,154.4 L805.4,152.1 L805.8,151.1 L806.8,150.7 L809.2,149.9 L810.5,147.0 L810.8,145.9 L811.4,145.7 L811.8,145.3 L812.5,145.1 L812.8,145.0 L813.8,144.8 L814.8,113.7 L816.7,109.1 L817.6,106.9 L818.8,105.9 L819.6,105.6 L824.9,105.0 L825.8,102.3 L826.2,99.9 L826.5,99.5 L827.2,99.2 L830.7,98.8 L831.0,95.9 L832.0,94.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="304.4" cy="87.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="296.4" y="79.4" font-size="11" font-weight="600" fill="#191919" text-anchor="end">pico 366 mil</text>
+<circle cx="832.0" cy="94.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="824.0" y="86.1" font-size="11" font-weight="600" fill="#191919" text-anchor="end">fim 356 mil</text>
+</svg>

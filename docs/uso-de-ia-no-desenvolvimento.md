@@ -10,7 +10,7 @@ do próprio trabalho e o apresente junto com os resultados.
 Os números abaixo saem de um script, não de estimativa:
 
 ```bash
-python scripts/uso_claude_code.py
+python scripts/uso_claude_code.py --grafico docs/uso-contexto.svg
 ```
 
 O Claude Code grava cada sessão em `~/.claude/projects/<pasta-do-projeto>/<id>.jsonl` e os
@@ -23,29 +23,29 @@ sessões do projeto.
 
 Retrato tirado perto do fim da sessão; rodar o script de novo dá o valor atualizado.
 
-Sessões: 1 · de 2026-12-07T14:12:35.617Z a 2026-12-07T16:55:49.991Z (UTC) · intervalo de 2:43:14
+Sessões: 1 · de 2026-12-07T14:12:35.617Z a 2026-12-07T16:58:43.907Z (UTC) · intervalo de 2:46:08
 
 | Tokens | Sessão principal | Subagentes | Total |
 |---|---:|---:|---:|
-| Entrada nova | 344 | 174 | 518 |
-| Saída | 254.927 | 85.066 | 339.993 |
-| Escrita em cache | 746.590 | 720.918 | 1.467.508 |
-| Leitura de cache | 32.346.664 | 5.331.800 | 37.678.464 |
-| **Total** | 33.348.525 | 6.137.958 | 39.486.483 |
+| Entrada nova | 366 | 174 | 540 |
+| Saída | 263.374 | 85.066 | 348.440 |
+| Escrita em cache | 761.264 | 720.918 | 1.482.182 |
+| Leitura de cache | 35.437.869 | 5.331.800 | 40.769.669 |
+| **Total** | 36.462.873 | 6.137.958 | 42.600.831 |
 
-- Mensagens digitadas pela pessoa: 18
-- Respostas de modelo: 225 (138 na sessão principal, 87 em subagentes)
+- Mensagens digitadas pela pessoa: 20
+- Respostas de modelo: 234 (147 na sessão principal, 87 em subagentes)
 - Subagentes: 14
-- Respostas por modelo: claude-fable-5-2 138, claude-sonnet-5-5 63, claude-haiku-5-5 24
-- Chamadas de ferramenta: 275
+- Respostas por modelo: claude-fable-5-2 147, claude-sonnet-5-5 63, claude-haiku-5-5 24
+- Chamadas de ferramenta: 286
 
 | Ferramenta | Chamadas |
 |---|---:|
-| Bash | 136 |
-| mcp__ccd_turn__update_plan | 31 |
-| Read | 23 |
+| Bash | 139 |
+| mcp__ccd_turn__update_plan | 34 |
+| Read | 24 |
+| mcp__ccd_turn__wrap_up | 16 |
 | mcp__Claude_Browser__browser_batch | 15 |
-| mcp__ccd_turn__wrap_up | 14 |
 | Agent | 14 |
 | SubagentHandback | 14 |
 | Write | 13 |
@@ -58,10 +58,32 @@ Custo equivalente na API (US$):
 
 | Modelo | Entrada | Saída | Leitura de cache | Escrita de cache | Total (US$) |
 |---|---:|---:|---:|---:|---:|
-| claude-fable-5-2 | 0,00 | 10,20 | 6,47 | 11,95 | 28,61 |
+| claude-fable-5-2 | 0,00 | 10,53 | 7,09 | 12,18 | 29,81 |
 | claude-haiku-5-5 | 0,00 | 0,01 | 0,02 | 0,02 | 0,04 |
 | claude-sonnet-5-5 | 0,00 | 0,62 | 0,38 | 1,47 | 2,48 |
-| **Total** | | | | | **31,14** |
+| **Total** | | | | | **32,33** |
+
+Janela de contexto da sessão principal: começou em 93.655 tokens, pico de 365.520, 1 compactação(ões).
+- Compactação às 12:05: 386.803 → 42.210 tokens de histórico
+
+## A janela de contexto ao longo da sessão
+
+![Tokens na janela de contexto a cada resposta, com uma compactação às 12:05](uso-contexto.svg)
+
+O gráfico sai do mesmo script, com `--grafico docs/uso-contexto.svg`. Cada ponto é uma
+resposta do modelo; a altura é tudo o que ele leu naquela chamada.
+
+- **A sessão já começa em 94 mil tokens.** Instruções do sistema, definições de ferramentas
+  e habilidades instaladas ocupam a janela antes de qualquer trabalho.
+- **Houve uma compactação automática.** Perto do limite, a conversa foi trocada por um
+  resumo. O histórico caiu de 387 mil para 42 mil tokens; a resposta seguinte já tinha
+  121 mil, porque instruções, ferramentas e habilidades são recarregadas.
+- **Compactar custa qualidade, não só tokens.** Depois dela o modelo trabalha a partir do
+  resumo, não da conversa original, e pode precisar reler arquivos para recuperar detalhes.
+- **Os degraus são leituras grandes.** Arquivos longos, saídas de comando extensas e
+  documentação carregada de uma vez aparecem como saltos na linha.
+- **Trechos planos são tempo sem respostas**, não trabalho: a pessoa estava ausente ou um
+  processo rodava em segundo plano.
 
 ## Como ler estes números
 
@@ -98,5 +120,6 @@ ferramentas, somando 11,4 minutos de inferência. Esses números estão em
 ## Sugestão de registro para os grupos
 
 Para cada entrega, anote: data, o que foi pedido ao assistente, tokens por tipo, número de
-mensagens e de subagentes, modelos usados, e o que foi aceito, corrigido ou descartado do
+mensagens e de subagentes, modelos usados, custo equivalente, número de compactações da
+janela de contexto, e o que foi aceito, corrigido ou descartado do
 que o assistente produziu.
