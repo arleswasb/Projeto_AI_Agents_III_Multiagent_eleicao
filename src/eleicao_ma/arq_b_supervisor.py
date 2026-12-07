@@ -75,7 +75,15 @@ def supervisor_especialistas(ferramentas, llm, max_passos: int = 4):
 
     buscador_tools = [
         t[nome]
-        for nome in ("search_secoes", "total_por_tipo", "total_sem_biometria")
+        for nome in (
+            "search_secoes",
+            "total_por_tipo",
+            "total_sem_biometria",
+            "resultado_candidatos",
+            "ranking_municipios",
+            "voto_cruzado",
+            "secoes_atipicas",
+        )
         if nome in t
     ]
     comparador_tools = [

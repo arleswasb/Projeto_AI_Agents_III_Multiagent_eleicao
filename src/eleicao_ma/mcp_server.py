@@ -19,7 +19,10 @@ def total_por_tipo(
     tipo_voto: str | None = None,
     cargo: str | None = None,
 ) -> dict:
-    """Total de votos por tipo ('Nulo', 'Branco' ou 'Nominal'), opcionalmente filtrado por cargo ('Governador' ou 'Presidente')."""
+    """Devolve só o SOMATÓRIO de votos de um tipo ('Nulo', 'Branco' ou 'Nominal'), opcionalmente por cargo ('Governador' ou 'Presidente').
+
+    Não lista seções. Para saber QUAL seção tem mais votos, use search_secoes.
+    """
     return tools.total_por_tipo(tipo_voto=tipo_voto, cargo=cargo)
 
 
@@ -69,14 +72,24 @@ def search_secoes(
     cargo: str | None = None,
     min_votos: str | int | None = None,
     top_n: str | int | None = 5,
+    municipio: str | None = None,
+    ordenar_por: str | None = "votos",
+    ordem: str | None = "desc",
 ) -> dict:
-    """Busca seções no BU por tipo de voto ('Nulo', 'Branco', 'Nominal'), zona, cargo ('Governador', 'Presidente') e mínimo de votos."""
+    """Lista e ranqueia SEÇÕES. Filtros: tipo_voto ('Nulo', 'Branco', 'Nominal'), zona, municipio, cargo ('Governador', 'Presidente'), min_votos.
+
+    ordenar_por: 'votos' (padrão), 'abstencoes', 'comparecimento' ou 'sem_biometria'.
+    ordem: 'desc' (maiores primeiro, padrão) ou 'asc' (menores primeiro).
+    """
     return tools.search_secoes(
         tipo_voto=tipo_voto,
         zona=zona,
         cargo=cargo,
         min_votos=min_votos,
         top_n=top_n,
+        municipio=municipio,
+        ordenar_por=ordenar_por,
+        ordem=ordem,
     )
 
 
@@ -96,6 +109,58 @@ def soma_secoes(
         secao_b=secao_b,
         tipo_voto=tipo_voto,
     )
+
+
+@mcp.tool
+def resultado_candidatos(
+    cargo: str | None = None,
+    municipio: str | None = None,
+    zona: str | int | None = None,
+) -> dict:
+    """Resultado por CANDIDATO de um cargo ('Governador' ou 'Presidente'): votos, % dos válidos, brancos, nulos e vencedor.
+
+    Sem municipio e zona, devolve o resultado do estado inteiro.
+    """
+    return tools.resultado_candidatos(cargo=cargo, municipio=municipio, zona=zona)
+
+
+@mcp.tool
+def ranking_municipios(
+    metrica: str | None = None,
+    cargo: str | None = None,
+    candidato: str | None = None,
+    ordem: str | None = "desc",
+    top_n: str | int | None = 5,
+) -> dict:
+    """Ranqueia MUNICÍPIOS. metrica: 'comparecimento_pct', 'abstencao_pct', 'sem_biometria_pct' ou 'votos_candidato_pct'.
+
+    'votos_candidato_pct' exige cargo e candidato. ordem: 'desc' ou 'asc'.
+    """
+    return tools.ranking_municipios(
+        metrica=metrica, cargo=cargo, candidato=candidato, ordem=ordem, top_n=top_n
+    )
+
+
+@mcp.tool
+def voto_cruzado(
+    municipio: str | None = None,
+    zona: str | int | None = None,
+    top_n: str | int | None = 5,
+) -> dict:
+    """Conta as seções em que o mais votado para Presidente e o mais votado para Governador são de partidos diferentes.
+
+    Devolve o total, o percentual, as combinações mais comuns e as seções de maior divergência.
+    """
+    return tools.voto_cruzado(municipio=municipio, zona=zona, top_n=top_n)
+
+
+@mcp.tool
+def secoes_atipicas(
+    criterio: str | None = None,
+    top_n: str | int | None = 5,
+) -> dict:
+    """Seções fora do padrão. criterio: 'unanimidade' (maior % de um candidato), 'abstencao' (maior TAXA de abstenção) ou 'encerramento_tardio' (última a encerrar)."""
+    return tools.secoes_atipicas(criterio=criterio, top_n=top_n)
 
 
 @mcp.resource("eleicao-RN://schema")

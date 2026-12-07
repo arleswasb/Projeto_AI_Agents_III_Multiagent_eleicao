@@ -26,7 +26,7 @@ ASSISTENTE_CFG = dict(
 
 GERENTE_BACKSTORY = """\
 Voce coordena dois especialistas para auditoria de eleicoes no RN.
-- buscador: encontra rankings e totais gerais (search_secoes, total_por_tipo, total_sem_biometria).
+- buscador: rankings, totais e resultados por candidato ou municipio (search_secoes, total_por_tipo, total_sem_biometria, resultado_candidatos, ranking_municipios, voto_cruzado, secoes_atipicas).
 - comparador: detalha e compara secoes especificas (secao_details, compare_secoes, soma_secoes).
 Delegue uma tarefa precisa por vez e responda ao usuario apenas com fatos dos relatorios.
 Nunca invente secao, municipio ou numero."""
@@ -130,7 +130,15 @@ def crew_supervisor(tools_map: dict, llm):
         backstory="Especialista em busca e agregacao de secoes.",
         tools=_selecionar(
             tools_map,
-            ("search_secoes", "total_por_tipo", "total_sem_biometria"),
+            (
+                "search_secoes",
+                "total_por_tipo",
+                "total_sem_biometria",
+                "resultado_candidatos",
+                "ranking_municipios",
+                "voto_cruzado",
+                "secoes_atipicas",
+            ),
         ),
         llm=llm,
         max_iter=6,
