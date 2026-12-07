@@ -1,0 +1,49 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q08",
+ "pergunta": "Na zona 3, qual seção tem mais votos nulos?",
+ "resposta": "Na zona 3, a seção com mais votos nulos é a seção 196, com 34 votos nulos.",
+ "trilha": [
+  {
+   "t": 3.205,
+   "dur": 3.205,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_tbhlqsjg', 'function': {'arguments': '{\"tipo_voto\":\"Nulo\",\"zona\":\"3\",\"ordenar_por\":\"votos\",\"ordem\":\"desc\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 3.232,
+   "dur": 0.028,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "search_secoes",
+   "entrada": {
+    "tipo_voto": "Nulo",
+    "zona": "3",
+    "ordenar_por": "votos",
+    "ordem": "desc"
+   },
+   "saida": "{\"total_found\":312,\"resumo\":\"312 seções atendem ao filtro. Abaixo, as 5 com mais votos.\",\"filtros_aplicados\":{\"tipo_voto\":\"Nulo\",\"zona\":\"3\",\"municipio\":null,\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"votos\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":3,\"SECAO_N\":196,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":34},{\"ZONA_N\":3,\"SECAO_N\":365,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":32},{\"ZONA_N\":3,\"SECAO_N\":254,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":31},{\"ZONA_N\":3,\"SECAO_N\":305,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":31},{\"ZONA_N\":3,\"SECAO_N\":282,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":31}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.764,
+   "dur": 3.532,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "Na zona 3, a seção com mais votos nulos é a seção 196, com 34 votos nulos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

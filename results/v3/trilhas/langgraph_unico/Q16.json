@@ -1,0 +1,53 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q16",
+ "pergunta": "Quantos votos brancos existem no total?",
+ "resposta": "O total de votos brancos é de **55.812**, correspondendo a **15.038 linhas** no arquivo.",
+ "trilha": [
+  {
+   "t": 1.491,
+   "dur": 1.491,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "total_por_tipo",
+     "args": {
+      "tipo_voto": "Branco"
+     }
+    }
+   ],
+   "tokens_in": 1625,
+   "tokens_out": 25
+  },
+  {
+   "t": 2.607,
+   "dur": 1.116,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Branco"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_votos\\\":55812,\\\"tipo_voto\\\":\\\"Branco\\\",\\\"cargo\\\":null,\\\"linhas\\\":15038}\", \"id\": \"lc_7df89f0b-9709-49c2-a33d-fa380e7e155f\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 4.931,
+   "dur": 2.325,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos brancos é de **55.812**, correspondendo a **15.038 linhas** no arquivo.",
+   "pedidos": null,
+   "tokens_in": 1693,
+   "tokens_out": 35
+  }
+ ]
+}

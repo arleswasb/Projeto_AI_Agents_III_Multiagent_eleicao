@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q02",
+ "pergunta": "Quais os dados de comparecimento da seção 504 da zona 3?",
+ "resposta": "A seção 504 da zona 3 tem os seguintes dados de comparecimento:\n\n- **Aptos**: 476 eleitores\n- **Comparecimento**: 435 eleitores\n- **Abstenções**: 41 eleitores\n- **Sem biometria válida**: 43 eleitores\n\nOs votos distribuídos por cargo e tipo são:\n\n- **Governador**:\n  - Branco: 14 votos\n  - Nominal: 411 votos\n  - Nulo: 10 votos\n\n- **Presidente**:\n  - Branco: 5 votos\n  - Nominal: 423 votos\n  - Nulo: 7 votos",
+ "trilha": [
+  {
+   "t": 2.025,
+   "dur": 2.025,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "secao": "504",
+      "zona": "3"
+     }
+    }
+   ],
+   "tokens_in": 1633,
+   "tokens_out": 31
+  },
+  {
+   "t": 3.367,
+   "dur": 1.342,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": "504",
+    "zona": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":3,\\\"secao\\\":504,\\\"municipio\\\":\\\"NATAL\\\",\\\"aptos\\\":476,\\\"comparecimento\\\":435,\\\"abstencoes\\\":41,\\\"sem_biometria\\\":43,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":14},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":411},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":10},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":5},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":423},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":7}]}\", \"id\": \"lc_e8a21c67-b328-4ccc-9dbb-4e0e13e99fc2\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 14.499,
+   "dur": 11.132,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 504 da zona 3 tem os seguintes dados de comparecimento:\n\n- **Aptos**: 476 eleitores\n- **Comparecimento**: 435 eleitores\n- **Abstenções**: 41 eleitores\n- **Sem biometria válida**: 43 eleitores\n\nOs votos distribuídos por cargo e tipo são:\n\n- **Governador**:\n  - Branco: 14 votos\n  - Nominal: 411 votos\n  - Nulo: 10 votos\n\n- **Presidente**:\n  - Branco: 5 votos\n  - Nominal: 423 votos\n  - Nulo: 7 votos",
+   "pedidos": null,
+   "tokens_in": 1909,
+   "tokens_out": 168
+  }
+ ]
+}

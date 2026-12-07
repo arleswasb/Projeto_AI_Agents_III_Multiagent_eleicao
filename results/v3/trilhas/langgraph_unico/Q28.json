@@ -1,0 +1,57 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q28",
+ "pergunta": "Qual seção teve a maior taxa de abstenção do estado?",
+ "resposta": "A seção com a maior taxa de abstenção no estado foi a **SECAO_N 443**, localizada na **ZONA_N 4**, em **Natal**, com **127 abstencionistas**.",
+ "trilha": [
+  {
+   "t": 2.297,
+   "dur": 2.297,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "ordenar_por": "abstencoes",
+      "top_n": 1,
+      "ordem": "desc"
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 40
+  },
+  {
+   "t": 3.554,
+   "dur": 1.258,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordenar_por": "abstencoes",
+    "top_n": 1,
+    "ordem": "desc"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":8115,\\\"resumo\\\":\\\"8115 seções atendem ao filtro. Abaixo, as 1 primeiras ordenadas por abstencoes (desc).\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":null,\\\"zona\\\":null,\\\"municipio\\\":null,\\\"cargo\\\":null,\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"abstencoes\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":443,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":614,\\\"ABSTENCOES\\\":127}]}\", \"id\": \"lc_cbaf3a43-9cd3-4f60-9542-5651b5dde2b4\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 7.363,
+   "dur": 3.809,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção com a maior taxa de abstenção no estado foi a **SECAO_N 443**, localizada na **ZONA_N 4**, em **Natal**, com **127 abstencionistas**.",
+   "pedidos": null,
+   "tokens_in": 1811,
+   "tokens_out": 51
+  }
+ ]
+}

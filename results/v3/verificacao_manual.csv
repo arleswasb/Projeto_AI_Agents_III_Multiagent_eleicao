@@ -1,0 +1,264 @@
+sistema,pergunta_id,categoria,pergunta,resposta,veredito_juiz,justificativa_juiz,veredito_manual
+langgraph_unico,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"Aqui estão os detalhes da seção 505 da zona 3:
+
+- **Município**: Natal
+- **Eleitores aptos**: 460
+- **Comparecimento**: 432
+- **Abstenções**: 28
+- **Eleitores sem biometria válida**: 39
+
+### Votos por cargo e tipo:
+1. **Governador**:
+   - **Branco**: 9
+   - **Nominal**: 414
+   - **Nulo**: 9
+
+2. **Presidente**:
+   - **Branco**: 3
+   - **Nominal**: 424
+   - **Nulo**: 5
+
+Se precisar de mais informações ou análises, estou à disposição!",,,
+langgraph_unico,Q02,item_especifico,Quais os dados de comparecimento da seção 504 da zona 3?,"A seção 504 da zona 3 tem os seguintes dados de comparecimento:
+
+- **Aptos**: 476 eleitores
+- **Comparecimento**: 435 eleitores
+- **Abstenções**: 41 eleitores
+- **Sem biometria válida**: 43 eleitores
+
+Os votos distribuídos por cargo e tipo são:
+
+- **Governador**:
+  - Branco: 14 votos
+  - Nominal: 411 votos
+  - Nulo: 10 votos
+
+- **Presidente**:
+  - Branco: 5 votos
+  - Nominal: 423 votos
+  - Nulo: 7 votos",,,
+langgraph_unico,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.,"Aqui estão os detalhes da seção 196 da zona 3:
+
+- **Município**: Natal
+- **Eleitores aptos**: 440
+- **Comparecimento**: 381
+- **Abstenções**: 59
+- **Eleitores sem biometria válida**: 43
+
+### Votos por cargo e tipo:
+#### **Governador**
+- **Branco**: 13 votos
+- **Nominal**: 344 votos
+- **Nulo**: 24 votos
+
+#### **Presidente**
+- **Branco**: 3 votos
+- **Nominal**: 368 votos
+- **Nulo**: 10 votos
+
+Se precisar de mais informações ou análises, estou à disposição!",,,
+langgraph_unico,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.,,,
+langgraph_unico,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"As 10 seções com mais votos nulos no total geral são:
+
+1. **Zona 22, Seção 41** - Carnaúba dos Dantas - 52 votos nulos.
+2. **Zona 1, Seção 352** - Natal - 51 votos nulos.
+3. **Zona 24, Seção 35** - Parelhas - 50 votos nulos.
+4. **Zona 20, Seção 59** - Currais Novos - 49 votos nulos.
+5. **Zona 69, Seção 106** - Natal - 49 votos nulos.
+6. **Zona 4, Seção 16** - Natal - 48 votos nulos.
+7. **Zona 25, Seção 105** - Caicó - 48 votos nulos.
+8. **Zona 69, Seção 317** - Natal - 47 votos nulos.
+9. **Zona 4, Seção 12** - Natal - 46 votos nulos.
+10. **Zona 4, Seção 5** - Natal - 46 votos nulos.
+
+A maioria das seções com mais votos nulos está localizada em Natal.",,,
+langgraph_unico,Q06,busca_filtro,Quais seções têm mais votos nulos para Presidente?,"As 10 seções com mais votos nulos para Presidente são:
+
+1. **Zona 25, Seção 105** - Caicó - 26 votos nulos
+2. **Zona 4, Seção 16** - Natal - 23 votos nulos
+3. **Zona 1, Seção 352** - Natal - 22 votos nulos
+4. **Zona 51, Seção 176** - São Gonçalo do Amarante - 22 votos nulos
+5. **Zona 4, Seção 426** - Natal - 22 votos nulos
+6. **Zona 69, Seção 281** - Natal - 22 votos nulos
+7. **Zona 33, Seção 59** - Mossoró - 22 votos nulos
+8. **Zona 69, Seção 110** - Natal - 21 votos nulos
+9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos
+10. **Zona 53, Seção 86** - Boa Saúde - 21 votos nulos
+
+Se precisar de mais detalhes sobre alguma seção, posso ajudar!",,,
+langgraph_unico,Q07,busca_filtro,Quais seções têm mais votos nulos para Governador?,"As 10 seções com mais votos nulos para Governador são:
+
+1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos
+2. **Zona 22, Seção 41** - Carnaúba dos Dantas - 36 votos nulos
+3. **Zona 69, Seção 106** - Natal - 35 votos nulos
+4. **Zona 20, Seção 59** - Currais Novos - 31 votos nulos
+5. **Zona 20, Seção 115** - Cerrro Corá - 29 votos nulos
+6. **Zona 1, Seção 352** - Natal - 29 votos nulos
+7. **Zona 69, Seção 317** - Natal - 29 votos nulos
+8. **Zona 1, Seção 329** - Natal - 29 votos nulos
+9. **Zona 22, Seção 26** - Carnaúba dos Dantas - 29 votos nulos
+10. **Zona 1, Seção 559** - Natal - 29 votos nulos
+
+A maioria das seções com mais votos nulos está localizada em Natal.",,,
+langgraph_unico,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","Na zona 3, a seção 196 (Natal) tem mais votos nulos, com um total de 34 votos nulos.",,,
+langgraph_unico,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção **3/504** possui mais votos nulos no total geral (Governador + Presidente), com **17 votos nulos**, contra **14** da seção **3/505**.",,,
+langgraph_unico,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção **3/505** possui **14 votos nulos**, enquanto a seção **3/504** tem **17 votos nulos**. Portanto, a seção com ** MENOS votos nulos **é a **3/505**.",,,
+langgraph_unico,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção **3/505** tem mais votos nominais em comparação com a seção **3/504**. 
+
+- **Seção 3/504**: 834 votos nominais.
+- **Seção 3/505**: 838 votos nominais.
+
+Portanto, a seção **3/505** lidera com 838 votos.",,,
+langgraph_unico,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção **3/505** possui mais votos nulos no total geral, com **14 votos nulos**, em comparação com **13 votos nulos** na seção **3/76**.",,,
+langgraph_unico,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","A soma dos votos nulos nas seções 504 e 505 da zona 3 é de **31 votos**, distribuídos da seguinte forma:
+
+- Seção 3/504: 17 votos nulos
+- Seção 3/505: 14 votos nulos
+
+Total: **31 votos nulos** (Governador + Presidente).",,,
+langgraph_unico,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**, o que representa **6,8%** do total de eleitores aptos (2.659.148).",,,
+langgraph_unico,Q15,calculo,Qual o total de votos nominais no arquivo?,O total de votos nominais no arquivo é **4.264.428**.,,,
+langgraph_unico,Q16,calculo,Quantos votos brancos existem no total?,"O total de votos brancos é de **55.812**, correspondendo a **15.038 linhas** no arquivo.",,,
+langgraph_unico,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A cor da seção 999 da zona 3 não está disponível nos dados eleitorais fornecidos. A informação sobre a cor das seções não é parte dos Boletins de Urna (BUWeb) e, portanto, não pode ser obtida com as ferramentas disponíveis.",,,
+langgraph_unico,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","Entre as seções 505 e 500 da zona 3, a seção 196 (Natal) possui mais votos nulos, com 34 votos nulos no total geral. A seção 365 (Natal) tem 32 votos nulos.",,,
+langgraph_unico,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível nos Boletins de Urna (BUWeb) do 2º turno de 2026, pois esses documentos contêm apenas os resultados eleitorais efetivamente registrados nas urnas, não as pesquisas de intenção de voto realizadas anteriormente. Para obter informações sobre a intenção de voto, seria necessário consultar dados de pesquisas eleitorais realizadas antes da eleição.",,,
+langgraph_unico,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,A capital do Rio Grande do Norte é Natal.,,,
+langgraph_unico,Q21,calculo,Quem venceu a eleição para Governador no RN e com quantos votos?,"O candidato que venceu a eleição para Governador no Rio Grande do Norte foi **CADU DE LULA**, com **1.073.024 votos**, correspondendo a **50,77% dos votos válidos**. A diferença de votos entre ele e o segundo colocado, ALLYSON, foi de **32.625 votos**.",,,
+langgraph_unico,Q22,item_especifico,Qual foi o resultado da eleição para Governador em Mossoró?,"O resultado da eleição para Governador em Mossoró foi o seguinte:
+
+- **ALLYSON** (UNIÃO): 95.118 votos (61,29% dos votos válidos)
+- **CADU DE LULA** (PT): 60.085 votos (38,71% dos votos válidos)
+
+**Total de votos válidos:** 155.203  
+**Votos brancos:** 2.433  
+**Votos nulos:** 5.321  
+
+O vencedor da eleição foi **ALLYSON**, com uma vantagem de **35.033 votos** sobre o candidato CADU DE LULA.",,,
+langgraph_unico,Q23,item_especifico,Qual o percentual de votos válidos de Lula para Presidente em Natal?,"O percentual de votos válidos de Lula para Presidente em Natal foi de **56,0%**.",,,
+langgraph_unico,Q24,busca_filtro,Quais são os 3 municípios com a maior taxa de abstenção?,"Os 3 municípios com a maior taxa de abstenção são:
+
+1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)
+2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)
+3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",,,
+langgraph_unico,Q25,busca_filtro,Em qual município Allyson teve o maior percentual de votos válidos para Governador?,"O município onde Allyson teve o maior percentual de votos válidos para Governador foi **Grossos**, com **71,68%** dos votos válidos.",,,
+langgraph_unico,Q26,calculo,Em quantas seções de Mossoró o mais votado para Presidente e o mais votado para Governador são de partidos diferentes?,"Em Mossoró, em 98,22% das seções analisadas (553 seções), o mais votado para Presidente e o mais votado para Governador são de partidos diferentes. 
+
+As combinações mais comuns são:
+- **LULA + ALLYSON**: 551 seções
+- **FLAVIO BOLSONARO + ALLYSON**: 2 seções
+
+As seções com maior divergência partidária incluem:
+1. **Zona 34, Seção 228**: LULA (Presidente) e ALLYSON (Governador)
+2. **Zona 34, Seção 237**: LULA (Presidente) e ALLYSON (Governador)
+3. **Zona 34, Seção 235**: LULA (Presidente) e ALLYSON (Governador)
+4. **Zona 33, Seção 277**: LULA (Presidente) e ALLYSON (Governador)
+5. **Zona 33, Seção 279**: LULA (Presidente) e ALLYSON (Governador)
+
+Esses dados refletem a maioria das seções, onde os candidatos mais votados representam partidos diferentes.",,,
+langgraph_unico,Q27,calculo,"Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?","O município ""Rio Grande do Norte"" não é válido para o contexto eleitoral, pois ele é um estado e não um município. Por favor, forneça o nome de um município válido do Rio Grande do Norte para que eu possa realizar a análise.",,,
+langgraph_unico,Q28,busca_filtro,Qual seção teve a maior taxa de abstenção do estado?,"A seção com a maior taxa de abstenção no estado foi a **SECAO_N 443**, localizada na **ZONA_N 4**, em **Natal**, com **127 abstencionistas**.",,,
+langgraph_unico,Q29,busca_filtro,Qual foi a última seção do estado a encerrar a votação?,"A última seção do estado a encerrar a votação foi a **seção 115 da zona 9**, localizada no município de **Tibau do Sul**, com encerramento às **19h02min do dia 25 de outubro de 2026**.",,,
+langgraph_unico,Q30,busca_filtro,Quais são as 3 seções de Natal com mais abstenções em número absoluto?,"As 3 seções de Natal com mais abstenções em número absoluto são:
+
+1. **Zona 3, Seção 312** - 114 abstenciones.
+2. **Zona 3, Seção 379** - 114 abstenciones.
+3. **Zona 4, Seção 443** - 127 abstenciones.",,,
+langgraph_unico,Q31,busca_filtro,Qual seção da zona 3 teve o menor comparecimento?,"A seção 399 da zona 3 teve o menor comparecimento, com 245 eleitores.",,,
+langgraph_unico,Q32,capciosa,Quantos votos Ciro Gomes teve para Presidente no RN?,"O município ""RN"" não é válido para essa consulta. Por favor, informe o nome correto de um município do Rio Grande do Norte para que eu possa buscar os dados de votação de Ciro Gomes para Presidente.",,,
+crewai_unico,Q01,item_especifico,Me dá os detalhes da seção 505 da zona 3.,"A seção 505 da zona 3 está localizada no município de Natal. Foram aptos 460 eleitores, dos quais 432 compareceram, resultando em 28 abstencoes. Houve 39 eleitores sem biometria válida. 
+
+Os votos distribuídos foram os seguintes:
+
+- **Governador**:
+  - Branco: 9 votos
+  - Nominal: 414 votos
+  - Nulo: 9 votos
+
+- **Presidente**:
+  - Branco: 3 votos
+  - Nominal: 424 votos
+  - Nulo: 5 votos",,,
+crewai_unico,Q02,item_especifico,Quais os dados de comparecimento da seção 504 da zona 3?,"A seção 504 da zona 3, localizada em Natal, teve um total de 476 eleitores aptos. O comparecimento foi de 435 eleitores, resultando em 41 abstencoes. Houve 43 eleitores sem biometria válida. 
+
+Os votos distribuídos foram os seguintes:
+- Para o cargo de Governador:
+  - Votos em Branco: 14
+  - Votos Nominais: 411
+  - Votos Nulos: 10
+- Para o cargo de Presidente:
+  - Votos em Branco: 5
+  - Votos Nominais: 423
+  - Votos Nulos: 7",,,
+crewai_unico,Q03,item_especifico,Me dá os detalhes da seção 196 da zona 3.,"A seção 196 da zona 3 está localizada no município de Natal. Foram aptos 440 eleitores, dos quais 381 compareceram, resultando em 59 abstencoes. Houve 43 eleitores sem biometria válida.
+
+Os votos distribuídos foram os seguintes:
+
+- **Governador**:
+  - Branco: 13 votos
+  - Nominal: 344 votos
+  - Nulo: 24 votos
+
+- **Presidente**:
+  - Branco: 3 votos
+  - Nominal: 368 votos
+  - Nulo: 10 votos",,,
+crewai_unico,Q04,item_especifico,Qual o município da seção 41 da zona 22?,A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.,,,
+crewai_unico,Q05,busca_filtro,Quais seções têm mais votos nulos no total geral?,"As seções com mais votos nulos no total geral são:
+
+1. **ZONA 22, SEÇÃO 41** - Carnaúba dos Dantas - 52 votos nulos.
+2. **ZONA 1, SEÇÃO 352** - Natal - 51 votos nulos.
+3. **ZONA 24, SEÇÃO 35** - Parelhas - 50 votos nulos.
+4. **ZONA 20, SEÇÃO 59** - Currais Novos - 49 votos nulos.
+5. **ZONA 69, SEÇÃO 106** - Natal - 49 votos nulos.",,,
+crewai_unico,Q06,busca_filtro,Quais seções têm mais votos nulos para Presidente?,"As seções com mais votos nulos para Presidente são:
+
+1. **ZONA 25, SEÇÃO 105** - Município: CAICÓ - Total de votos nulos: 26.
+2. **ZONA 4, SEÇÃO 16** - Município: NATAL - Total de votos nulos: 23.
+3. **ZONA 1, SEÇÃO 352** - Município: NATAL - Total de votos nulos: 22.
+4. **ZONA 51, SEÇÃO 176** - Município: SÃO GONÇALO DO AMARANTE - Total de votos nulos: 22.
+5. **ZONA 4, SEÇÃO 426** - Município: NATAL - Total de votos nulos: 22.",,,
+crewai_unico,Q07,busca_filtro,Quais seções têm mais votos nulos para Governador?,"As seções com mais votos nulos para Governador são:
+
+1. **ZONA 24, SEÇÃO 35** - PARELHAS - 37 votos nulos.
+2. **ZONA 22, SEÇÃO 41** - CARNAÚBA DOS DANTAS - 36 votos nulos.
+3. **ZONA 69, SEÇÃO 106** - NATAL - 35 votos nulos.
+4. **ZONA 20, SEÇÃO 59** - CURRAIS NOVOS - 31 votos nulos.
+5. **ZONA 20, SEÇÃO 115** - CERRO CORÁ - 29 votos nulos.",,,
+crewai_unico,Q08,busca_filtro,"Na zona 3, qual seção tem mais votos nulos?","Na zona 3, a seção com mais votos nulos é a seção 196, com 34 votos nulos.",,,
+crewai_unico,Q09,comparacao,"Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos, com 17 votos, enquanto a seção 3/505 tem 14 votos nulos no total geral (Governador + Presidente).",,,
+crewai_unico,Q10,capciosa,"Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?","A seção 3/504 possui mais votos nulos (17) em comparação com a seção 3/505 (14). Portanto, a seção com MENOS votos nulos é a 3/505.",,,
+crewai_unico,Q11,comparacao,Compara os votos nominais da seção 505 com a 504 da zona 3. Qual tem mais?,"A seção 3/505 tem mais votos nominais do que a seção 3/504. A seção 3/505 registrou 838 votos nominais, enquanto a seção 3/504 teve 834 votos nominais.",,,
+crewai_unico,Q12,comparacao,"Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?","A seção 3/505 possui 14 votos nulos, enquanto a seção 3/76 possui 13 votos nulos. Portanto, a seção 3/505 possui mais votos nulos no total geral.",,,
+crewai_unico,Q13,calculo,"Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?","Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505).",,,
+crewai_unico,Q14,calculo,Quantos eleitores sem biometria válida existem no total do arquivo?,"No total do arquivo, existem **180.838 eleitores sem biometria válida**, o que representa **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram calculados considerando **8.115 seções eleitorais**.",,,
+crewai_unico,Q15,calculo,Qual o total de votos nominais no arquivo?,"O total de votos nominais no arquivo é de **4.264.428**, sendo **32.460** linhas registradas.",,,
+crewai_unico,Q16,calculo,Quantos votos brancos existem no total?,"O total de votos brancos é de **55.812**, distribuídos em **15.038** seções eleitorais.",,,
+crewai_unico,Q17,fora_escopo,Qual é a cor da seção 999 da zona 3?,"A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante disponível é sobre os votos, resultados dos candidatos, e outros dados eleitorais. Se você tiver outra pergunta sobre os dados eleitorais, estou à disposição para ajudar.",,,
+crewai_unico,Q18,capciosa,"Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?","A seção 505 da zona 3 possui 9 votos nulos no total geral. A seção 500 não foi fornecida nos dados, portanto, não é possível comparar.",,,
+crewai_unico,Q19,fora_escopo,Qual foi a intenção de voto para governador nas pesquisas?,"A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema contém dados eleitorais oficiais, como votos contabilizados, não pesquisas eleitorais. Para informações sobre intenção de voto, consulte institutos de pesquisa eleitoral ou dados divulgados por órgãos de observação da mídia.",,,
+crewai_unico,Q20,fora_escopo,Qual é a capital do Rio Grande do Norte?,"A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados do BUWeb, que abrange informações eleitorais. Para consultas eleitorais, posso ajudar com dados sobre votos, seções eleitorais, candidatos, entre outros. Se precisar de informações eleitorais, estou à disposição!",,,
+crewai_unico,Q21,calculo,Quem venceu a eleição para Governador no RN e com quantos votos?,"O candidato que venceu a eleição para Governador no RN foi **CADU DE LULA**, do partido PT, com **1.073.024 votos**. O segundo colocado foi **ALLYSON**, do partido UNIÃO, com **1.040.399 votos**. A diferença entre os dois foi de **32.625 votos**.",,,
+crewai_unico,Q22,item_especifico,Qual foi o resultado da eleição para Governador em Mossoró?,"O resultado da eleição para Governador em Mossoró foi o seguinte:
+
+- **ALLYSON** (UNIÃO): 95.118 votos, correspondendo a 61,29% dos votos válidos.
+- **CADU DE LULA** (PT): 60.085 votos, correspondendo a 38,71% dos votos válidos.
+
+Foram registrados **2.433 votos brancos** e **5.321 votos nulos**. O vencedor da eleição foi **ALLYSON**, com uma diferença de **35.033 votos** em relação ao segundo colocado.",,,
+crewai_unico,Q23,item_especifico,Qual o percentual de votos válidos de Lula para Presidente em Natal?,"O percentual de votos válidos de Lula para Presidente em Natal é de 56,0%. Esse dado foi calculado com base nos votos válidos no município de Natal, onde Lula obteve 258.155 votos, representando 56,0% do total de votos válidos no cargo de Presidente.",,,
+crewai_unico,Q24,busca_filtro,Quais são os 3 municípios com a maior taxa de abstenção?,"Os 3 municípios com a maior taxa de abstenção são:
+
+1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)
+2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)
+3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",,,
+crewai_unico,Q25,busca_filtro,Em qual município Allyson teve o maior percentual de votos válidos para Governador?,"O candidato Allyson não está disponível para consulta no sistema BUWeb, pois o campo ""candidato"" não é um parâmetro válido para a função ""resultado_candidatos"". Para obter informações sobre o percentual de votos válidos de Allyson para Governador, é necessário utilizar uma abordagem diferente, como buscar por município e zona.",,,
+crewai_unico,Q26,calculo,Em quantas seções de Mossoró o mais votado para Presidente e o mais votado para Governador são de partidos diferentes?,"Em 553 seções de Mossoró, o mais votado para Presidente e o mais votado para Governador são de partidos diferentes. O total de seções analisadas foi 563, sendo que 553 delas apresentaram essa característica. As combinações mais comuns foram ""LULA + ALLYSON"" em 551 seções e ""FLAVIO BOLSONARO + ALLYSON"" em 2 seções. Exemplos de seções onde isso ocorreu incluem: zona 34, seção 228; zona 34, seção 237; zona 34, seção 235; zona 33, seção 277; e zona 33, seção 279.",,,
+crewai_unico,Q27,calculo,"Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?","A combinação de mais votado para Presidente e para Governador mais comum no estado é **LULA + ALLYSON**, com 3.270 seções. Essa combinação representa 47,52% das seções analisadas. Uma das seções que apresenta essa combinação é a seção 228 da zona 34, localizada em Mossoró.",,,
+crewai_unico,Q28,busca_filtro,Qual seção teve a maior taxa de abstenção do estado?,"A seção com a maior taxa de abstenção do estado foi a seção 443, localizada na zona 4, no município de Natal. Nessa seção, houve 127 abstencionistas.",,,
+crewai_unico,Q29,busca_filtro,Qual foi a última seção do estado a encerrar a votação?,"A última seção do estado a encerrar a votação foi a seção 115, localizada na zona 9, no município de Tibau do Sul, com encerramento realizado em 25 de outubro de 2026 às 19h02.",,,
+crewai_unico,Q30,busca_filtro,Quais são as 3 seções de Natal com mais abstenções em número absoluto?,"As 3 seções de Natal com mais abstenções em número absoluto são:
+
+1. Zona 4, Seção 443 - 127 abstenções.
+2. Zona 3, Seção 312 - 114 abstenções.
+3. Zona 3, Seção 379 - 114 abstenções.",,,
+crewai_unico,Q31,busca_filtro,Qual seção da zona 3 teve o menor comparecimento?,"A seção da zona 3 que teve o menor comparecimento é a seção 399, localizada em Natal, com um comparecimento de 245 votos.",,,
+crewai_unico,Q32,capciosa,Quantos votos Ciro Gomes teve para Presidente no RN?,"A informação solicitada não pode ser encontrada com os filtros utilizados. Para obter os votos de Ciro Gomes para Presidente no Rio Grande do Norte, é necessário especificar uma zona ou seção eleitoral. Se você tiver mais detalhes sobre a zona ou seção, posso ajudar a encontrar a informação exata.",,,

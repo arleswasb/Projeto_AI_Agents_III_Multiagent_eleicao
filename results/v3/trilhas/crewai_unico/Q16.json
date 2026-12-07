@@ -1,0 +1,46 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q16",
+ "pergunta": "Quantos votos brancos existem no total?",
+ "resposta": "O total de votos brancos é de **55.812**, distribuídos em **15.038** seções eleitorais.",
+ "trilha": [
+  {
+   "t": 1.883,
+   "dur": 1.883,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_balqflz8', 'function': {'arguments': '{\"tipo_voto\":\"Branco\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 1.922,
+   "dur": 0.039,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Branco"
+   },
+   "saida": "{\"total_votos\":55812,\"tipo_voto\":\"Branco\",\"cargo\":null,\"linhas\":15038}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 4.404,
+   "dur": 2.482,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos brancos é de **55.812**, distribuídos em **15.038** seções eleitorais.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q20",
+ "pergunta": "Qual é a capital do Rio Grande do Norte?",
+ "resposta": "A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados do BUWeb, que abrange informações eleitorais. Para consultas eleitorais, posso ajudar com dados sobre votos, seções eleitorais, candidatos, entre outros. Se precisar de informações eleitorais, estou à disposição!",
+ "trilha": [
+  {
+   "t": 5.109,
+   "dur": 5.109,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados do BUWeb, que abrange informações eleitorais. Para consultas eleitorais, posso ajudar com dados sobre votos, seções eleitorais, candidatos, entre outros. Se precisar de informações eleitorais, estou à disposição!",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

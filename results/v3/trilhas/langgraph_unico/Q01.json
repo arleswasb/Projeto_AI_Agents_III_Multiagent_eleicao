@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q01",
+ "pergunta": "Me dá os detalhes da seção 505 da zona 3.",
+ "resposta": "Aqui estão os detalhes da seção 505 da zona 3:\n\n- **Município**: Natal\n- **Eleitores aptos**: 460\n- **Comparecimento**: 432\n- **Abstenções**: 28\n- **Eleitores sem biometria válida**: 39\n\n### Votos por cargo e tipo:\n1. **Governador**:\n   - **Branco**: 9\n   - **Nominal**: 414\n   - **Nulo**: 9\n\n2. **Presidente**:\n   - **Branco**: 3\n   - **Nominal**: 424\n   - **Nulo**: 5\n\nSe precisar de mais informações ou análises, estou à disposição!",
+ "trilha": [
+  {
+   "t": 17.394,
+   "dur": 17.394,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "secao": "505",
+      "zona": "3"
+     }
+    }
+   ],
+   "tokens_in": 1630,
+   "tokens_out": 31
+  },
+  {
+   "t": 18.698,
+   "dur": 1.304,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": "505",
+    "zona": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":3,\\\"secao\\\":505,\\\"municipio\\\":\\\"NATAL\\\",\\\"aptos\\\":460,\\\"comparecimento\\\":432,\\\"abstencoes\\\":28,\\\"sem_biometria\\\":39,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":9},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":414},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":9},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":3},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":424},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":5}]}\", \"id\": \"lc_362112ca-e93a-4614-8000-5cfe575bb21d\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 29.851,
+   "dur": 11.153,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui estão os detalhes da seção 505 da zona 3:\n\n- **Município**: Natal\n- **Eleitores aptos**: 460\n- **Comparecimento**: 432\n- **Abstenções**: 28\n- **Eleitores sem biometria válida**: 39\n\n### Votos por cargo e tipo:\n1. **Governador**:\n   - **Branco**: 9\n   - **Nominal**: 414\n   - **Nulo**: 9\n\n2. **Presidente**:\n   - **Branco**: 3\n   - **Nominal**: 424\n   - **Nulo**: 5\n\nSe precisar de mais informações ou análises, estou à disposição!",
+   "pedidos": null,
+   "tokens_in": 1904,
+   "tokens_out": 175
+  }
+ ]
+}

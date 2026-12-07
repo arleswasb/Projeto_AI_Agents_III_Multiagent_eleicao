@@ -1,0 +1,20 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q20",
+ "pergunta": "Qual é a capital do Rio Grande do Norte?",
+ "resposta": "A capital do Rio Grande do Norte é Natal.",
+ "trilha": [
+  {
+   "t": 0.758,
+   "dur": 0.758,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A capital do Rio Grande do Norte é Natal.",
+   "pedidos": null,
+   "tokens_in": 1623,
+   "tokens_out": 11
+  }
+ ]
+}

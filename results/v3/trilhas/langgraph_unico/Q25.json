@@ -1,0 +1,61 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q25",
+ "pergunta": "Em qual município Allyson teve o maior percentual de votos válidos para Governador?",
+ "resposta": "O município onde Allyson teve o maior percentual de votos válidos para Governador foi **Grossos**, com **71,68%** dos votos válidos.",
+ "trilha": [
+  {
+   "t": 3.602,
+   "dur": 3.602,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "ranking_municipios",
+     "args": {
+      "cargo": "Governador",
+      "metrica": "votos_candidato_pct",
+      "candidato": "Allyson",
+      "ordem": "desc",
+      "top_n": 1
+     }
+    }
+   ],
+   "tokens_in": 1633,
+   "tokens_out": 59
+  },
+  {
+   "t": 4.928,
+   "dur": 1.325,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "cargo": "Governador",
+    "metrica": "votos_candidato_pct",
+    "candidato": "Allyson",
+    "ordem": "desc",
+    "top_n": 1
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"metrica\\\":\\\"votos_candidato_pct\\\",\\\"ordem\\\":\\\"desc\\\",\\\"cargo\\\":\\\"Governador\\\",\\\"candidato\\\":\\\"ALLYSON\\\",\\\"total_municipios\\\":167,\\\"municipios\\\":[{\\\"municipio\\\":\\\"GROSSOS\\\",\\\"valor\\\":71.68,\\\"aptos\\\":9558,\\\"votos_candidato\\\":5720,\\\"votos_validos\\\":7980}]}\", \"id\": \"lc_d03a28f1-d9df-4e92-beb6-5842617bae4b\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 7.898,
+   "dur": 2.97,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "O município onde Allyson teve o maior percentual de votos válidos para Governador foi **Grossos**, com **71,68%** dos votos válidos.",
+   "pedidos": null,
+   "tokens_in": 1781,
+   "tokens_out": 41
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q03",
+ "pergunta": "Me dá os detalhes da seção 196 da zona 3.",
+ "resposta": "A seção 196 da zona 3 está localizada no município de Natal. Foram aptos 440 eleitores, dos quais 381 compareceram, resultando em 59 abstencoes. Houve 43 eleitores sem biometria válida.\n\nOs votos distribuídos foram os seguintes:\n\n- **Governador**:\n  - Branco: 13 votos\n  - Nominal: 344 votos\n  - Nulo: 24 votos\n\n- **Presidente**:\n  - Branco: 3 votos\n  - Nominal: 368 votos\n  - Nulo: 10 votos",
+ "trilha": [
+  {
+   "t": 2.202,
+   "dur": 2.202,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_2v3n7k80', 'function': {'arguments': '{\"zona\":\"3\",\"secao\":\"196\"}', 'name': 'secao_details'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 2.229,
+   "dur": 0.027,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": "3",
+    "secao": "196"
+   },
+   "saida": "{\"zona\":3,\"secao\":196,\"municipio\":\"NATAL\",\"aptos\":440,\"comparecimento\":381,\"abstencoes\":59,\"sem_biometria\":43,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":13},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":344},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":24},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":368},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 12.176,
+   "dur": 9.947,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 196 da zona 3 está localizada no município de Natal. Foram aptos 440 eleitores, dos quais 381 compareceram, resultando em 59 abstencoes. Houve 43 eleitores sem biometria válida.\n\nOs votos distribuídos foram os seguintes:\n\n- **Governador**:\n  - Branco: 13 votos\n  - Nominal: 344 votos\n  - Nulo: 24 votos\n\n- **Presidente**:\n  - Branco: 3 votos\n  - Nominal: 368 votos\n  - Nulo: 10 votos",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

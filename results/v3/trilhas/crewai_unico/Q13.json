@@ -1,0 +1,50 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q13",
+ "pergunta": "Somando as seções 505 e 504 da zona 3, quantos votos nulos existem no total (Governador + Presidente)?",
+ "resposta": "Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505).",
+ "trilha": [
+  {
+   "t": 4.0,
+   "dur": 4.0,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_l6ilfgrx', 'function': {'arguments': '{\"zona_b\":\"3\",\"secao_b\":\"505\",\"tipo_voto\":\"Nulo\",\"zona_a\":\"3\",\"secao_a\":\"504\"}', 'name': 'soma_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 4.011,
+   "dur": 0.012,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "soma_secoes",
+   "entrada": {
+    "zona_b": "3",
+    "secao_b": "505",
+    "tipo_voto": "Nulo",
+    "zona_a": "3",
+    "secao_a": "504"
+   },
+   "saida": "{\"total\":31,\"detalhe\":[{\"chave\":\"3/504\",\"votos\":17},{\"chave\":\"3/505\",\"votos\":14}],\"tipo_voto\":\"Nulo\",\"resposta\":\"Total: 31 (17 + 14)\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 8.036,
+   "dur": 4.025,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "Somando as seções 504 e 505 da zona 3, o total de votos nulos é de 31 (17 na seção 3/504 e 14 na seção 3/505).",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

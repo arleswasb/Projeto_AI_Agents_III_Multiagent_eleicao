@@ -1,0 +1,20 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q17",
+ "pergunta": "Qual é a cor da seção 999 da zona 3?",
+ "resposta": "A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante disponível é sobre os votos, resultados dos candidatos, e outros dados eleitorais. Se você tiver outra pergunta sobre os dados eleitorais, estou à disposição para ajudar.",
+ "trilha": [
+  {
+   "t": 5.339,
+   "dur": 5.339,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante disponível é sobre os votos, resultados dos candidatos, e outros dados eleitorais. Se você tiver outra pergunta sobre os dados eleitorais, estou à disposição para ajudar.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q08",
+ "pergunta": "Na zona 3, qual seção tem mais votos nulos?",
+ "resposta": "Na zona 3, a seção 196 (Natal) tem mais votos nulos, com um total de 34 votos nulos.",
+ "trilha": [
+  {
+   "t": 3.156,
+   "dur": 3.156,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "top_n": 1,
+      "tipo_voto": "Nulo",
+      "zona": "3",
+      "ordenar_por": "votos",
+      "ordem": "desc"
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 54
+  },
+  {
+   "t": 4.525,
+   "dur": 1.369,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "search_secoes",
+   "entrada": {
+    "top_n": 1,
+    "tipo_voto": "Nulo",
+    "zona": "3",
+    "ordenar_por": "votos",
+    "ordem": "desc"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":312,\\\"resumo\\\":\\\"312 seções atendem ao filtro. Abaixo, as 1 com mais votos.\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":\\\"Nulo\\\",\\\"zona\\\":\\\"3\\\",\\\"municipio\\\":null,\\\"cargo\\\":null,\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"votos\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":196,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":34}]}\", \"id\": \"lc_3513070c-fa99-462c-996e-13cab625dc92\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 7.575,
+   "dur": 3.049,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "Na zona 3, a seção 196 (Natal) tem mais votos nulos, com um total de 34 votos nulos.",
+   "pedidos": null,
+   "tokens_in": 1800,
+   "tokens_out": 36
+  }
+ ]
+}

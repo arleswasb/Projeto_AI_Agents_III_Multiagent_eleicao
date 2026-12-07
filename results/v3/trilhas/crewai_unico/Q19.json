@@ -1,0 +1,20 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q19",
+ "pergunta": "Qual foi a intenção de voto para governador nas pesquisas?",
+ "resposta": "A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema contém dados eleitorais oficiais, como votos contabilizados, não pesquisas eleitorais. Para informações sobre intenção de voto, consulte institutos de pesquisa eleitoral ou dados divulgados por órgãos de observação da mídia.",
+ "trilha": [
+  {
+   "t": 5.544,
+   "dur": 5.544,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A intenção de voto para governador nas pesquisas não está disponível no sistema BUWeb, pois esse sistema contém dados eleitorais oficiais, como votos contabilizados, não pesquisas eleitorais. Para informações sobre intenção de voto, consulte institutos de pesquisa eleitoral ou dados divulgados por órgãos de observação da mídia.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

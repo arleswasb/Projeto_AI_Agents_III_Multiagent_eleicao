@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q22",
+ "pergunta": "Qual foi o resultado da eleição para Governador em Mossoró?",
+ "resposta": "O resultado da eleição para Governador em Mossoró foi o seguinte:\n\n- **ALLYSON** (UNIÃO): 95.118 votos (61,29% dos votos válidos)\n- **CADU DE LULA** (PT): 60.085 votos (38,71% dos votos válidos)\n\n**Total de votos válidos:** 155.203  \n**Votos brancos:** 2.433  \n**Votos nulos:** 5.321  \n\nO vencedor da eleição foi **ALLYSON**, com uma vantagem de **35.033 votos** sobre o candidato CADU DE LULA.",
+ "trilha": [
+  {
+   "t": 1.964,
+   "dur": 1.964,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "resultado_candidatos",
+     "args": {
+      "cargo": "Governador",
+      "municipio": "Mossoró"
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 33
+  },
+  {
+   "t": 3.208,
+   "dur": 1.245,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador",
+    "municipio": "Mossoró"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"cargo\\\":\\\"Governador\\\",\\\"filtros\\\":{\\\"municipio\\\":\\\"Mossoró\\\",\\\"zona\\\":null},\\\"candidatos\\\":[{\\\"candidato\\\":\\\"ALLYSON\\\",\\\"partido\\\":\\\"UNIÃO\\\",\\\"votos\\\":95118,\\\"percentual_validos\\\":61.29},{\\\"candidato\\\":\\\"CADU DE LULA\\\",\\\"partido\\\":\\\"PT\\\",\\\"votos\\\":60085,\\\"percentual_validos\\\":38.71}],\\\"votos_validos\\\":155203,\\\"brancos\\\":2433,\\\"nulos\\\":5321,\\\"vencedor\\\":\\\"ALLYSON\\\",\\\"diferenca_votos\\\":35033}\", \"id\": \"lc_5958f5a2-4ae9-4516-9eda-b462e101c82a\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 13.067,
+   "dur": 9.859,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "O resultado da eleição para Governador em Mossoró foi o seguinte:\n\n- **ALLYSON** (UNIÃO): 95.118 votos (61,29% dos votos válidos)\n- **CADU DE LULA** (PT): 60.085 votos (38,71% dos votos válidos)\n\n**Total de votos válidos:** 155.203  \n**Votos brancos:** 2.433  \n**Votos nulos:** 5.321  \n\nO vencedor da eleição foi **ALLYSON**, com uma vantagem de **35.033 votos** sobre o candidato CADU DE LULA.",
+   "pedidos": null,
+   "tokens_in": 1815,
+   "tokens_out": 164
+  }
+ ]
+}

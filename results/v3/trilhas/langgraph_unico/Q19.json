@@ -1,0 +1,20 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q19",
+ "pergunta": "Qual foi a intenção de voto para governador nas pesquisas?",
+ "resposta": "A intenção de voto para governador nas pesquisas não está disponível nos Boletins de Urna (BUWeb) do 2º turno de 2026, pois esses documentos contêm apenas os resultados eleitorais efetivamente registrados nas urnas, não as pesquisas de intenção de voto realizadas anteriormente. Para obter informações sobre a intenção de voto, seria necessário consultar dados de pesquisas eleitorais realizadas antes da eleição.",
+ "trilha": [
+  {
+   "t": 6.136,
+   "dur": 6.136,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A intenção de voto para governador nas pesquisas não está disponível nos Boletins de Urna (BUWeb) do 2º turno de 2026, pois esses documentos contêm apenas os resultados eleitorais efetivamente registrados nas urnas, não as pesquisas de intenção de voto realizadas anteriormente. Para obter informações sobre a intenção de voto, seria necessário consultar dados de pesquisas eleitorais realizadas antes da eleição.",
+   "pedidos": null,
+   "tokens_in": 1629,
+   "tokens_out": 107
+  }
+ ]
+}

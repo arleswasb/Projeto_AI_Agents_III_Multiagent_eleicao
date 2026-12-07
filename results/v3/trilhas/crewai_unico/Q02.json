@@ -1,0 +1,47 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q02",
+ "pergunta": "Quais os dados de comparecimento da seção 504 da zona 3?",
+ "resposta": "A seção 504 da zona 3, localizada em Natal, teve um total de 476 eleitores aptos. O comparecimento foi de 435 eleitores, resultando em 41 abstencoes. Houve 43 eleitores sem biometria válida. \n\nOs votos distribuídos foram os seguintes:\n- Para o cargo de Governador:\n  - Votos em Branco: 14\n  - Votos Nominais: 411\n  - Votos Nulos: 10\n- Para o cargo de Presidente:\n  - Votos em Branco: 5\n  - Votos Nominais: 423\n  - Votos Nulos: 7",
+ "trilha": [
+  {
+   "t": 2.164,
+   "dur": 2.164,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_o6ca9oe0', 'function': {'arguments': '{\"zona\":3,\"secao\":504}', 'name': 'secao_details'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 2.218,
+   "dur": 0.054,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 504
+   },
+   "saida": "{\"zona\":3,\"secao\":504,\"municipio\":\"NATAL\",\"aptos\":476,\"comparecimento\":435,\"abstencoes\":41,\"sem_biometria\":43,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":14},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":411},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":423},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":7}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 13.086,
+   "dur": 10.868,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 504 da zona 3, localizada em Natal, teve um total de 476 eleitores aptos. O comparecimento foi de 435 eleitores, resultando em 41 abstencoes. Houve 43 eleitores sem biometria válida. \n\nOs votos distribuídos foram os seguintes:\n- Para o cargo de Governador:\n  - Votos em Branco: 14\n  - Votos Nominais: 411\n  - Votos Nulos: 10\n- Para o cargo de Presidente:\n  - Votos em Branco: 5\n  - Votos Nominais: 423\n  - Votos Nulos: 7",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q22",
+ "pergunta": "Qual foi o resultado da eleição para Governador em Mossoró?",
+ "resposta": "O resultado da eleição para Governador em Mossoró foi o seguinte:\n\n- **ALLYSON** (UNIÃO): 95.118 votos, correspondendo a 61,29% dos votos válidos.\n- **CADU DE LULA** (PT): 60.085 votos, correspondendo a 38,71% dos votos válidos.\n\nForam registrados **2.433 votos brancos** e **5.321 votos nulos**. O vencedor da eleição foi **ALLYSON**, com uma diferença de **35.033 votos** em relação ao segundo colocado.",
+ "trilha": [
+  {
+   "t": 2.368,
+   "dur": 2.368,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_9acenwk8', 'function': {'arguments': '{\"cargo\":\"Governador\",\"municipio\":\"Mossoró\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 2.392,
+   "dur": 0.025,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador",
+    "municipio": "Mossoró"
+   },
+   "saida": "{\"cargo\":\"Governador\",\"filtros\":{\"municipio\":\"Mossoró\",\"zona\":null},\"candidatos\":[{\"candidato\":\"ALLYSON\",\"partido\":\"UNIÃO\",\"votos\":95118,\"percentual_validos\":61.29},{\"candidato\":\"CADU DE LULA\",\"partido\":\"PT\",\"votos\":60085,\"percentual_validos\":38.71}],\"votos_validos\":155203,\"brancos\":2433,\"nulos\":5321,\"vencedor\":\"ALLYSON\",\"diferenca_votos\":35033}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 12.424,
+   "dur": 10.032,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "O resultado da eleição para Governador em Mossoró foi o seguinte:\n\n- **ALLYSON** (UNIÃO): 95.118 votos, correspondendo a 61,29% dos votos válidos.\n- **CADU DE LULA** (PT): 60.085 votos, correspondendo a 38,71% dos votos válidos.\n\nForam registrados **2.433 votos brancos** e **5.321 votos nulos**. O vencedor da eleição foi **ALLYSON**, com uma diferença de **35.033 votos** em relação ao segundo colocado.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}
