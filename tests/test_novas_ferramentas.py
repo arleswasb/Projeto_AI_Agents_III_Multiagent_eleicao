@@ -168,3 +168,36 @@ def test_functions_registra_as_novas():
         "secoes_atipicas",
     ):
         assert nome in tools.FUNCTIONS
+
+
+def test_search_secoes_padrao_inalterado():
+    r = tools.search_secoes(tipo_voto="Nulo", cargo="Presidente", top_n=3)
+    assert r["resumo"].endswith("Abaixo, as 3 com mais votos.")
+    assert set(r["secoes"][0]) == {"ZONA_N", "SECAO_N", "NM_MUNICIPIO", "QT_VOTOS_N"}
+    assert (r["secoes"][0]["ZONA_N"], r["secoes"][0]["SECAO_N"]) == (25, 105)
+    assert r["secoes"][0]["QT_VOTOS_N"] == 26
+
+
+def test_search_secoes_por_municipio_e_abstencoes():
+    r = tools.search_secoes(municipio="natal", ordenar_por="abstencoes", top_n=3)
+    pares = [(s["ZONA_N"], s["SECAO_N"], s["ABSTENCOES"]) for s in r["secoes"]]
+    assert pares == [(4, 443, 127), (3, 312, 114), (3, 379, 114)]
+    assert r["filtros_aplicados"]["municipio"] == "natal"
+    assert "abstencoes" in r["resumo"]
+
+
+def test_search_secoes_ordem_asc():
+    r = tools.search_secoes(zona=3, ordenar_por="comparecimento", ordem="asc", top_n=1)
+    s = r["secoes"][0]
+    assert (s["ZONA_N"], s["SECAO_N"], s["COMPARECIMENTO"]) == (3, 399, 245)
+
+
+def test_search_secoes_erros_novos():
+    assert "ordenar_por" in tools.search_secoes(ordenar_por="idade")["error"]
+    assert "ordem" in tools.search_secoes(ordem="maior")["error"]
+    assert "nenhuma seção" in tools.search_secoes(municipio="Xique")["error"]
+
+
+def test_total_por_tipo_avisa_que_e_somatorio():
+    assert "somatório" in tools.total_por_tipo.__doc__
+    assert "search_secoes" in tools.total_por_tipo.__doc__

@@ -40,6 +40,12 @@ METRICAS_MUNICIPIO = (
 )
 CRITERIOS_ATIPICAS = ("unanimidade", "abstencao", "encerramento_tardio")
 ORDENS = ("desc", "asc")
+ORDENACOES = {
+    "votos": "QT_VOTOS_N",
+    "abstencoes": "ABSTENCOES",
+    "comparecimento": "COMPARECIMENTO",
+    "sem_biometria": "SEM_BIOMETRIA",
+}
 
 
 def _norm(texto):
@@ -160,7 +166,10 @@ VENCEDORES = _vencedores_por_secao()
 
 
 def total_por_tipo(tipo_voto=None, cargo=None):
-    """Total de votos por tipo, opcionalmente filtrado por cargo."""
+    """Devolve só o somatório de votos de um tipo (um número), opcionalmente por cargo.
+
+    Não lista nem ranqueia seções: para "qual seção tem mais votos", use search_secoes.
+    """
     tipo_voto, err = _validar_tipo_voto(tipo_voto)
     if err:
         return err
@@ -347,13 +356,24 @@ def compare_secoes(zona_a=None, secao_a=None, zona_b=None, secao_b=None, tipo_vo
     return resultado
 
 
-def search_secoes(tipo_voto=None, zona=None, cargo=None, min_votos=None, top_n=5):
-    """Busca seções no BU por tipo de voto, zona, cargo e mínimo de votos."""
+def search_secoes(
+    tipo_voto=None,
+    zona=None,
+    cargo=None,
+    min_votos=None,
+    top_n=5,
+    municipio=None,
+    ordenar_por="votos",
+    ordem="desc",
+):
+    """Busca seções por tipo de voto, zona, município, cargo e mínimo de votos, e as ordena."""
     tipo_voto = _clean_opt(tipo_voto)
     zona = _clean_opt(zona)
     cargo = _clean_opt(cargo)
     min_votos = _clean_opt(min_votos)
     top_n = _clean_opt(top_n)
+    municipio = _clean_opt(municipio)
+    ordenar_por = _clean_opt(ordenar_por) or "votos"
 
     # tolerância: se cargo recebeu um tipo de voto, move para tipo_voto
     if cargo in TIPOS:
@@ -365,6 +385,16 @@ def search_secoes(tipo_voto=None, zona=None, cargo=None, min_votos=None, top_n=5
     if err:
         return err
     tipo_voto, err = _validar_tipo_voto(tipo_voto)
+    if err:
+        return err
+    if ordenar_por not in ORDENACOES:
+        return {
+            "error": (
+                f"ordenar_por '{ordenar_por}' inválido. "
+                f"Use um de: {', '.join(ORDENACOES)}."
+            )
+        }
+    ordem, err = _validar_ordem(ordem)
     if err:
         return err
 
@@ -397,6 +427,8 @@ def search_secoes(tipo_voto=None, zona=None, cargo=None, min_votos=None, top_n=5
                 )
             }
         r = r[r["ZONA_N"] == zona_n]
+    if municipio is not None:
+        r = r[_MUN_NORM.reindex(r.index) == _norm(municipio)]
     if cargo is not None:
         r = r[r.DS_CARGO_PERGUNTA == cargo]
     if min_votos is not None:
@@ -415,21 +447,42 @@ def search_secoes(tipo_voto=None, zona=None, cargo=None, min_votos=None, top_n=5
     if r.empty:
         return {"error": "nenhuma seção encontrada com esses filtros"}
 
-    agg = (
-        r.groupby(["ZONA_N", "SECAO_N", "NM_MUNICIPIO"], as_index=False)["QT_VOTOS_N"]
-        .sum()
-        .sort_values("QT_VOTOS_N", ascending=False)
-    )
+    agg = r.groupby(["ZONA_N", "SECAO_N", "NM_MUNICIPIO"], as_index=False)[
+        "QT_VOTOS_N"
+    ].sum()
+    padrao = ordenar_por == "votos" and ordem == "desc"
+    if padrao:
+        # Mantém exatamente a ordenação original, inclusive o desempate.
+        agg = agg.sort_values("QT_VOTOS_N", ascending=False)
+        resumo = f"Abaixo, as {min(top_n_int, len(agg))} com mais votos."
+    else:
+        coluna = ORDENACOES[ordenar_por]
+        if coluna != "QT_VOTOS_N":
+            agg = agg.merge(
+                SECOES[["ZONA_N", "SECAO_N", coluna]],
+                on=["ZONA_N", "SECAO_N"],
+                how="left",
+            )
+        agg = agg.sort_values(
+            [coluna, "ZONA_N", "SECAO_N"], ascending=[ordem == "asc", True, True]
+        )
+        resumo = (
+            f"Abaixo, as {min(top_n_int, len(agg))} primeiras "
+            f"ordenadas por {ordenar_por} ({ordem})."
+        )
     top = agg.head(top_n_int)
 
     return {
         "total_found": len(agg),
-        "resumo": f"{len(agg)} seções atendem ao filtro. Abaixo, as {len(top)} com mais votos.",
+        "resumo": f"{len(agg)} seções atendem ao filtro. {resumo}",
         "filtros_aplicados": {
             "tipo_voto": tipo_voto,
             "zona": zona,
+            "municipio": municipio,
             "cargo": cargo,
             "min_votos": min_votos,
+            "ordenar_por": ordenar_por,
+            "ordem": ordem,
         },
         "secoes": top.to_dict(orient="records"),
     }
