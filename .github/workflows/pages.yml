@@ -1,0 +1,54 @@
+# Publica a pasta site/ no GitHub Pages.
+# A página é estática e sem etapa de build: os dados em site/data/ já vêm
+# gerados por scripts/build_site_data.py e versionados no repositório.
+#
+# Pré-requisito (uma vez, feito pelo dono do repositório):
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Publicar página no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez; não cancela a que já está em andamento.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Conferir os arquivos da página
+        run: |
+          for arquivo in index.html data/resumo.json data/municipios.json data/ferramentas.json data/arena.json; do
+            test -s "site/$arquivo" || { echo "::error::falta site/$arquivo"; exit 1; }
+          done
+          python3 -c "import json, pathlib; [json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('site/data').glob('*.json')]"
+
+      - name: Configurar o Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empacotar a pasta site/
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publicar
+        id: deploy
+        uses: actions/deploy-pages@v4

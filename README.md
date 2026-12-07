@@ -17,6 +17,102 @@ Baseado na *Lesson 12 — AI Agents III · Multi-agent*.
 
 ---
 
+## 🗺️ Página interativa: a apuração e a Arena dos Agentes
+
+A pasta [`site/`](./site/) leva o projeto um passo adiante: uma página estática
+que mostra os dados da eleição e deixa ver, passo a passo, como cada sistema de
+agentes chegou (ou não) à resposta.
+
+**Endereço previsto:** <https://arleswasb.github.io/Projeto_AI_Agents_III_Multiagent_eleicao/>
+(fica no ar depois que o Pages for ativado; veja [Publicação](#publicação-no-github-pages)).
+
+| | |
+|---|---|
+| ![Apuração ao vivo](./docs/prints/1-apuracao-ao-vivo.jpg) | ![Bolhas por eleitorado](./docs/prints/2-bolhas-por-eleitorado.jpg) |
+| ![Corrida e município](./docs/prints/3-corrida-e-municipio.jpg) | ![Ferramentas](./docs/prints/4-ferramentas.jpg) |
+| ![Arena dos Agentes](./docs/prints/5-arena.jpg) | ![Placar](./docs/prints/6-placar.jpg) |
+
+O que há na página:
+
+- **Apuração**: mapa dos 167 municípios do RN que se pinta conforme as 8.115
+  seções encerram, com relógio de velocidade ajustável, narrativa guiada ao rolar,
+  camadas (governador, presidente, voto cruzado, abstenção) e a visão em bolhas
+  proporcionais ao eleitorado. Clicar num município abre os seus números e seções.
+- **Ferramentas**: as 10 ferramentas MCP, cada uma com uma chamada real e o que
+  ela devolve.
+- **Arena dos Agentes**: a mesma pergunta respondida lado a lado pelos sistemas,
+  reproduzindo a trilha real gravada na execução (chamadas ao modelo, ferramentas,
+  tempos e veredito).
+- **Placar**: matriz pergunta × sistema e tabela-resumo; cada célula abre a
+  execução correspondente na Arena.
+- Tema claro e escuro, e desenho guiado por princípios de Gestalt (cor = arquitetura,
+  forma = framework, regiões comuns, figura e fundo).
+
+A página não tem etapa de build nem dependências: HTML, CSS e módulos JavaScript
+puros, com SVG desenhado à mão.
+
+### Ver a página localmente
+
+```bash
+python3 -m http.server 8123 --directory site
+```
+
+Depois abra <http://localhost:8123>. A página precisa de um servidor web; aberta
+direto do arquivo, o navegador bloqueia a leitura dos dados.
+
+### Regenerar os dados da página
+
+Os arquivos em `site/data/` são gerados a partir do CSV do TSE e da rodada em
+`results/v3/`:
+
+```bash
+PYTHONPATH=src python scripts/build_site_data.py --results results/v3
+```
+
+### Estado da rodada `results/v3`
+
+A página mostra hoje um **ensaio parcial**: 64 execuções (32 perguntas × 2
+sistemas, `langgraph_unico` e `crewai_unico`), com acerto medido só pela checagem
+automática: 26/32 em cada um. Os quatro sistemas multiagente aparecem como
+"execução pendente", e o juiz LLM ainda não foi aplicado. Um teste de fumaça
+confirmou que os quatro rodam e gravam trilhas; a rodada completa leva cerca de
+duas horas numa máquina sem GPU dedicada.
+
+Para completar a rodada (retoma de onde parou) e atualizar a página:
+
+```bash
+PYTHONPATH=src python -m eleicao_ma.evaluate --etapa run --output-dir results/v3 --resume --timeout-pergunta 600
+```
+
+```bash
+export GROQ_API_KEY="sua-chave-groq"
+PYTHONPATH=src python -m eleicao_ma.evaluate --etapa judge --output-dir results/v3
+```
+
+```bash
+PYTHONPATH=src python scripts/build_site_data.py --results results/v3
+```
+
+A etapa `run` usa só o Ollama; a etapa `judge` é a única que precisa da chave do
+Groq. Os resultados do PR #3, em `results/`, não são alterados por esses comandos.
+
+### Publicação no GitHub Pages
+
+O workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publica
+a pasta `site/` a cada push na `main` que altere a página (ou manualmente, pela
+aba *Actions*). Para ele funcionar, o dono do repositório precisa ativar o Pages
+uma única vez: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+### Uso de IA no desenvolvimento
+
+A página e as ferramentas novas foram desenvolvidas com apoio do Claude Code. O
+levantamento de tokens, mensagens, subagentes, custo equivalente e uso da janela
+de contexto está em
+[`docs/uso-de-ia-no-desenvolvimento.md`](./docs/uso-de-ia-no-desenvolvimento.md),
+e pode ser refeito com `python3 scripts/uso_claude_code.py`.
+
+---
+
 ## O que o projeto faz
 
 O agente consulta o arquivo de BU para responder perguntas sobre:
@@ -121,6 +217,13 @@ Por isso, as dependências do servidor são instaladas separadamente em
 | `soma_secoes` | Soma os votos de duas seções, opcionalmente filtrando por tipo de voto. |
 | `total_por_tipo` | Soma votos nominais, brancos ou nulos, com filtro opcional por cargo. |
 | `total_sem_biometria` | Soma eleitores sem biometria válida, com filtro opcional por zona ou município. |
+| `resultado_candidatos` 🆕 | Resultado por candidato de um cargo (votos, % dos válidos, brancos, nulos, vencedor), no estado, município ou zona. |
+| `ranking_municipios` 🆕 | Ranqueia municípios por comparecimento, abstenção, eleitorado sem biometria ou % de votos de um candidato. |
+| `voto_cruzado` 🆕 | Conta as seções em que o mais votado para Presidente e para Governador são de partidos diferentes. |
+| `secoes_atipicas` 🆕 | Aponta seções fora do padrão: unanimidade, maior taxa de abstenção ou encerramento tardio. |
+
+As quatro últimas foram acrescentadas depois do benchmark do PR #3, que usou
+apenas as seis primeiras.
 
 O servidor também publica o recurso `eleicao-RN://schema` com as colunas do
 arquivo e o prompt `recomendar_analise`.
@@ -133,7 +236,7 @@ arquivo e o prompt `recomendar_analise`.
 BUWeb/
 ├── data/
 │   ├── bweb_2t_RN_261020260742.csv    # Dados BUWeb do TSE usados pelo projeto
-│   └── perguntas.json                 # Conjunto de 20 perguntas estruturadas (categoria + ferramenta esperada)
+│   └── perguntas.json                 # 32 perguntas: 20 do núcleo (PR #3) + 12 novas, com checagem automática
 ├── notebooks/
 │   └── Projeto_AI_Agents_III_Agentes_eleicao.ipynb
 ├── src/eleicao_ma/
@@ -143,17 +246,33 @@ BUWeb/
 │   ├── systems.py                     # Interface comum answer(question) para os 6 sistemas
 │   ├── config.py                      # Modelo, caminhos e configuração do MCP
 │   ├── data.py                        # Leitura e normalização do CSV
-│   ├── mcp_server.py                  # Servidor FastMCP (6 tools, 1 resource, 1 prompt)
+│   ├── mcp_server.py                  # Servidor FastMCP (10 tools, 1 resource, 1 prompt)
 │   ├── prompts.py                     # Instruções dos agentes
 │   ├── tools.py                       # Ferramentas de consulta e cálculo eleitoral
 │   ├── judge.py                       # Juiz LLM (Groq openai/gpt-oss-120b) com MCP somente leitura
 │   ├── evaluate.py                    # Pipeline CLI de benchmark, métricas, CSVs e concordância
+│   ├── trace.py                       # Grava a trilha de cada execução (modelo, ferramentas, tempos)
 │   └── utils.py                       # Execução, tokens e monitoramento CPU/RAM/GPU
+├── scripts/
+│   ├── build_site_data.py             # Gera site/data/ a partir do CSV e de results/v3
+│   ├── gerar_graficos.py              # Gráficos do benchmark
+│   └── uso_claude_code.py             # Levantamento do uso de IA no desenvolvimento
+├── site/                              # Página estática publicada no GitHub Pages
+│   ├── index.html
+│   ├── css/  js/                      # Estilo e módulos (mapa, arena, placar)
+│   └── data/  geo/                    # Dados gerados e malha municipal do IBGE
+├── results/
+│   ├── ...                            # Resultados do PR #3 (120 execuções)
+│   └── v3/                            # Rodada com 32 perguntas e trilhas (em andamento)
+├── docs/                              # Prints, validação do MCP e uso de IA
+├── .github/workflows/pages.yml        # Publicação da página
 ├── tests/
 │   ├── test_mcp_server.py             # Validação direta do servidor MCP via stdio (sem LLM)
 │   ├── test_systems_interface.py      # Contrato answer(question) e métricas dos 6 sistemas
 │   ├── test_judge_and_eval.py         # Testes de perguntas.json, trajetória, juiz e CSVs
 │   ├── test_agent_call_metrics.py     # Contagem de chamadas e isolamento entre execuções
+│   ├── test_novas_ferramentas.py      # As 4 ferramentas novas
+│   ├── test_trace.py                  # Gravação das trilhas de execução
 │   └── test_arqs.py                   # Testes das ferramentas pandas
 ├── pytest.ini
 ├── requirement.txt                    # Dependências do cliente (LangGraph, CrewAI, Juiz, gráficos)
@@ -170,7 +289,8 @@ BUWeb/
 - [**`data/bweb_2t_RN_261020260742.csv`**](./data/bweb_2t_RN_261020260742.csv):
   arquivo BUWeb usado pelas ferramentas e pelos testes.
 - [**`data/perguntas.json`**](./data/perguntas.json):
-  conjunto de 20 perguntas com categoria e ferramenta esperada.
+  conjunto de 32 perguntas (20 do núcleo, usadas no PR #3, e 12 novas que pedem
+  as ferramentas novas), com categoria, ferramenta esperada e checagem automática.
 - [`src/eleicao_ma/`](./src/eleicao_ma/): implementação Python das ferramentas,
   do servidor MCP, dos 6 sistemas, do juiz e do avaliador.
 
@@ -439,7 +559,9 @@ python -m pytest -q
 Os testes de métricas usam modelos falsos, sem necessidade de iniciar o Ollama,
 e `tests/test_mcp_server.py` valida diretamente o servidor FastMCP via `stdio`
 sem LLM (6 ferramentas, tratamento de erros, resource `eleicao-RN://schema` e
-prompt `recomendar_analise`). A evidência completa da validação sem LLM está
+prompt `recomendar_analise`). As quatro ferramentas novas são cobertas por
+`tests/test_novas_ferramentas.py`, e a gravação das trilhas por
+`tests/test_trace.py`. A evidência completa da validação sem LLM está
 registrada em [`docs/validacao_mcp.md`](./docs/validacao_mcp.md).
 A avaliação do notebook e os benchmarks com o modelo real requerem o Ollama e o
 CSV BUWeb.
