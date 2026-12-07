@@ -387,6 +387,32 @@ def calcular_concordancia_juiz(df_manual: pd.DataFrame) -> dict[str, Any]:
     }
 
 
+def _carregar_resultados_previos(csv_path: Path) -> list[dict]:
+    """Lê `resultados_execucoes.csv` e devolve as linhas com os tipos originais."""
+    linhas = pd.read_csv(csv_path, keep_default_na=False).to_dict(orient="records")
+    for row in linhas:
+        for col_bool in ("veredito_juiz", "trajetoria_ok", "veredito_auto"):
+            row[col_bool] = _parse_bool_manual(row.get(col_bool))
+        for col_num in ("latencia_s", "cpu_percent_max", "ram_mb_max"):
+            row[col_num] = float(row[col_num]) if row.get(col_num) != "" else 0.0
+        row["gpu_mem_mb_max"] = (
+            float(row["gpu_mem_mb_max"])
+            if row.get("gpu_mem_mb_max") not in ("", None)
+            else None
+        )
+        for col_int in (
+            "tokens_entrada",
+            "tokens_saida",
+            "tokens_total",
+            "chamadas_modelo",
+            "chamadas_ferramentas",
+        ):
+            row[col_int] = int(float(row[col_int])) if row.get(col_int) != "" else 0
+        if row.get("ferramenta_esperada") == "":
+            row["ferramenta_esperada"] = None
+    return linhas
+
+
 async def executar_benchmark(
     sistemas: dict[str, Any],
     *,
@@ -432,28 +458,7 @@ async def executar_benchmark(
     concluidos: set[tuple[str, str]] = set()
 
     if resume and (out / "resultados_execucoes.csv").is_file():
-        df_prev = pd.read_csv(out / "resultados_execucoes.csv", keep_default_na=False)
-        for row in df_prev.to_dict(orient="records"):
-            row["veredito_juiz"] = _parse_bool_manual(row.get("veredito_juiz"))
-            row["trajetoria_ok"] = _parse_bool_manual(row.get("trajetoria_ok"))
-            row["veredito_auto"] = _parse_bool_manual(row.get("veredito_auto"))
-            for col_num in ("latencia_s", "cpu_percent_max", "ram_mb_max"):
-                row[col_num] = float(row[col_num]) if row.get(col_num) != "" else 0.0
-            row["gpu_mem_mb_max"] = (
-                float(row["gpu_mem_mb_max"])
-                if row.get("gpu_mem_mb_max") not in ("", None)
-                else None
-            )
-            for col_int in (
-                "tokens_entrada",
-                "tokens_saida",
-                "tokens_total",
-                "chamadas_modelo",
-                "chamadas_ferramentas",
-            ):
-                row[col_int] = int(float(row[col_int])) if row.get(col_int) != "" else 0
-            if row.get("ferramenta_esperada") == "":
-                row["ferramenta_esperada"] = None
+        for row in _carregar_resultados_previos(out / "resultados_execucoes.csv"):
             linhas_resultados.append(row)
             concluidos.add((str(row["sistema"]), str(row["pergunta_id"])))
         if (out / "verificacao_manual.csv").is_file():
@@ -670,7 +675,7 @@ async def julgar_resultados(
         )
     lista = perguntas if perguntas is not None else carregar_perguntas(perguntas_path)
     por_id = {p["id"]: p for p in lista}
-    linhas = pd.read_csv(csv_res, keep_default_na=False).to_dict(orient="records")
+    linhas = _carregar_resultados_previos(csv_res)
 
     def _salvar():
         pd.DataFrame(linhas, columns=list(COLUNAS_RESULTADOS)).to_csv(csv_res, index=False)
@@ -733,9 +738,7 @@ async def julgar_resultados(
         columns=list(COLUNAS_VERIFICACAO_MANUAL),
     ).to_csv(csv_man, index=False)
 
-    df = pd.DataFrame(linhas, columns=list(COLUNAS_RESULTADOS))
-    df["veredito_juiz"] = df["veredito_juiz"].map(_parse_bool_manual)
-    return df
+    return pd.DataFrame(linhas, columns=list(COLUNAS_RESULTADOS))
 
 
 async def executar_benchmark_completo_cli(

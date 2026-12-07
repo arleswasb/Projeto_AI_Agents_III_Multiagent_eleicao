@@ -662,3 +662,80 @@ def test_etapa_judge_preenche_e_nao_rejulga(tmp_path: Path):
     assert (csv_res["justificativa_juiz"] == "Ok.").all()
     csv_man = pd.read_csv(tmp_path / "verificacao_manual.csv", keep_default_na=False)
     assert len(csv_man) == 2 and (csv_man["veredito_manual"] == "").all()
+
+
+def _rodar_etapa_run(tmp_path: Path, sistemas: dict | None = None, **kw):
+    return asyncio.run(
+        evaluate.executar_benchmark(
+            sistemas if sistemas is not None else _sistema_falso(),
+            perguntas=_amostra_duas(),
+            etapa="run",
+            output_dir=tmp_path,
+            salvar_copia_timestamp=False,
+            verbose=False,
+            **kw,
+        )
+    )
+
+
+def _julgar_com_falso(tmp_path: Path) -> pd.DataFrame:
+    fake_client = FakeHFClient(
+        [_make_completion(content='{"veredito_juiz": true, "justificativa_juiz": "Ok."}')]
+    )
+
+    async def julgar():
+        async with judge.MCPJudge(
+            client=fake_client, tools_schema=[], tool_executor=lambda n, a: {}
+        ) as j:
+            return await evaluate.julgar_resultados(
+                tmp_path, perguntas=_amostra_duas(), judge=j, verbose=False
+            )
+
+    return asyncio.run(julgar())
+
+
+def test_etapa_judge_resumo_funciona(tmp_path: Path):
+    _rodar_etapa_run(tmp_path)
+    df = _julgar_com_falso(tmp_path)
+
+    resumo = evaluate.resumo_metricas_por_sistema(df)
+
+    assert len(resumo) == 1
+    assert resumo["taxa_acerto_juiz"].iloc[0] == 1.0
+    assert isinstance(float(resumo["taxa_trajetoria_ok"].iloc[0]), float)
+
+
+def test_resume_apos_run_nao_reexecuta(tmp_path: Path):
+    _rodar_etapa_run(tmp_path)
+    antes = pd.read_csv(tmp_path / "resultados_execucoes.csv", keep_default_na=False)
+
+    chamadas: list[str] = []
+    sistema = _sistema_falso()
+    original = sistema["langgraph_unico"].runner
+
+    async def runner_contador(question: str) -> dict:
+        chamadas.append(question)
+        return await original(question)
+
+    sistema["langgraph_unico"].runner = runner_contador
+    _rodar_etapa_run(tmp_path, sistema, resume=True)
+
+    assert chamadas == []
+    depois = pd.read_csv(tmp_path / "resultados_execucoes.csv", keep_default_na=False)
+    assert len(depois) == 2
+    assert (depois["veredito_juiz"] == "").all()
+    assert depois["veredito_auto"].tolist() == antes["veredito_auto"].tolist()
+
+
+def test_julgar_preserva_veredito_manual(tmp_path: Path):
+    _rodar_etapa_run(tmp_path)
+    csv_man = tmp_path / "verificacao_manual.csv"
+    man = pd.read_csv(csv_man, keep_default_na=False)
+    man.loc[0, "veredito_manual"] = "True"
+    man.to_csv(csv_man, index=False)
+
+    _julgar_com_falso(tmp_path)
+
+    depois = pd.read_csv(csv_man, keep_default_na=False)
+    assert depois.loc[0, "veredito_manual"] == "True"
+    assert depois.loc[1, "veredito_manual"] == ""
