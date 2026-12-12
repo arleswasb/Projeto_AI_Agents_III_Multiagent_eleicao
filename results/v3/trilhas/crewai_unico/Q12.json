@@ -1,0 +1,50 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q12",
+ "pergunta": "Entre as seções 505 e 76 da zona 3, qual possui mais votos nulos no total geral?",
+ "resposta": "A seção 3/505 possui 14 votos nulos, enquanto a seção 3/76 possui 13 votos nulos. Portanto, a seção 3/505 possui mais votos nulos no total geral.",
+ "trilha": [
+  {
+   "t": 3.97,
+   "dur": 3.97,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_05m3eudi', 'function': {'arguments': '{\"secao_b\":\"76\",\"tipo_voto\":\"Nulo\",\"zona_a\":\"3\",\"secao_a\":\"505\",\"zona_b\":\"3\"}', 'name': 'soma_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 3.985,
+   "dur": 0.015,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "soma_secoes",
+   "entrada": {
+    "secao_b": "76",
+    "tipo_voto": "Nulo",
+    "zona_a": "3",
+    "secao_a": "505",
+    "zona_b": "3"
+   },
+   "saida": "{\"total\":27,\"detalhe\":[{\"chave\":\"3/505\",\"votos\":14},{\"chave\":\"3/76\",\"votos\":13}],\"tipo_voto\":\"Nulo\",\"resposta\":\"Total: 27 (14 + 13)\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 8.077,
+   "dur": 4.092,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 3/505 possui 14 votos nulos, enquanto a seção 3/76 possui 13 votos nulos. Portanto, a seção 3/505 possui mais votos nulos no total geral.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

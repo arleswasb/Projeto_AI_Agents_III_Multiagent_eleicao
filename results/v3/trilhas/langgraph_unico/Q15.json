@@ -1,0 +1,53 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q15",
+ "pergunta": "Qual o total de votos nominais no arquivo?",
+ "resposta": "O total de votos nominais no arquivo é **4.264.428**.",
+ "trilha": [
+  {
+   "t": 1.465,
+   "dur": 1.465,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "total_por_tipo",
+     "args": {
+      "tipo_voto": "Nominal"
+     }
+    }
+   ],
+   "tokens_in": 1625,
+   "tokens_out": 24
+  },
+  {
+   "t": 2.589,
+   "dur": 1.123,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Nominal"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_votos\\\":4264428,\\\"tipo_voto\\\":\\\"Nominal\\\",\\\"cargo\\\":null,\\\"linhas\\\":32460}\", \"id\": \"lc_01ce1969-123c-450b-beed-9e45806e74d1\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 4.316,
+   "dur": 1.728,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos nominais no arquivo é **4.264.428**.",
+   "pedidos": null,
+   "tokens_in": 1693,
+   "tokens_out": 24
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q27",
+ "pergunta": "Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?",
+ "resposta": "O município \"Rio Grande do Norte\" não é válido para o contexto eleitoral, pois ele é um estado e não um município. Por favor, forneça o nome de um município válido do Rio Grande do Norte para que eu possa realizar a análise.",
+ "trilha": [
+  {
+   "t": 2.146,
+   "dur": 2.146,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "voto_cruzado",
+     "args": {
+      "municipio": "Rio Grande do Norte",
+      "top_n": 1
+     }
+    }
+   ],
+   "tokens_in": 1645,
+   "tokens_out": 34
+  },
+  {
+   "t": 3.433,
+   "dur": 1.287,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "municipio": "Rio Grande do Norte",
+    "top_n": 1
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"error\\\":\\\"município 'Rio Grande do Norte' não encontrado no arquivo\\\"}\", \"id\": \"lc_ba9c68ca-67be-4a62-bcd7-fd6ad67a943e\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.695,
+   "dur": 3.261,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "O município \"Rio Grande do Norte\" não é válido para o contexto eleitoral, pois ele é um estado e não um município. Por favor, forneça o nome de um município válido do Rio Grande do Norte para que eu possa realizar a análise.",
+   "pedidos": null,
+   "tokens_in": 1705,
+   "tokens_out": 55
+  }
+ ]
+}

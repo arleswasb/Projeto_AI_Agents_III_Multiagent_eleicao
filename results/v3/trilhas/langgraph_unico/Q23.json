@@ -1,0 +1,57 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q23",
+ "pergunta": "Qual o percentual de votos válidos de Lula para Presidente em Natal?",
+ "resposta": "O percentual de votos válidos de Lula para Presidente em Natal foi de **56,0%**.",
+ "trilha": [
+  {
+   "t": 2.137,
+   "dur": 2.137,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "resultado_candidatos",
+     "args": {
+      "cargo": "Presidente",
+      "municipio": "Natal",
+      "zona": ""
+     }
+    }
+   ],
+   "tokens_in": 1631,
+   "tokens_out": 37
+  },
+  {
+   "t": 3.448,
+   "dur": 1.31,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Presidente",
+    "municipio": "Natal",
+    "zona": ""
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"cargo\\\":\\\"Presidente\\\",\\\"filtros\\\":{\\\"municipio\\\":\\\"Natal\\\",\\\"zona\\\":null},\\\"candidatos\\\":[{\\\"candidato\\\":\\\"LULA\\\",\\\"partido\\\":\\\"PT\\\",\\\"votos\\\":258155,\\\"percentual_validos\\\":56.0},{\\\"candidato\\\":\\\"FLAVIO BOLSONARO\\\",\\\"partido\\\":\\\"PL\\\",\\\"votos\\\":202844,\\\"percentual_validos\\\":44.0}],\\\"votos_validos\\\":460999,\\\"brancos\\\":4221,\\\"nulos\\\":12681,\\\"vencedor\\\":\\\"LULA\\\",\\\"diferenca_votos\\\":55311}\", \"id\": \"lc_81123130-a317-4650-8459-855df926d3b5\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.022,
+   "dur": 2.575,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "O percentual de votos válidos de Lula para Presidente em Natal foi de **56,0%**.",
+   "pedidos": null,
+   "tokens_in": 1820,
+   "tokens_out": 27
+  }
+ ]
+}

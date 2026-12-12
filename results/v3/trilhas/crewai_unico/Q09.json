@@ -1,0 +1,50 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q09",
+ "pergunta": "Entre as seções 505 e 504 da zona 3, qual possui mais votos nulos no total geral (Governador + Presidente)?",
+ "resposta": "A seção 3/504 possui mais votos nulos, com 17 votos, enquanto a seção 3/505 tem 14 votos nulos no total geral (Governador + Presidente).",
+ "trilha": [
+  {
+   "t": 4.127,
+   "dur": 4.127,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_h60g7p0d', 'function': {'arguments': '{\"secao_b\":\"504\",\"tipo_voto\":\"Nulo\",\"zona_a\":\"3\",\"secao_a\":\"505\",\"zona_b\":\"3\"}', 'name': 'soma_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 4.157,
+   "dur": 0.031,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "soma_secoes",
+   "entrada": {
+    "secao_b": "504",
+    "tipo_voto": "Nulo",
+    "zona_a": "3",
+    "secao_a": "505",
+    "zona_b": "3"
+   },
+   "saida": "{\"total\":31,\"detalhe\":[{\"chave\":\"3/505\",\"votos\":14},{\"chave\":\"3/504\",\"votos\":17}],\"tipo_voto\":\"Nulo\",\"resposta\":\"Total: 31 (14 + 17)\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 7.89,
+   "dur": 3.732,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 3/504 possui mais votos nulos, com 17 votos, enquanto a seção 3/505 tem 14 votos nulos no total geral (Governador + Presidente).",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

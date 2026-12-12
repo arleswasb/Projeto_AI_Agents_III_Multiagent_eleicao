@@ -1,0 +1,137 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q18",
+ "pergunta": "Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?",
+ "resposta": "A seção 505 da zona 3 possui 9 votos nulos no total geral. A seção 500 não foi fornecida nos dados, portanto, não é possível comparar.",
+ "trilha": [
+  {
+   "t": 2.235,
+   "dur": 2.235,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_1nxq1vp4', 'function': {'arguments': '{\"tipo_voto\":\"Nulo\",\"cargo\":\"anyOf\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 2.238,
+   "dur": 0.004,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Nulo",
+    "cargo": "anyOf"
+   },
+   "saida": "{\"error\":\"cargo 'anyOf' inválido. Use 'Governador' ou 'Presidente'.\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 4.292,
+   "dur": 2.053,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_971opnc8', 'function': {'arguments': '{\"cargo\":null,\"tipo_voto\":\"Nulo\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 4.304,
+   "dur": 0.012,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "cargo": null,
+    "tipo_voto": "Nulo"
+   },
+   "saida": "{\"total_votos\":142093,\"tipo_voto\":\"Nulo\",\"cargo\":null,\"linhas\":16178}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.906,
+   "dur": 2.602,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_o9qqdeet', 'function': {'arguments': '{\"cargo\":null,\"tipo_voto\":\"Nulo\",\"zona\":\"3\",\"secao\":\"505\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 10.204,
+   "dur": 3.298,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_py3iakkc', 'function': {'arguments': '{\"secao\":\"505\",\"tipo_voto\":\"Nulo\",\"zona\":\"3\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 13.613,
+   "dur": 3.409,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_qp76fj27', 'function': {'arguments': '{\"tipo_voto\":\"Nulo\",\"zona\":\"3\",\"secao\":\"505\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 21.97,
+   "dur": 8.357,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_kj7o6bxp', 'function': {'arguments': '{\"zona\":\"3\",\"secao\":\"505\"}', 'name': 'secao_details'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 22.01,
+   "dur": 0.04,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": "3",
+    "secao": "505"
+   },
+   "saida": "{\"zona\":3,\"secao\":505,\"municipio\":\"NATAL\",\"aptos\":460,\"comparecimento\":432,\"abstencoes\":28,\"sem_biometria\":39,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":414},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":424},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":5}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 31.104,
+   "dur": 9.094,
+   "tipo": "modelo",
+   "agente": "?",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 505 da zona 3 possui 9 votos nulos no total geral. A seção 500 não foi fornecida nos dados, portanto, não é possível comparar.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

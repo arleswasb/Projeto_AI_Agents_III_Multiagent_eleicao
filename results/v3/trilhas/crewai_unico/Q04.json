@@ -1,0 +1,47 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q04",
+ "pergunta": "Qual o município da seção 41 da zona 22?",
+ "resposta": "A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.",
+ "trilha": [
+  {
+   "t": 2.243,
+   "dur": 2.243,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_0s6hy84z', 'function': {'arguments': '{\"secao\":\"41\",\"zona\":\"22\"}', 'name': 'secao_details'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 2.267,
+   "dur": 0.024,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": "41",
+    "zona": "22"
+   },
+   "saida": "{\"zona\":22,\"secao\":41,\"municipio\":\"CARNAÚBA DOS DANTAS\",\"aptos\":376,\"comparecimento\":340,\"abstencoes\":36,\"sem_biometria\":31,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":13},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":291},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":36},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":8},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":316},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":16}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 5.22,
+   "dur": 2.953,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 41 da zona 22 está localizada no município de CARNAÚBA DOS DANTAS.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

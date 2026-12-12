@@ -1,0 +1,61 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q07",
+ "pergunta": "Quais seções têm mais votos nulos para Governador?",
+ "resposta": "As 10 seções com mais votos nulos para Governador são:\n\n1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos\n2. **Zona 22, Seção 41** - Carnaúba dos Dantas - 36 votos nulos\n3. **Zona 69, Seção 106** - Natal - 35 votos nulos\n4. **Zona 20, Seção 59** - Currais Novos - 31 votos nulos\n5. **Zona 20, Seção 115** - Cerrro Corá - 29 votos nulos\n6. **Zona 1, Seção 352** - Natal - 29 votos nulos\n7. **Zona 69, Seção 317** - Natal - 29 votos nulos\n8. **Zona 1, Seção 329** - Natal - 29 votos nulos\n9. **Zona 22, Seção 26** - Carnaúba dos Dantas - 29 votos nulos\n10. **Zona 1, Seção 559** - Natal - 29 votos nulos\n\nA maioria das seções com mais votos nulos está localizada em Natal.",
+ "trilha": [
+  {
+   "t": 3.642,
+   "dur": 3.642,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "tipo_voto": "Nulo",
+      "cargo": "Governador",
+      "ordenar_por": "votos",
+      "ordem": "desc",
+      "top_n": 10
+     }
+    }
+   ],
+   "tokens_in": 1627,
+   "tokens_out": 55
+  },
+  {
+   "t": 5.032,
+   "dur": 1.389,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "search_secoes",
+   "entrada": {
+    "tipo_voto": "Nulo",
+    "cargo": "Governador",
+    "ordenar_por": "votos",
+    "ordem": "desc",
+    "top_n": 10
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":8095,\\\"resumo\\\":\\\"8095 seções atendem ao filtro. Abaixo, as 10 com mais votos.\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":\\\"Nulo\\\",\\\"zona\\\":null,\\\"municipio\\\":null,\\\"cargo\\\":\\\"Governador\\\",\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"votos\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":24,\\\"SECAO_N\\\":35,\\\"NM_MUNICIPIO\\\":\\\"PARELHAS\\\",\\\"QT_VOTOS_N\\\":37},{\\\"ZONA_N\\\":22,\\\"SECAO_N\\\":41,\\\"NM_MUNICIPIO\\\":\\\"CARNAÚBA DOS DANTAS\\\",\\\"QT_VOTOS_N\\\":36},{\\\"ZONA_N\\\":69,\\\"SECAO_N\\\":106,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":35},{\\\"ZONA_N\\\":20,\\\"SECAO_N\\\":59,\\\"NM_MUNICIPIO\\\":\\\"CURRAIS NOVOS\\\",\\\"QT_VOTOS_N\\\":31},{\\\"ZONA_N\\\":20,\\\"SECAO_N\\\":115,\\\"NM_MUNICIPIO\\\":\\\"CERRO CORÁ\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":1,\\\"SECAO_N\\\":352,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":69,\\\"SECAO_N\\\":317,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":1,\\\"SECAO_N\\\":329,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":22,\\\"SECAO_N\\\":26,\\\"NM_MUNICIPIO\\\":\\\"CARNAÚBA DOS DANTAS\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":1,\\\"SECAO_N\\\":559,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":29}]}\", \"id\": \"lc_bbc11362-bf64-46d8-a40e-b3631a88cab7\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 26.27,
+   "dur": 21.239,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 10 seções com mais votos nulos para Governador são:\n\n1. **Zona 24, Seção 35** - Parelhas - 37 votos nulos\n2. **Zona 22, Seção 41** - Carnaúba dos Dantas - 36 votos nulos\n3. **Zona 69, Seção 106** - Natal - 35 votos nulos\n4. **Zona 20, Seção 59** - Currais Novos - 31 votos nulos\n5. **Zona 20, Seção 115** - Cerrro Corá - 29 votos nulos\n6. **Zona 1, Seção 352** - Natal - 29 votos nulos\n7. **Zona 69, Seção 317** - Natal - 29 votos nulos\n8. **Zona 1, Seção 329** - Natal - 29 votos nulos\n9. **Zona 22, Seção 26** - Carnaúba dos Dantas - 29 votos nulos\n10. **Zona 1, Seção 559** - Natal - 29 votos nulos\n\nA maioria das seções com mais votos nulos está localizada em Natal.",
+   "pedidos": null,
+   "tokens_in": 2116,
+   "tokens_out": 321
+  }
+ ]
+}

@@ -38,6 +38,7 @@ RESULT_KEYS: tuple[str, ...] = (
     "cpu_percent_max",
     "ram_mb_max",
     "gpu_mem_mb_max",
+    "trilha",
 )
 
 
@@ -61,6 +62,7 @@ def _formatar_resultado(sistema: str, framework: str, arquitetura: str, bruto: d
         "cpu_percent_max": float(bruto.get("cpu_percent_max", 0.0)),
         "ram_mb_max": float(bruto.get("ram_mb_max", 0.0)),
         "gpu_mem_mb_max": float(gpu) if gpu is not None else None,
+        "trilha": list(bruto.get("trilha", [])),
     }
 
 

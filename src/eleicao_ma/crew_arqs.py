@@ -12,6 +12,7 @@ os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
 os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 from .config import MODEL, OLLAMA_URL
+from . import trace
 from .utils import ResourceMonitor, extrair_tokens_mensagem, resumo
 
 RESPOSTA_PADRAO = (
@@ -26,7 +27,7 @@ ASSISTENTE_CFG = dict(
 
 GERENTE_BACKSTORY = """\
 Voce coordena dois especialistas para auditoria de eleicoes no RN.
-- buscador: encontra rankings e totais gerais (search_secoes, total_por_tipo, total_sem_biometria).
+- buscador: rankings, totais e resultados por candidato ou municipio (search_secoes, total_por_tipo, total_sem_biometria, resultado_candidatos, ranking_municipios, voto_cruzado, secoes_atipicas).
 - comparador: detalha e compara secoes especificas (secao_details, compare_secoes, soma_secoes).
 Delegue uma tarefa precisa por vez e responda ao usuario apenas com fatos dos relatorios.
 Nunca invente secao, municipio ou numero."""
@@ -130,7 +131,15 @@ def crew_supervisor(tools_map: dict, llm):
         backstory="Especialista em busca e agregacao de secoes.",
         tools=_selecionar(
             tools_map,
-            ("search_secoes", "total_por_tipo", "total_sem_biometria"),
+            (
+                "search_secoes",
+                "total_por_tipo",
+                "total_sem_biometria",
+                "resultado_candidatos",
+                "ranking_municipios",
+                "voto_cruzado",
+                "secoes_atipicas",
+            ),
         ),
         llm=llm,
         max_iter=6,
@@ -282,6 +291,7 @@ async def rodar_crew(
                             t=time.perf_counter() - t0,
                             tokens_entrada=ev_in,
                             tokens_saida=ev_out,
+                            saida=str(getattr(ev, "response", "") or ""),
                         )
                     )
 
@@ -370,6 +380,7 @@ async def rodar_crew(
         "ram_mb_max": hw["ram_mb_max"],
         "gpu_mem_mb_max": hw["gpu_mem_mb_max"],
         "passos": passos,
+        "trilha": trace.de_passos_crew(passos, tools_names),
     }
     if ver:
         print(f"👤 {pergunta}\n")

@@ -1,0 +1,53 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q21",
+ "pergunta": "Quem venceu a eleição para Governador no RN e com quantos votos?",
+ "resposta": "O candidato que venceu a eleição para Governador no Rio Grande do Norte foi **CADU DE LULA**, com **1.073.024 votos**, correspondendo a **50,77% dos votos válidos**. A diferença de votos entre ele e o segundo colocado, ALLYSON, foi de **32.625 votos**.",
+ "trilha": [
+  {
+   "t": 1.553,
+   "dur": 1.553,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "resultado_candidatos",
+     "args": {
+      "cargo": "Governador"
+     }
+    }
+   ],
+   "tokens_in": 1633,
+   "tokens_out": 23
+  },
+  {
+   "t": 2.948,
+   "dur": 1.394,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"cargo\\\":\\\"Governador\\\",\\\"filtros\\\":{\\\"municipio\\\":null,\\\"zona\\\":null},\\\"candidatos\\\":[{\\\"candidato\\\":\\\"CADU DE LULA\\\",\\\"partido\\\":\\\"PT\\\",\\\"votos\\\":1073024,\\\"percentual_validos\\\":50.77},{\\\"candidato\\\":\\\"ALLYSON\\\",\\\"partido\\\":\\\"UNIÃO\\\",\\\"votos\\\":1040399,\\\"percentual_validos\\\":49.23}],\\\"votos_validos\\\":2113423,\\\"brancos\\\":35873,\\\"nulos\\\":80214,\\\"vencedor\\\":\\\"CADU DE LULA\\\",\\\"diferenca_votos\\\":32625}\", \"id\": \"lc_a128bdde-931d-49bd-aaf1-fae555ac2fbf\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 8.804,
+   "dur": 5.857,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "O candidato que venceu a eleição para Governador no Rio Grande do Norte foi **CADU DE LULA**, com **1.073.024 votos**, correspondendo a **50,77% dos votos válidos**. A diferença de votos entre ele e o segundo colocado, ALLYSON, foi de **32.625 votos**.",
+   "pedidos": null,
+   "tokens_in": 1819,
+   "tokens_out": 88
+  }
+ ]
+}

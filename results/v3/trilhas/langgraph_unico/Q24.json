@@ -1,0 +1,57 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q24",
+ "pergunta": "Quais são os 3 municípios com a maior taxa de abstenção?",
+ "resposta": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",
+ "trilha": [
+  {
+   "t": 2.354,
+   "dur": 2.354,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "ranking_municipios",
+     "args": {
+      "metrica": "abstencao_pct",
+      "top_n": 3,
+      "ordem": "desc"
+     }
+    }
+   ],
+   "tokens_in": 1631,
+   "tokens_out": 40
+  },
+  {
+   "t": 3.462,
+   "dur": 1.109,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "abstencao_pct",
+    "top_n": 3,
+    "ordem": "desc"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"metrica\\\":\\\"abstencao_pct\\\",\\\"ordem\\\":\\\"desc\\\",\\\"cargo\\\":null,\\\"candidato\\\":null,\\\"total_municipios\\\":167,\\\"municipios\\\":[{\\\"municipio\\\":\\\"PEDRO AVELINO\\\",\\\"valor\\\":27.68,\\\"aptos\\\":6558},{\\\"municipio\\\":\\\"JOÃO DIAS\\\",\\\"valor\\\":25.7,\\\"aptos\\\":3074},{\\\"municipio\\\":\\\"GALINHOS\\\",\\\"valor\\\":24.28,\\\"aptos\\\":2858}]}\", \"id\": \"lc_337a6ab0-ac03-40a5-b4bd-5f7a5d668f5d\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 11.162,
+   "dur": 7.7,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",
+   "pedidos": null,
+   "tokens_in": 1789,
+   "tokens_out": 123
+  }
+ ]
+}

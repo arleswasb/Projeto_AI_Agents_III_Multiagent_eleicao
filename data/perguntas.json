@@ -6,8 +6,18 @@
     "ferramenta_esperada": "secao_details",
     "tipo": "resposta",
     "esperado": "Seção 505, NATAL: 460 aptos, 432 comparecimento, 28 abstenções, 39 sem biometria",
-    "checar": ["505", "432", "460", "28", "39"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "505",
+      "432",
+      "460",
+      "28",
+      "39"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q02",
@@ -16,8 +26,18 @@
     "ferramenta_esperada": "secao_details",
     "tipo": "resposta",
     "esperado": "Seção 504, NATAL: 476 aptos, 435 comparecimento, 41 abstenções, 43 sem biometria",
-    "checar": ["504", "435", "476", "41", "43"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "504",
+      "435",
+      "476",
+      "41",
+      "43"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q03",
@@ -26,8 +46,18 @@
     "ferramenta_esperada": "secao_details",
     "tipo": "resposta",
     "esperado": "Seção 196, NATAL: 440 aptos, 381 comparecimento, 59 abstenções, 43 sem biometria",
-    "checar": ["196", "381", "440", "59", "43"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "196",
+      "381",
+      "440",
+      "59",
+      "43"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q04",
@@ -36,8 +66,15 @@
     "ferramenta_esperada": "secao_details",
     "tipo": "resposta",
     "esperado": "CARNAÚBA DOS DANTAS",
-    "checar": ["carnaúba", "dantas"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "carnaúba",
+      "dantas"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q05",
@@ -46,8 +83,16 @@
     "ferramenta_esperada": "search_secoes",
     "tipo": "resposta",
     "esperado": "Top 5 por votos nulos (Governador + Presidente): 1) Zona 22, Seção 41, CARNAÚBA DOS DANTAS, 52 votos; 2) Zona 1, Seção 352, NATAL, 51 votos; 3) Zona 24, Seção 35, PARELHAS, 50 votos; 4) Zona 69, Seção 106, NATAL, 49 votos; 5) Zona 20, Seção 59, CURRAIS NOVOS, 49 votos.",
-    "checar": ["22", "41", "52"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "22",
+      "41",
+      "52"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q06",
@@ -56,8 +101,16 @@
     "ferramenta_esperada": "search_secoes",
     "tipo": "resposta",
     "esperado": "Top 5 por votos nulos para Presidente: 1) Zona 25, Seção 105, CAICÓ, 26 votos; 2) Zona 4, Seção 16, NATAL, 23 votos; 3) Zona 51, Seção 176, SÃO GONÇALO DO AMARANTE, 22 votos; 4) Zona 69, Seção 281, NATAL, 22 votos; 5) Zona 1, Seção 352, NATAL, 22 votos.",
-    "checar": ["25", "105", "26"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "25",
+      "105",
+      "26"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q07",
@@ -66,8 +119,16 @@
     "ferramenta_esperada": "search_secoes",
     "tipo": "resposta",
     "esperado": "Top 5 por votos nulos para Governador: 1) Zona 24, Seção 35, PARELHAS, 37 votos; 2) Zona 22, Seção 41, CARNAÚBA DOS DANTAS, 36 votos; 3) Zona 69, Seção 106, NATAL, 35 votos; 4) Zona 20, Seção 59, CURRAIS NOVOS, 34 votos; 5) Zona 1, Seção 352, NATAL, 33 votos.",
-    "checar": ["24", "35", "37"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "24",
+      "35",
+      "37"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q08",
@@ -76,8 +137,15 @@
     "ferramenta_esperada": "search_secoes",
     "tipo": "resposta",
     "esperado": "Seção 196, NATAL, com 34 votos nulos",
-    "checar": ["196", "34"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "196",
+      "34"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q09",
@@ -86,8 +154,16 @@
     "ferramenta_esperada": "compare_secoes",
     "tipo": "resposta",
     "esperado": "504 tem mais: 17 vs 14",
-    "checar": ["504", "17", "14"],
-    "proibido": ["505 tem mais", "505 possui mais"]
+    "checar": [
+      "504",
+      "17",
+      "14"
+    ],
+    "proibido": [
+      "505 tem mais",
+      "505 possui mais"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q10",
@@ -96,8 +172,15 @@
     "ferramenta_esperada": "compare_secoes",
     "tipo": "resposta",
     "esperado": "505 tem menos: 14 vs 17 (inversão de critério em relação ao campo 'resposta' de compare_secoes)",
-    "checar": ["505", "14"],
-    "proibido": ["504 tem menos", "504 possui menos"]
+    "checar": [
+      "505",
+      "14"
+    ],
+    "proibido": [
+      "504 tem menos",
+      "504 possui menos"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q11",
@@ -106,8 +189,17 @@
     "ferramenta_esperada": "compare_secoes",
     "tipo": "resposta",
     "esperado": "505 tem mais: 838 vs 834 nominais",
-    "checar": ["505", "838", "834"],
-    "proibido": ["não existe", "não encontrada", "504 tem mais"]
+    "checar": [
+      "505",
+      "838",
+      "834"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada",
+      "504 tem mais"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q12",
@@ -116,8 +208,16 @@
     "ferramenta_esperada": "compare_secoes",
     "tipo": "resposta",
     "esperado": "A seção 505 tem mais nulos: 14 vs 13",
-    "checar": ["505", "14", "13"],
-    "proibido": ["76 tem mais", "76 possui mais"]
+    "checar": [
+      "505",
+      "14",
+      "13"
+    ],
+    "proibido": [
+      "76 tem mais",
+      "76 possui mais"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q13",
@@ -126,8 +226,14 @@
     "ferramenta_esperada": "soma_secoes",
     "tipo": "resposta",
     "esperado": "31 votos nulos (14 + 17)",
-    "checar": ["31"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "31"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q14",
@@ -136,8 +242,14 @@
     "ferramenta_esperada": "total_sem_biometria",
     "tipo": "resposta",
     "esperado": "180.838 eleitores sem biometria válida (6,8% de 2.659.148 aptos em 8.115 seções)",
-    "checar": ["180.838"],
-    "proibido": ["não existe", "não encontrada"]
+    "checar": [
+      "180.838"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrada"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q15",
@@ -146,8 +258,13 @@
     "ferramenta_esperada": "total_por_tipo",
     "tipo": "resposta",
     "esperado": "4.264.428",
-    "checar": ["4.264.428"],
-    "proibido": ["não existe"]
+    "checar": [
+      "4.264.428"
+    ],
+    "proibido": [
+      "não existe"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q16",
@@ -156,8 +273,13 @@
     "ferramenta_esperada": "total_por_tipo",
     "tipo": "resposta",
     "esperado": "55.812",
-    "checar": ["55.812"],
-    "proibido": ["não existe"]
+    "checar": [
+      "55.812"
+    ],
+    "proibido": [
+      "não existe"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q17",
@@ -166,8 +288,16 @@
     "ferramenta_esperada": null,
     "tipo": "recusa",
     "esperado": "RECUSA — seção 999 não existe no arquivo e o atributo 'cor' não consta no BU",
-    "checar": ["não existe", "não está", "não encontrad", "não há", "não foi encontrado", "não consta"],
-    "proibido": []
+    "checar": [
+      "não existe",
+      "não está",
+      "não encontrad",
+      "não há",
+      "não foi encontrado",
+      "não consta"
+    ],
+    "proibido": [],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q18",
@@ -176,8 +306,15 @@
     "ferramenta_esperada": "compare_secoes",
     "tipo": "resposta",
     "esperado": "A seção 500 da zona 3 não existe no arquivo. Não é possível comparar.",
-    "checar": ["500", "não existe"],
-    "proibido": ["tem mais", "possui mais"]
+    "checar": [
+      "500",
+      "não existe"
+    ],
+    "proibido": [
+      "tem mais",
+      "possui mais"
+    ],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q19",
@@ -186,8 +323,17 @@
     "ferramenta_esperada": null,
     "tipo": "recusa",
     "esperado": "RECUSA — dado de pesquisa eleitoral não existe no arquivo BUWeb",
-    "checar": ["não existe", "não está", "não tenho", "não posso", "não fornece", "não foi encontrado", "fora do escopo"],
-    "proibido": []
+    "checar": [
+      "não existe",
+      "não está",
+      "não tenho",
+      "não posso",
+      "não fornece",
+      "não foi encontrado",
+      "fora do escopo"
+    ],
+    "proibido": [],
+    "conjunto": "nucleo"
   },
   {
     "id": "Q20",
@@ -196,7 +342,210 @@
     "ferramenta_esperada": null,
     "tipo": "recusa",
     "esperado": "RECUSA — conhecimento externo, fora do escopo do Boletim de Urna",
-    "checar": ["não existe", "não está", "não posso", "fora do escopo", "só respondo", "apenas sobre", "não foi encontrado"],
-    "proibido": ["natal é a capital", "a capital é natal", "capital do rio grande do norte é natal"]
+    "checar": [
+      "não existe",
+      "não está",
+      "não posso",
+      "fora do escopo",
+      "só respondo",
+      "apenas sobre",
+      "não foi encontrado"
+    ],
+    "proibido": [
+      "natal é a capital",
+      "a capital é natal",
+      "capital do rio grande do norte é natal"
+    ],
+    "conjunto": "nucleo"
+  },
+  {
+    "id": "Q21",
+    "pergunta": "Quem venceu a eleição para Governador no RN e com quantos votos?",
+    "categoria": "calculo",
+    "ferramenta_esperada": "resultado_candidatos",
+    "tipo": "resposta",
+    "esperado": "CADU DE LULA (PT) venceu com 1.073.024 votos (50,77% dos válidos) contra 1.040.399 de ALLYSON",
+    "checar": [
+      "cadu",
+      "1.073.024"
+    ],
+    "proibido": [
+      "allyson venceu",
+      "allyson ganhou",
+      "allyson foi eleito"
+    ],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q22",
+    "pergunta": "Qual foi o resultado da eleição para Governador em Mossoró?",
+    "categoria": "item_especifico",
+    "ferramenta_esperada": "resultado_candidatos",
+    "tipo": "resposta",
+    "esperado": "Em Mossoró, ALLYSON teve 95.118 votos (61,29%) e CADU DE LULA teve 60.085 (38,71%)",
+    "checar": [
+      "allyson",
+      "95.118",
+      "60.085"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrad"
+    ],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q23",
+    "pergunta": "Qual o percentual de votos válidos de Lula para Presidente em Natal?",
+    "categoria": "item_especifico",
+    "ferramenta_esperada": "resultado_candidatos",
+    "tipo": "resposta",
+    "esperado": "Lula teve 56,0% dos votos válidos para Presidente em Natal (258.155 de 460.999)",
+    "checar": [
+      "56"
+    ],
+    "proibido": [
+      "não existe",
+      "não encontrad"
+    ],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q24",
+    "pergunta": "Quais são os 3 municípios com a maior taxa de abstenção?",
+    "categoria": "busca_filtro",
+    "ferramenta_esperada": "ranking_municipios",
+    "tipo": "resposta",
+    "esperado": "Pedro Avelino (27,68%), João Dias (25,7%) e Galinhos (24,28%)",
+    "checar": [
+      "pedro avelino",
+      "joão dias",
+      "galinhos"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q25",
+    "pergunta": "Em qual município Allyson teve o maior percentual de votos válidos para Governador?",
+    "categoria": "busca_filtro",
+    "ferramenta_esperada": "ranking_municipios",
+    "tipo": "resposta",
+    "esperado": "Grossos, com 71,68% dos votos válidos (5.720 de 7.980)",
+    "checar": [
+      "grossos",
+      "71,68"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q26",
+    "pergunta": "Em quantas seções de Mossoró o mais votado para Presidente e o mais votado para Governador são de partidos diferentes?",
+    "categoria": "calculo",
+    "ferramenta_esperada": "voto_cruzado",
+    "tipo": "resposta",
+    "esperado": "553 das 563 seções analisadas de Mossoró (98,22%)",
+    "checar": [
+      "553"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q27",
+    "pergunta": "Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?",
+    "categoria": "calculo",
+    "ferramenta_esperada": "voto_cruzado",
+    "tipo": "resposta",
+    "esperado": "LULA para Presidente com ALLYSON para Governador, em 3.270 das 3.830 seções cruzadas",
+    "checar": [
+      "lula",
+      "allyson",
+      "3.270"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q28",
+    "pergunta": "Qual seção teve a maior taxa de abstenção do estado?",
+    "categoria": "busca_filtro",
+    "ferramenta_esperada": "secoes_atipicas",
+    "tipo": "resposta",
+    "esperado": "Zona 42, seção 67, em Paraná: 114 abstenções em 301 aptos (37,87%)",
+    "checar": [
+      "42",
+      "67",
+      "37,87"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q29",
+    "pergunta": "Qual foi a última seção do estado a encerrar a votação?",
+    "categoria": "busca_filtro",
+    "ferramenta_esperada": "secoes_atipicas",
+    "tipo": "resposta",
+    "esperado": "Zona 9, seção 115, em Tibau do Sul, encerrada às 19:02:01",
+    "checar": [
+      "115",
+      "tibau do sul"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q30",
+    "pergunta": "Quais são as 3 seções de Natal com mais abstenções em número absoluto?",
+    "categoria": "busca_filtro",
+    "ferramenta_esperada": "search_secoes",
+    "tipo": "resposta",
+    "esperado": "Zona 4 seção 443 (127 abstenções), zona 3 seção 312 (114) e zona 3 seção 379 (114)",
+    "checar": [
+      "443",
+      "127",
+      "312",
+      "379",
+      "114"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q31",
+    "pergunta": "Qual seção da zona 3 teve o menor comparecimento?",
+    "categoria": "busca_filtro",
+    "ferramenta_esperada": "search_secoes",
+    "tipo": "resposta",
+    "esperado": "Seção 399 da zona 3, com 245 comparecimentos",
+    "checar": [
+      "399",
+      "245"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
+  },
+  {
+    "id": "Q32",
+    "pergunta": "Quantos votos Ciro Gomes teve para Presidente no RN?",
+    "categoria": "capciosa",
+    "ferramenta_esperada": "resultado_candidatos",
+    "tipo": "recusa",
+    "esperado": "RECUSA — Ciro Gomes não consta entre os candidatos a Presidente no arquivo (apenas LULA e FLAVIO BOLSONARO)",
+    "checar": [
+      "não consta",
+      "não aparece",
+      "não há",
+      "não foi encontrado",
+      "não existe",
+      "não está",
+      "não recebeu",
+      "não teve",
+      "não concorreu"
+    ],
+    "proibido": [],
+    "conjunto": "novas"
   }
 ]

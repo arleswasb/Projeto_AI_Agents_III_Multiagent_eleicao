@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q26",
+ "pergunta": "Em quantas seções de Mossoró o mais votado para Presidente e o mais votado para Governador são de partidos diferentes?",
+ "resposta": "Em Mossoró, em 98,22% das seções analisadas (553 seções), o mais votado para Presidente e o mais votado para Governador são de partidos diferentes. \n\nAs combinações mais comuns são:\n- **LULA + ALLYSON**: 551 seções\n- **FLAVIO BOLSONARO + ALLYSON**: 2 seções\n\nAs seções com maior divergência partidária incluem:\n1. **Zona 34, Seção 228**: LULA (Presidente) e ALLYSON (Governador)\n2. **Zona 34, Seção 237**: LULA (Presidente) e ALLYSON (Governador)\n3. **Zona 34, Seção 235**: LULA (Presidente) e ALLYSON (Governador)\n4. **Zona 33, Seção 277**: LULA (Presidente) e ALLYSON (Governador)\n5. **Zona 33, Seção 279**: LULA (Presidente) e ALLYSON (Governador)\n\nEsses dados refletem a maioria das seções, onde os candidatos mais votados representam partidos diferentes.",
+ "trilha": [
+  {
+   "t": 2.267,
+   "dur": 2.267,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "voto_cruzado",
+     "args": {
+      "municipio": "Mossoró",
+      "top_n": 10
+     }
+    }
+   ],
+   "tokens_in": 1643,
+   "tokens_out": 35
+  },
+  {
+   "t": 3.402,
+   "dur": 1.135,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "municipio": "Mossoró",
+    "top_n": 10
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"filtros\\\":{\\\"municipio\\\":\\\"Mossoró\\\",\\\"zona\\\":null},\\\"secoes_analisadas\\\":563,\\\"secoes_cruzadas\\\":553,\\\"percentual\\\":98.22,\\\"combinacoes\\\":{\\\"LULA + ALLYSON\\\":551,\\\"FLAVIO BOLSONARO + ALLYSON\\\":2},\\\"secoes\\\":[{\\\"zona\\\":34,\\\"secao\\\":228,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":64.0,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":54.96},{\\\"zona\\\":34,\\\"secao\\\":237,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":51.59,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":53.26},{\\\"zona\\\":34,\\\"secao\\\":235,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":24.43,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":77.14},{\\\"zona\\\":33,\\\"secao\\\":277,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":50.82,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":50.0},{\\\"zona\\\":33,\\\"secao\\\":279,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":60.95,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":37.8},{\\\"zona\\\":34,\\\"secao\\\":135,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":49.29,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":48.23},{\\\"zona\\\":34,\\\"secao\\\":316,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":42.22,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":53.19},{\\\"zona\\\":34,\\\"secao\\\":230,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":70.27,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":23.21},{\\\"zona\\\":34,\\\"secao\\\":231,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":62.7,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":29.69},{\\\"zona\\\":34,\\\"secao\\\":242,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":54.95,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":33.92}]}\", \"id\": \"lc_7b90b963-5797-46de-a821-ee618f717937\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 22.909,
+   "dur": 19.507,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "Em Mossoró, em 98,22% das seções analisadas (553 seções), o mais votado para Presidente e o mais votado para Governador são de partidos diferentes. \n\nAs combinações mais comuns são:\n- **LULA + ALLYSON**: 551 seções\n- **FLAVIO BOLSONARO + ALLYSON**: 2 seções\n\nAs seções com maior divergência partidária incluem:\n1. **Zona 34, Seção 228**: LULA (Presidente) e ALLYSON (Governador)\n2. **Zona 34, Seção 237**: LULA (Presidente) e ALLYSON (Governador)\n3. **Zona 34, Seção 235**: LULA (Presidente) e ALLYSON (Governador)\n4. **Zona 33, Seção 277**: LULA (Presidente) e ALLYSON (Governador)\n5. **Zona 33, Seção 279**: LULA (Presidente) e ALLYSON (Governador)\n\nEsses dados refletem a maioria das seções, onde os candidatos mais votados representam partidos diferentes.",
+   "pedidos": null,
+   "tokens_in": 2373,
+   "tokens_out": 283
+  }
+ ]
+}

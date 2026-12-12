@@ -25,6 +25,10 @@ EXPECTED_TOOLS = {
     "total_por_tipo",
     "total_sem_biometria",
     "soma_secoes",
+    "resultado_candidatos",
+    "ranking_municipios",
+    "voto_cruzado",
+    "secoes_atipicas",
 }
 
 
@@ -373,3 +377,45 @@ def test_tools_direct_edge_cases():
     assert "secoes" in r and len(r["secoes"]) == 2
     assert r["filtros_aplicados"]["tipo_voto"] == "Nulo"
     assert config.SERVER_PY.endswith("mcp_server.py")
+
+
+def test_mcp_server_novas_ferramentas():
+    """As ferramentas novas e os parâmetros novos respondem pelo protocolo MCP."""
+
+    async def check(session: ClientSession):
+        gov = _extract_json(
+            await session.call_tool("resultado_candidatos", {"cargo": "Governador"})
+        )
+        assert gov["vencedor"] == "CADU DE LULA"
+
+        rank = _extract_json(
+            await session.call_tool(
+                "ranking_municipios", {"metrica": "abstencao_pct", "top_n": 1}
+            )
+        )
+        assert rank["municipios"][0]["municipio"] == "PEDRO AVELINO"
+
+        cruz = _extract_json(
+            await session.call_tool("voto_cruzado", {"municipio": "Mossoró"})
+        )
+        assert cruz["secoes_cruzadas"] == 553
+
+        atip = _extract_json(
+            await session.call_tool(
+                "secoes_atipicas", {"criterio": "abstencao", "top_n": 1}
+            )
+        )
+        assert atip["secoes"][0]["secao"] == 67
+
+        busca = _extract_json(
+            await session.call_tool(
+                "search_secoes",
+                {"municipio": "Natal", "ordenar_por": "abstencoes", "top_n": 1},
+            )
+        )
+        assert busca["secoes"][0]["SECAO_N"] == 443
+
+        erro = _extract_json(await session.call_tool("resultado_candidatos", {}))
+        assert "cargo é obrigatório" in erro["error"]
+
+    _run_with_session(check)

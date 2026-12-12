@@ -1,0 +1,44 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q14",
+ "pergunta": "Quantos eleitores sem biometria válida existem no total do arquivo?",
+ "resposta": "No total do arquivo, existem **180.838 eleitores sem biometria válida**, o que representa **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram calculados considerando **8.115 seções eleitorais**.",
+ "trilha": [
+  {
+   "t": 1.624,
+   "dur": 1.624,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_5u3okevs', 'function': {'arguments': '{}', 'name': 'total_sem_biometria'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 1.645,
+   "dur": 0.021,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "total_sem_biometria",
+   "entrada": {},
+   "saida": "{\"total_sem_biometria\":180838,\"total_aptos\":2659148,\"percentual\":6.8,\"secoes\":8115,\"filtros\":{\"zona\":null,\"municipio\":null}}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.509,
+   "dur": 4.864,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "No total do arquivo, existem **180.838 eleitores sem biometria válida**, o que representa **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram calculados considerando **8.115 seções eleitorais**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

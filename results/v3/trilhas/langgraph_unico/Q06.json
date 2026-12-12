@@ -1,0 +1,61 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q06",
+ "pergunta": "Quais seções têm mais votos nulos para Presidente?",
+ "resposta": "As 10 seções com mais votos nulos para Presidente são:\n\n1. **Zona 25, Seção 105** - Caicó - 26 votos nulos\n2. **Zona 4, Seção 16** - Natal - 23 votos nulos\n3. **Zona 1, Seção 352** - Natal - 22 votos nulos\n4. **Zona 51, Seção 176** - São Gonçalo do Amarante - 22 votos nulos\n5. **Zona 4, Seção 426** - Natal - 22 votos nulos\n6. **Zona 69, Seção 281** - Natal - 22 votos nulos\n7. **Zona 33, Seção 59** - Mossoró - 22 votos nulos\n8. **Zona 69, Seção 110** - Natal - 21 votos nulos\n9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos\n10. **Zona 53, Seção 86** - Boa Saúde - 21 votos nulos\n\nSe precisar de mais detalhes sobre alguma seção, posso ajudar!",
+ "trilha": [
+  {
+   "t": 3.272,
+   "dur": 3.272,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "ordenar_por": "votos",
+      "ordem": "desc",
+      "top_n": 10,
+      "tipo_voto": "Nulo",
+      "cargo": "Presidente"
+     }
+    }
+   ],
+   "tokens_in": 1627,
+   "tokens_out": 55
+  },
+  {
+   "t": 4.452,
+   "dur": 1.18,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordenar_por": "votos",
+    "ordem": "desc",
+    "top_n": 10,
+    "tipo_voto": "Nulo",
+    "cargo": "Presidente"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":8083,\\\"resumo\\\":\\\"8083 seções atendem ao filtro. Abaixo, as 10 com mais votos.\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":\\\"Nulo\\\",\\\"zona\\\":null,\\\"municipio\\\":null,\\\"cargo\\\":\\\"Presidente\\\",\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"votos\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":25,\\\"SECAO_N\\\":105,\\\"NM_MUNICIPIO\\\":\\\"CAICÓ\\\",\\\"QT_VOTOS_N\\\":26},{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":16,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":23},{\\\"ZONA_N\\\":1,\\\"SECAO_N\\\":352,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":51,\\\"SECAO_N\\\":176,\\\"NM_MUNICIPIO\\\":\\\"SÃO GONÇALO DO AMARANTE\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":426,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":69,\\\"SECAO_N\\\":281,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":33,\\\"SECAO_N\\\":59,\\\"NM_MUNICIPIO\\\":\\\"MOSSORÓ\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":69,\\\"SECAO_N\\\":110,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":21},{\\\"ZONA_N\\\":58,\\\"SECAO_N\\\":44,\\\"NM_MUNICIPIO\\\":\\\"SERRA DO MEL\\\",\\\"QT_VOTOS_N\\\":21},{\\\"ZONA_N\\\":53,\\\"SECAO_N\\\":86,\\\"NM_MUNICIPIO\\\":\\\"BOA SAÚDE\\\",\\\"QT_VOTOS_N\\\":21}]}\", \"id\": \"lc_a6db1200-8d77-4c69-ab56-d3069957558f\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 26.114,
+   "dur": 21.662,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 10 seções com mais votos nulos para Presidente são:\n\n1. **Zona 25, Seção 105** - Caicó - 26 votos nulos\n2. **Zona 4, Seção 16** - Natal - 23 votos nulos\n3. **Zona 1, Seção 352** - Natal - 22 votos nulos\n4. **Zona 51, Seção 176** - São Gonçalo do Amarante - 22 votos nulos\n5. **Zona 4, Seção 426** - Natal - 22 votos nulos\n6. **Zona 69, Seção 281** - Natal - 22 votos nulos\n7. **Zona 33, Seção 59** - Mossoró - 22 votos nulos\n8. **Zona 69, Seção 110** - Natal - 21 votos nulos\n9. **Zona 58, Seção 44** - Serra do Mel - 21 votos nulos\n10. **Zona 53, Seção 86** - Boa Saúde - 21 votos nulos\n\nSe precisar de mais detalhes sobre alguma seção, posso ajudar!",
+   "pedidos": null,
+   "tokens_in": 2114,
+   "tokens_out": 315
+  }
+ ]
+}

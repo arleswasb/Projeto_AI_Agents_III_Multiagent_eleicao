@@ -1,0 +1,61 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q10",
+ "pergunta": "Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?",
+ "resposta": "A seção **3/505** possui **14 votos nulos**, enquanto a seção **3/504** tem **17 votos nulos**. Portanto, a seção com ** MENOS votos nulos **é a **3/505**.",
+ "trilha": [
+  {
+   "t": 3.385,
+   "dur": 3.385,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "compare_secoes",
+     "args": {
+      "zona_b": "3",
+      "secao_a": "504",
+      "secao_b": "505",
+      "tipo_voto": "Nulo",
+      "zona_a": "3"
+     }
+    }
+   ],
+   "tokens_in": 1649,
+   "tokens_out": 60
+  },
+  {
+   "t": 4.494,
+   "dur": 1.109,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "compare_secoes",
+   "entrada": {
+    "zona_b": "3",
+    "secao_a": "504",
+    "secao_b": "505",
+    "tipo_voto": "Nulo",
+    "zona_a": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"resposta\\\":\\\"3/504 tem mais votos: 17 vs 14\\\",\\\"secoes\\\":[{\\\"chave\\\":\\\"3/504\\\",\\\"NR_ZONA\\\":3,\\\"NR_SECAO\\\":504,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_APTOS\\\":476,\\\"QT_COMPARECIMENTO\\\":435,\\\"QT_ABSTENCOES\\\":41,\\\"votos_por_cargo\\\":{\\\"Governador\\\":10,\\\"Presidente\\\":7},\\\"total_votos\\\":17,\\\"AGREGADA\\\":false,\\\"DS_SECOES_AGREGADAS\\\":\\\"#NULO#\\\"},{\\\"chave\\\":\\\"3/505\\\",\\\"NR_ZONA\\\":3,\\\"NR_SECAO\\\":505,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_APTOS\\\":460,\\\"QT_COMPARECIMENTO\\\":432,\\\"QT_ABSTENCOES\\\":28,\\\"votos_por_cargo\\\":{\\\"Governador\\\":9,\\\"Presidente\\\":5},\\\"total_votos\\\":14,\\\"AGREGADA\\\":false,\\\"DS_SECOES_AGREGADAS\\\":\\\"#NULO#\\\"}],\\\"best\\\":{\\\"mais_aptos\\\":[\\\"3/504\\\"],\\\"mais_comparecimento\\\":[\\\"3/504\\\"],\\\"mais_abstencoes\\\":[\\\"3/504\\\"],\\\"mais_votos\\\":[\\\"3/504\\\"]},\\\"tipo_voto_aplicado\\\":\\\"Nulo\\\"}\", \"id\": \"lc_af1216b0-401d-4b46-a1c7-d08a0cac6e32\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 9.968,
+   "dur": 5.475,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção **3/505** possui **14 votos nulos**, enquanto a seção **3/504** tem **17 votos nulos**. Portanto, a seção com ** MENOS votos nulos **é a **3/505**.",
+   "pedidos": null,
+   "tokens_in": 2010,
+   "tokens_out": 66
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q31",
+ "pergunta": "Qual seção da zona 3 teve o menor comparecimento?",
+ "resposta": "A seção da zona 3 que teve o menor comparecimento é a seção 399, localizada em Natal, com um comparecimento de 245 votos.",
+ "trilha": [
+  {
+   "t": 3.049,
+   "dur": 3.049,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_al4puvzy', 'function': {'arguments': '{\"ordenar_por\":\"comparecimento\",\"ordem\":\"asc\",\"top_n\":\"1\",\"zona\":\"3\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 3.066,
+   "dur": 0.018,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordenar_por": "comparecimento",
+    "ordem": "asc",
+    "top_n": "1",
+    "zona": "3"
+   },
+   "saida": "{\"total_found\":312,\"resumo\":\"312 seções atendem ao filtro. Abaixo, as 1 primeiras ordenadas por comparecimento (asc).\",\"filtros_aplicados\":{\"tipo_voto\":null,\"zona\":\"3\",\"municipio\":null,\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"comparecimento\",\"ordem\":\"asc\"},\"secoes\":[{\"ZONA_N\":3,\"SECAO_N\":399,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":490,\"COMPARECIMENTO\":245}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.401,
+   "dur": 3.334,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção da zona 3 que teve o menor comparecimento é a seção 399, localizada em Natal, com um comparecimento de 245 votos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

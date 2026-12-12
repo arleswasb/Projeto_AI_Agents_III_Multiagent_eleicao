@@ -1,0 +1,47 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q23",
+ "pergunta": "Qual o percentual de votos válidos de Lula para Presidente em Natal?",
+ "resposta": "O percentual de votos válidos de Lula para Presidente em Natal é de 56,0%. Esse dado foi calculado com base nos votos válidos no município de Natal, onde Lula obteve 258.155 votos, representando 56,0% do total de votos válidos no cargo de Presidente.",
+ "trilha": [
+  {
+   "t": 2.259,
+   "dur": 2.259,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_v2pawjgq', 'function': {'arguments': '{\"cargo\":\"Presidente\",\"municipio\":\"Natal\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 2.308,
+   "dur": 0.049,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Presidente",
+    "municipio": "Natal"
+   },
+   "saida": "{\"cargo\":\"Presidente\",\"filtros\":{\"municipio\":\"Natal\",\"zona\":null},\"candidatos\":[{\"candidato\":\"LULA\",\"partido\":\"PT\",\"votos\":258155,\"percentual_validos\":56.0},{\"candidato\":\"FLAVIO BOLSONARO\",\"partido\":\"PL\",\"votos\":202844,\"percentual_validos\":44.0}],\"votos_validos\":460999,\"brancos\":4221,\"nulos\":12681,\"vencedor\":\"LULA\",\"diferenca_votos\":55311}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 7.982,
+   "dur": 5.674,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "O percentual de votos válidos de Lula para Presidente em Natal é de 56,0%. Esse dado foi calculado com base nos votos válidos no município de Natal, onde Lula obteve 258.155 votos, representando 56,0% do total de votos válidos no cargo de Presidente.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

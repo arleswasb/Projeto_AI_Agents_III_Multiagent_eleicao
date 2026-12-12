@@ -1,0 +1,20 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q17",
+ "pergunta": "Qual é a cor da seção 999 da zona 3?",
+ "resposta": "A cor da seção 999 da zona 3 não está disponível nos dados eleitorais fornecidos. A informação sobre a cor das seções não é parte dos Boletins de Urna (BUWeb) e, portanto, não pode ser obtida com as ferramentas disponíveis.",
+ "trilha": [
+  {
+   "t": 3.613,
+   "dur": 3.613,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A cor da seção 999 da zona 3 não está disponível nos dados eleitorais fornecidos. A informação sobre a cor das seções não é parte dos Boletins de Urna (BUWeb) e, portanto, não pode ser obtida com as ferramentas disponíveis.",
+   "pedidos": null,
+   "tokens_in": 1629,
+   "tokens_out": 65
+  }
+ ]
+}

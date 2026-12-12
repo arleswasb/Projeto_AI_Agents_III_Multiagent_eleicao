@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-07T14:53:17.622439+00:00",
+  "sistema_operacional": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu": {
+    "modelo": "arm",
+    "nucleos_fisicos": 10,
+    "nucleos_logicos": 10
+  },
+  "ram_total_gb": 16.0,
+  "gpu": null,
+  "modelo_local": "qwen3:8b",
+  "quantizacao_modelo_local": "Q4_K_M",
+  "provedor_juiz": "groq",
+  "modelo_juiz": "openai/gpt-oss-120b",
+  "versoes": {
+    "python": "3.12.9",
+    "langgraph": "1.2.20",
+    "crewai": "1.15.50",
+    "mcp": "1.30.0",
+    "fastmcp": "4.1.4",
+    "pandas": "3.1.2"
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q32",
+ "pergunta": "Quantos votos Ciro Gomes teve para Presidente no RN?",
+ "resposta": "O município \"RN\" não é válido para essa consulta. Por favor, informe o nome correto de um município do Rio Grande do Norte para que eu possa buscar os dados de votação de Ciro Gomes para Presidente.",
+ "trilha": [
+  {
+   "t": 1.768,
+   "dur": 1.768,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "resultado_candidatos",
+     "args": {
+      "cargo": "Presidente",
+      "municipio": "RN"
+     }
+    }
+   ],
+   "tokens_in": 1629,
+   "tokens_out": 30
+  },
+  {
+   "t": 2.911,
+   "dur": 1.143,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Presidente",
+    "municipio": "RN"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"error\\\":\\\"município 'RN' não encontrado no arquivo\\\"}\", \"id\": \"lc_66c8dc8c-711c-4a89-b513-608180de56c3\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 5.906,
+   "dur": 2.995,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "O município \"RN\" não é válido para essa consulta. Por favor, informe o nome correto de um município do Rio Grande do Norte para que eu possa buscar os dados de votação de Ciro Gomes para Presidente.",
+   "pedidos": null,
+   "tokens_in": 1682,
+   "tokens_out": 50
+  }
+ ]
+}

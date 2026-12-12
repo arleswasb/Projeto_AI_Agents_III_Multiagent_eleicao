@@ -1,0 +1,49 @@
+{
+ "sistema": "crewai_unico",
+ "pergunta_id": "Q06",
+ "pergunta": "Quais seções têm mais votos nulos para Presidente?",
+ "resposta": "As seções com mais votos nulos para Presidente são:\n\n1. **ZONA 25, SEÇÃO 105** - Município: CAICÓ - Total de votos nulos: 26.\n2. **ZONA 4, SEÇÃO 16** - Município: NATAL - Total de votos nulos: 23.\n3. **ZONA 1, SEÇÃO 352** - Município: NATAL - Total de votos nulos: 22.\n4. **ZONA 51, SEÇÃO 176** - Município: SÃO GONÇALO DO AMARANTE - Total de votos nulos: 22.\n5. **ZONA 4, SEÇÃO 426** - Município: NATAL - Total de votos nulos: 22.",
+ "trilha": [
+  {
+   "t": 3.052,
+   "dur": 3.052,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_m2c0eo9a', 'function': {'arguments': '{\"ordenar_por\":\"votos\",\"ordem\":\"desc\",\"tipo_voto\":\"Nulo\",\"cargo\":\"Presidente\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 3.077,
+   "dur": 0.025,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordenar_por": "votos",
+    "ordem": "desc",
+    "tipo_voto": "Nulo",
+    "cargo": "Presidente"
+   },
+   "saida": "{\"total_found\":8083,\"resumo\":\"8083 seções atendem ao filtro. Abaixo, as 5 com mais votos.\",\"filtros_aplicados\":{\"tipo_voto\":\"Nulo\",\"zona\":null,\"municipio\":null,\"cargo\":\"Presidente\",\"min_votos\":null,\"ordenar_por\":\"votos\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":25,\"SECAO_N\":105,\"NM_MUNICIPIO\":\"CAICÓ\",\"QT_VOTOS_N\":26},{\"ZONA_N\":4,\"SECAO_N\":16,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":23},{\"ZONA_N\":1,\"SECAO_N\":352,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":22},{\"ZONA_N\":51,\"SECAO_N\":176,\"NM_MUNICIPIO\":\"SÃO GONÇALO DO AMARANTE\",\"QT_VOTOS_N\":22},{\"ZONA_N\":4,\"SECAO_N\":426,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":22}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 15.631,
+   "dur": 12.554,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "As seções com mais votos nulos para Presidente são:\n\n1. **ZONA 25, SEÇÃO 105** - Município: CAICÓ - Total de votos nulos: 26.\n2. **ZONA 4, SEÇÃO 16** - Município: NATAL - Total de votos nulos: 23.\n3. **ZONA 1, SEÇÃO 352** - Município: NATAL - Total de votos nulos: 22.\n4. **ZONA 51, SEÇÃO 176** - Município: SÃO GONÇALO DO AMARANTE - Total de votos nulos: 22.\n5. **ZONA 4, SEÇÃO 426** - Município: NATAL - Total de votos nulos: 22.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

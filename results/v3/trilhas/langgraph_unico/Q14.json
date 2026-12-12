@@ -1,0 +1,49 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q14",
+ "pergunta": "Quantos eleitores sem biometria válida existem no total do arquivo?",
+ "resposta": "No total do arquivo, existem **180.838 eleitores sem biometria válida**, o que representa **6,8%** do total de eleitores aptos (2.659.148).",
+ "trilha": [
+  {
+   "t": 1.185,
+   "dur": 1.185,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "total_sem_biometria",
+     "args": {}
+    }
+   ],
+   "tokens_in": 1631,
+   "tokens_out": 19
+  },
+  {
+   "t": 2.308,
+   "dur": 1.124,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "total_sem_biometria",
+   "entrada": {},
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_sem_biometria\\\":180838,\\\"total_aptos\\\":2659148,\\\"percentual\\\":6.8,\\\"secoes\\\":8115,\\\"filtros\\\":{\\\"zona\\\":null,\\\"municipio\\\":null}}\", \"id\": \"lc_45559f75-cfa1-4f5a-be87-50492934f0f6\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 5.649,
+   "dur": 3.341,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "No total do arquivo, existem **180.838 eleitores sem biometria válida**, o que representa **6,8%** do total de eleitores aptos (2.659.148).",
+   "pedidos": null,
+   "tokens_in": 1717,
+   "tokens_out": 54
+  }
+ ]
+}

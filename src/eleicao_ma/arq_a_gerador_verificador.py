@@ -28,6 +28,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from pydantic import BaseModel, Field
 from typing_extensions import TypedDict
 
+from . import trace
 from .prompts import SYSTEM, VERIFICADOR
 from .utils import (
     registrar_chamada_ferramenta,
@@ -124,6 +125,7 @@ def agente_simples(ferramentas, llm, sistema=SYSTEM):
     llm_tools = llm.bind_tools(ferramentas)
 
     async def no_modelo(estado):
+        trace.ferramentas_pendentes(estado["messages"])
         resp = await llm_tools.ainvoke([SystemMessage(sistema)] + estado["messages"])
         registrar_chamada_modelo(resp)
         return {"messages": [resp]}
@@ -197,11 +199,14 @@ def gerador_verificador(
     gerador_llm = llm.bind_tools(ferramentas)
 
     async def no_gerador(estado):
+        trace.definir_agente("gerador")
+        trace.ferramentas_pendentes(estado["messages"])
         resp = await gerador_llm.ainvoke([SystemMessage(SYSTEM)] + estado["messages"])
         registrar_chamada_modelo(resp)
         return {"messages": [resp]}
 
     async def no_verificador(estado):
+        trace.definir_agente("verificador")
         msgs = estado["messages"]
         pergunta = msgs[0].content if isinstance(msgs[0].content, str) else texto(msgs[0].content)
         resposta = msgs[-1].content if isinstance(msgs[-1].content, str) else texto(msgs[-1].content)
@@ -247,6 +252,12 @@ def gerador_verificador(
             for zona, secao in sorted(secoes_resposta):
                 res = texto(await detalhes.ainvoke({"zona": int(zona), "secao": int(secao)}))
                 registrar_chamada_ferramenta("secao_details")
+                trace.evento(
+                    "ferramenta",
+                    "secao_details",
+                    entrada={"zona": int(zona), "secao": int(secao)},
+                    saida=res,
+                )
                 consultas.append(f"CALL secao_details(zona={zona}, secao={secao})\nRESULT {res}")
                 if informa_ausencia:
                     continue
@@ -291,8 +302,18 @@ def gerador_verificador(
         novas = [p for p in validos if p.afirmacao not in anteriores]
 
         if not validos or not novas:
+            trace.evento("transicao", "aprovado")
             return {"messages": [AIMessage(resposta, name="verificador")]}
 
+        trace.evento(
+            "transicao",
+            "devolvido",
+            entrada={
+                "problemas": [
+                    {"afirmacao": p.afirmacao, "evidencia": p.evidencia} for p in validos
+                ]
+            },
+        )
         retorno = (
             "O verificador encontrou problemas. Corrija-os, chamando ferramentas se necessário:\n"
         )

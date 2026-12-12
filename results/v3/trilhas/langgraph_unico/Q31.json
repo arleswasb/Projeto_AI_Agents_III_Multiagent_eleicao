@@ -1,0 +1,59 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q31",
+ "pergunta": "Qual seção da zona 3 teve o menor comparecimento?",
+ "resposta": "A seção 399 da zona 3 teve o menor comparecimento, com 245 eleitores.",
+ "trilha": [
+  {
+   "t": 2.623,
+   "dur": 2.623,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "ordenar_por": "comparecimento",
+      "ordem": "asc",
+      "top_n": 1,
+      "zona": "3"
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 46
+  },
+  {
+   "t": 3.932,
+   "dur": 1.309,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordenar_por": "comparecimento",
+    "ordem": "asc",
+    "top_n": 1,
+    "zona": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":312,\\\"resumo\\\":\\\"312 seções atendem ao filtro. Abaixo, as 1 primeiras ordenadas por comparecimento (asc).\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":null,\\\"zona\\\":\\\"3\\\",\\\"municipio\\\":null,\\\"cargo\\\":null,\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"comparecimento\\\",\\\"ordem\\\":\\\"asc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":399,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":490,\\\"COMPARECIMENTO\\\":245}]}\", \"id\": \"lc_1fb97371-b7fe-4e32-988d-ba8795b20fca\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.432,
+   "dur": 2.5,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 399 da zona 3 teve o menor comparecimento, com 245 eleitores.",
+   "pedidos": null,
+   "tokens_in": 1811,
+   "tokens_out": 29
+  }
+ ]
+}

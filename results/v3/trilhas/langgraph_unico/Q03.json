@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q03",
+ "pergunta": "Me dá os detalhes da seção 196 da zona 3.",
+ "resposta": "Aqui estão os detalhes da seção 196 da zona 3:\n\n- **Município**: Natal\n- **Eleitores aptos**: 440\n- **Comparecimento**: 381\n- **Abstenções**: 59\n- **Eleitores sem biometria válida**: 43\n\n### Votos por cargo e tipo:\n#### **Governador**\n- **Branco**: 13 votos\n- **Nominal**: 344 votos\n- **Nulo**: 24 votos\n\n#### **Presidente**\n- **Branco**: 3 votos\n- **Nominal**: 368 votos\n- **Nulo**: 10 votos\n\nSe precisar de mais informações ou análises, estou à disposição!",
+ "trilha": [
+  {
+   "t": 1.897,
+   "dur": 1.897,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "secao": "196",
+      "zona": "3"
+     }
+    }
+   ],
+   "tokens_in": 1630,
+   "tokens_out": 31
+  },
+  {
+   "t": 3.281,
+   "dur": 1.384,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": "196",
+    "zona": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":3,\\\"secao\\\":196,\\\"municipio\\\":\\\"NATAL\\\",\\\"aptos\\\":440,\\\"comparecimento\\\":381,\\\"abstencoes\\\":59,\\\"sem_biometria\\\":43,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":13},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":344},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":24},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":3},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":368},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":10}]}\", \"id\": \"lc_6686c714-ba2a-49f6-92d5-dbf91a1ffb01\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 15.148,
+   "dur": 11.867,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui estão os detalhes da seção 196 da zona 3:\n\n- **Município**: Natal\n- **Eleitores aptos**: 440\n- **Comparecimento**: 381\n- **Abstenções**: 59\n- **Eleitores sem biometria válida**: 43\n\n### Votos por cargo e tipo:\n#### **Governador**\n- **Branco**: 13 votos\n- **Nominal**: 344 votos\n- **Nulo**: 24 votos\n\n#### **Presidente**\n- **Branco**: 3 votos\n- **Nominal**: 368 votos\n- **Nulo**: 10 votos\n\nSe precisar de mais informações ou análises, estou à disposição!",
+   "pedidos": null,
+   "tokens_in": 1907,
+   "tokens_out": 180
+  }
+ ]
+}

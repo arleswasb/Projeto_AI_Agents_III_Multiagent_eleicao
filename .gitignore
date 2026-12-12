@@ -14,3 +14,4 @@ resultados.csv
 *.log
 lesson12.ipynb
 *.egg-info/
+.DS_Store

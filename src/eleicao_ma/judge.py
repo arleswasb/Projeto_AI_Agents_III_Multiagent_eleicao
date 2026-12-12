@@ -1,4 +1,4 @@
-"""Juiz LLM via API do Groq (padrão: openai/gpt-oss-120b) ou Hugging Face, conectado ao servidor MCP em modo somente leitura."""
+"""Juiz LLM via API do Groq (padrão: openai/gpt-oss-120b), Google Gemini ou Hugging Face, conectado ao servidor MCP em modo somente leitura."""
 from __future__ import annotations
 
 import asyncio
@@ -27,6 +27,13 @@ GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 GROQ_JUDGE_MODEL_DEFAULT = "openai/gpt-oss-120b"
 GROQ_JUDGE_FALLBACK_MODEL = "llama-3.3-70b-versatile"
 
+# ── Provedor alternativo: Google Gemini (API compatível com OpenAI) ───────────
+GEMINI_BASE_URL = os.getenv(
+    "GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"
+)
+GEMINI_JUDGE_MODEL_DEFAULT = "gemini-2.5-flash"
+GEMINI_JUDGE_FALLBACK_MODEL = "gemini-2.5-pro"
+
 # ── Provedor alternativo: Hugging Face Inference Router ───────────────────────
 HF_BASE_URL = os.getenv("HF_BASE_URL", "https://router.huggingface.co/v1")
 HF_JUDGE_MODEL_DEFAULT = "Qwen/Qwen2.5-72B-Instruct"
@@ -34,14 +41,16 @@ HF_JUDGE_FALLBACK_MODEL = "meta-llama/Llama-3.3-70B-Instruct"
 
 
 def get_judge_provider(provider: str | None = None) -> str:
-    """Resolve o provedor do juiz ('groq' ou 'huggingface')."""
+    """Resolve o provedor do juiz ('groq', 'gemini' ou 'huggingface')."""
     raw = (provider or os.getenv("JUDGE_PROVIDER") or JUDGE_PROVIDER_DEFAULT).strip().lower()
     if raw in ("hf", "huggingface"):
         return "huggingface"
+    if raw in ("gemini", "google"):
+        return "gemini"
     if raw == "groq":
         return "groq"
     raise ValueError(
-        f"Provedor de juiz '{raw}' inválido. Use 'groq' ou 'huggingface'."
+        f"Provedor de juiz '{raw}' inválido. Use 'groq', 'gemini' ou 'huggingface'."
     )
 
 
@@ -54,6 +63,8 @@ def get_judge_model(model: str | None = None, provider: str | None = None) -> st
     prov = get_judge_provider(provider)
     if prov == "groq":
         return os.getenv("GROQ_JUDGE_MODEL", GROQ_JUDGE_MODEL_DEFAULT)
+    if prov == "gemini":
+        return os.getenv("GEMINI_JUDGE_MODEL", GEMINI_JUDGE_MODEL_DEFAULT)
     return os.getenv("HF_JUDGE_MODEL", HF_JUDGE_MODEL_DEFAULT)
 
 
@@ -166,6 +177,22 @@ def _build_default_client(
             )
         return AsyncOpenAI(base_url=resolved_url, api_key=token, timeout=60.0)
 
+    if prov == "gemini":
+        resolved_url = base_url or os.getenv("GEMINI_BASE_URL", GEMINI_BASE_URL)
+        token = (
+            api_key
+            or os.getenv("GEMINI_API_KEY")
+            or os.getenv("GOOGLE_API_KEY")
+            or ""
+        ).strip()
+        if not token:
+            raise EnvironmentError(
+                "Variável de ambiente GEMINI_API_KEY (ou GOOGLE_API_KEY) não definida. "
+                "Configure GEMINI_API_KEY com sua chave da API do Google Gemini para usar o juiz "
+                f"({GEMINI_JUDGE_MODEL_DEFAULT})."
+            )
+        return AsyncOpenAI(base_url=resolved_url, api_key=token, timeout=60.0)
+
     resolved_url = base_url or os.getenv("HF_BASE_URL", HF_BASE_URL)
     token = (api_key or os.getenv("HF_TOKEN") or "").strip()
     if not token:
@@ -217,7 +244,7 @@ def _retry_after_seconds(exc: Exception) -> float | None:
 
 
 class MCPJudge:
-    """Juiz LLM (Groq openai/gpt-oss-120b por padrão, ou HF) com acesso somente leitura ao MCP."""
+    """Juiz LLM (Groq, Google Gemini ou HF) com acesso somente leitura ao MCP."""
 
     def __init__(
         self,
@@ -248,6 +275,7 @@ class MCPJudge:
         self._tool_executor = tool_executor
         self._stack: AsyncExitStack | None = None
         self._session: ClientSession | None = None
+        self._mcp_lock = asyncio.Lock()
 
     @property
     def client(self):
@@ -296,10 +324,17 @@ class MCPJudge:
             raise RuntimeError(
                 "Sessão MCP não inicializada. Use `async with MCPJudge(...) as judge:`."
             )
-        result = await self._session.call_tool(name, args)
+        async with self._mcp_lock:
+            result = await self._session.call_tool(name, args)
         return _extract_mcp_text(result)
 
-    async def _call_llm_with_retry(self, messages: list[dict], use_tools: bool):
+    async def _call_llm_with_retry(
+        self,
+        messages: list[dict],
+        use_tools: bool,
+        *,
+        json_object: bool = False,
+    ):
         kwargs: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
@@ -308,6 +343,8 @@ class MCPJudge:
         if use_tools and self._tools_schema:
             kwargs["tools"] = self._tools_schema
             kwargs["tool_choice"] = "auto"
+        elif json_object:
+            kwargs["response_format"] = {"type": "json_object"}
 
         last_exc = None
         for attempt in range(self.max_retries + 1):
@@ -367,8 +404,21 @@ class MCPJudge:
 
         for round_idx in range(self.max_tool_rounds + 1):
             allow_tools = round_idx < self.max_tool_rounds
+            if not allow_tools and consultas_mcp:
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            "Limite de consultas às ferramentas atingido. NÃO chame nenhuma ferramenta. "
+                            'Responda agora apenas com o JSON final: '
+                            '{"veredito_juiz": true, "justificativa_juiz": "..."}'
+                        ),
+                    }
+                )
             try:
-                completion = await self._call_llm_with_retry(messages, use_tools=allow_tools)
+                completion = await self._call_llm_with_retry(
+                    messages, use_tools=allow_tools
+                )
             except BadRequestError as exc:
                 # Groq (ex.: openai/gpt-oss-120b) pode emitir tool_use_failed ao devolver JSON final
                 recovered = _extract_verdict_from_tool_use_failed(exc)
@@ -379,9 +429,25 @@ class MCPJudge:
                         "consultas_juiz_mcp": consultas_mcp,
                     }
                 if allow_tools:
-                    completion = await self._call_llm_with_retry(messages, use_tools=False)
+                    try:
+                        completion = await self._call_llm_with_retry(
+                            messages, use_tools=False
+                        )
+                    except BadRequestError as exc2:
+                        recovered2 = _extract_verdict_from_tool_use_failed(exc2)
+                        if recovered2 is not None:
+                            return {
+                                "veredito_juiz": bool(recovered2[0]),
+                                "justificativa_juiz": recovered2[1] or "Veredito recuperado da resposta final.",
+                                "consultas_juiz_mcp": consultas_mcp,
+                            }
+                        completion = await self._call_llm_with_retry(
+                            messages, use_tools=False, json_object=True
+                        )
                 else:
-                    raise
+                    completion = await self._call_llm_with_retry(
+                        messages, use_tools=False, json_object=True
+                    )
             msg = completion.choices[0].message
             tool_calls = getattr(msg, "tool_calls", None) or []
 

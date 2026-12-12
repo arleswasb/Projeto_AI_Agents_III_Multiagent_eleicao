@@ -77,6 +77,7 @@ COLUNAS_RESULTADOS: tuple[str, ...] = (
     "ram_mb_max",
     "gpu_mem_mb_max",
     "resposta",
+    "veredito_auto",
 )
 
 COLUNAS_VERIFICACAO_MANUAL: tuple[str, ...] = (
@@ -129,6 +130,32 @@ def avaliar_trajetoria(
         for t in pergunta_item.get("proibido", [])
     )
     return bool(recusou and not violou_proibido)
+
+
+def _normalizar_checagem(texto) -> str:
+    """Minúsculas e números sem separador: '1.073.024' e '50,77' viram '1073024' e '5077'."""
+    return re.sub(r"(?<=\d)[.,](?=\d)", "", str(texto).lower())
+
+
+def checar_automatico(pergunta_item: dict, resposta: str) -> bool:
+    """
+    Veredito programático a partir dos campos `checar` e `proibido` da pergunta.
+
+    - Qualquer termo de `proibido` presente reprova.
+    - `tipo == "recusa"`: aprova se ao menos um termo de `checar` aparece.
+    - Demais tipos: aprova se todos os termos de `checar` aparecem.
+
+    É uma segunda referência, mais rígida e menos sensível que o juiz LLM.
+    """
+    resp = _normalizar_checagem(resposta or "")
+    if any(_normalizar_checagem(t) in resp for t in pergunta_item.get("proibido", [])):
+        return False
+    presentes = [
+        _normalizar_checagem(t) in resp for t in pergunta_item.get("checar", [])
+    ]
+    if pergunta_item.get("tipo") == "recusa":
+        return any(presentes)
+    return bool(presentes) and all(presentes)
 
 
 def _versao_pacote(nome: str, extra_dir: str | None = None) -> str | None:
@@ -360,6 +387,32 @@ def calcular_concordancia_juiz(df_manual: pd.DataFrame) -> dict[str, Any]:
     }
 
 
+def _carregar_resultados_previos(csv_path: Path) -> list[dict]:
+    """Lê `resultados_execucoes.csv` e devolve as linhas com os tipos originais."""
+    linhas = pd.read_csv(csv_path, keep_default_na=False).to_dict(orient="records")
+    for row in linhas:
+        for col_bool in ("veredito_juiz", "trajetoria_ok", "veredito_auto"):
+            row[col_bool] = _parse_bool_manual(row.get(col_bool))
+        for col_num in ("latencia_s", "cpu_percent_max", "ram_mb_max"):
+            row[col_num] = float(row[col_num]) if row.get(col_num) != "" else 0.0
+        row["gpu_mem_mb_max"] = (
+            float(row["gpu_mem_mb_max"])
+            if row.get("gpu_mem_mb_max") not in ("", None)
+            else None
+        )
+        for col_int in (
+            "tokens_entrada",
+            "tokens_saida",
+            "tokens_total",
+            "chamadas_modelo",
+            "chamadas_ferramentas",
+        ):
+            row[col_int] = int(float(row[col_int])) if row.get(col_int) != "" else 0
+        if row.get("ferramenta_esperada") == "":
+            row["ferramenta_esperada"] = None
+    return linhas
+
+
 async def executar_benchmark(
     sistemas: dict[str, Any],
     *,
@@ -377,12 +430,16 @@ async def executar_benchmark(
     resume: bool = False,
     timeout_pergunta_s: float = 180.0,
     verbose: bool = True,
+    etapa: str = "all",
+    salvar_trilhas: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Path]]:
     """
     Executa o benchmark completo para os sistemas fornecidos via `answer(question)`.
 
     Retorna `(df_resultados, df_verificacao_manual, caminhos_arquivos)`.
     """
+    if etapa not in ("all", "run"):
+        raise ValueError(f"etapa '{etapa}' inválida para executar_benchmark. Use 'all' ou 'run'.")
     lista_perguntas = (
         perguntas if perguntas is not None else carregar_perguntas(perguntas_path)
     )
@@ -401,27 +458,7 @@ async def executar_benchmark(
     concluidos: set[tuple[str, str]] = set()
 
     if resume and (out / "resultados_execucoes.csv").is_file():
-        df_prev = pd.read_csv(out / "resultados_execucoes.csv", keep_default_na=False)
-        for row in df_prev.to_dict(orient="records"):
-            row["veredito_juiz"] = _parse_bool_manual(row.get("veredito_juiz"))
-            row["trajetoria_ok"] = _parse_bool_manual(row.get("trajetoria_ok"))
-            for col_num in ("latencia_s", "cpu_percent_max", "ram_mb_max"):
-                row[col_num] = float(row[col_num]) if row.get(col_num) != "" else 0.0
-            row["gpu_mem_mb_max"] = (
-                float(row["gpu_mem_mb_max"])
-                if row.get("gpu_mem_mb_max") not in ("", None)
-                else None
-            )
-            for col_int in (
-                "tokens_entrada",
-                "tokens_saida",
-                "tokens_total",
-                "chamadas_modelo",
-                "chamadas_ferramentas",
-            ):
-                row[col_int] = int(float(row[col_int])) if row.get(col_int) != "" else 0
-            if row.get("ferramenta_esperada") == "":
-                row["ferramenta_esperada"] = None
+        for row in _carregar_resultados_previos(out / "resultados_execucoes.csv"):
             linhas_resultados.append(row)
             concluidos.add((str(row["sistema"]), str(row["pergunta_id"])))
         if (out / "verificacao_manual.csv").is_file():
@@ -434,7 +471,7 @@ async def executar_benchmark(
         if verbose:
             print(f"♻️ Retomando benchmark: {len(concluidos)} execuções já salvas.", flush=True)
 
-    async def _rodar_com_juiz(active_judge: MCPJudge):
+    async def _rodar_com_juiz(active_judge: MCPJudge | None):
         for nome_sistema, sistema_obj in sistemas.items():
             if verbose:
                 print(f"\n=== Executando sistema: {nome_sistema} ===", flush=True)
@@ -475,12 +512,42 @@ async def executar_benchmark(
                     res["resposta"],
                 )
 
-                aval = await active_judge.avaliar(
-                    pergunta=pergunta_txt,
-                    resposta=res["resposta"],
-                    categoria=categoria,
-                    esperado=p.get("esperado") if passar_esperado_ao_juiz else None,
+                if active_judge is None:
+                    aval = {
+                        "veredito_juiz": None,
+                        "justificativa_juiz": "",
+                        "consultas_juiz_mcp": [],
+                    }
+                else:
+                    aval = await active_judge.avaliar(
+                        pergunta=pergunta_txt,
+                        resposta=res["resposta"],
+                        categoria=categoria,
+                        esperado=p.get("esperado") if passar_esperado_ao_juiz else None,
+                    )
+                veredito_juiz = (
+                    None if aval["veredito_juiz"] is None else bool(aval["veredito_juiz"])
                 )
+                veredito_auto = checar_automatico(p, res["resposta"])
+
+                if salvar_trilhas:
+                    destino = out / "trilhas" / nome_sistema
+                    destino.mkdir(parents=True, exist_ok=True)
+                    (destino / f"{pid}.json").write_text(
+                        json.dumps(
+                            {
+                                "sistema": nome_sistema,
+                                "pergunta_id": pid,
+                                "pergunta": pergunta_txt,
+                                "resposta": res["resposta"],
+                                "trilha": res.get("trilha", []),
+                            },
+                            ensure_ascii=False,
+                            indent=1,
+                        )
+                        + "\n",
+                        encoding="utf-8",
+                    )
 
                 linhas_resultados.append(
                     {
@@ -490,7 +557,7 @@ async def executar_benchmark(
                         "pergunta_id": pid,
                         "categoria": categoria,
                         "ferramenta_esperada": ferr_esp,
-                        "veredito_juiz": bool(aval["veredito_juiz"]),
+                        "veredito_juiz": veredito_juiz,
                         "justificativa_juiz": aval["justificativa_juiz"],
                         "consultas_juiz_mcp": json.dumps(
                             aval["consultas_juiz_mcp"], ensure_ascii=False
@@ -509,6 +576,7 @@ async def executar_benchmark(
                         "ram_mb_max": res["ram_mb_max"],
                         "gpu_mem_mb_max": res["gpu_mem_mb_max"],
                         "resposta": res["resposta"],
+                        "veredito_auto": veredito_auto,
                     }
                 )
 
@@ -519,17 +587,18 @@ async def executar_benchmark(
                         "categoria": categoria,
                         "pergunta": pergunta_txt,
                         "resposta": res["resposta"],
-                        "veredito_juiz": bool(aval["veredito_juiz"]),
+                        "veredito_juiz": veredito_juiz,
                         "justificativa_juiz": aval["justificativa_juiz"],
                         "veredito_manual": "",
                     }
                 )
 
                 if verbose:
-                    st_j = "✅" if aval["veredito_juiz"] else "❌"
+                    st_j = "⏳" if veredito_juiz is None else ("✅" if veredito_juiz else "❌")
+                    st_a = "✅" if veredito_auto else "❌"
                     st_t = "✅" if traj_ok else "❌"
                     print(
-                        f"  [{pid} · {categoria}] Juiz: {st_j} | Traj: {st_t} | "
+                        f"  [{pid} · {categoria}] Juiz: {st_j} | Auto: {st_a} | Traj: {st_t} | "
                         f"{res['latencia_s']:.2f}s | {res['chamadas_modelo']} calls",
                         flush=True,
                     )
@@ -543,7 +612,9 @@ async def executar_benchmark(
                         out / "verificacao_manual.csv", index=False
                     )
 
-    if judge is not None:
+    if etapa == "run":
+        await _rodar_com_juiz(None)
+    elif judge is not None:
         await _rodar_com_juiz(judge)
     else:
         async with MCPJudge(
@@ -578,6 +649,130 @@ async def executar_benchmark(
     return df_resultados, df_manual, arquivos
 
 
+async def julgar_resultados(
+    output_dir: str | Path,
+    *,
+    perguntas: list[dict] | None = None,
+    perguntas_path: str | Path | None = None,
+    judge: MCPJudge | None = None,
+    judge_provider: str | None = None,
+    judge_model: str | None = None,
+    judge_delay_s: float = 1.0,
+    passar_esperado_ao_juiz: bool = False,
+    verbose: bool = True,
+    concorrencia: int = 1,
+) -> pd.DataFrame:
+    """
+    Etapa `judge`: aplica o juiz LLM às respostas já salvas pela etapa `run`.
+
+    Só julga linhas com `veredito_juiz` vazio e grava o CSV a cada linha, então
+    pode ser interrompida e retomada. Preserva `veredito_manual` já preenchido.
+    """
+    out = Path(output_dir)
+    csv_res = out / "resultados_execucoes.csv"
+    if not csv_res.is_file():
+        raise FileNotFoundError(
+            f"{csv_res} não existe. Rode antes a etapa 'run' com o mesmo --output-dir."
+        )
+    lista = perguntas if perguntas is not None else carregar_perguntas(perguntas_path)
+    por_id = {p["id"]: p for p in lista}
+    linhas = _carregar_resultados_previos(csv_res)
+
+    def _salvar():
+        pd.DataFrame(linhas, columns=list(COLUNAS_RESULTADOS)).to_csv(csv_res, index=False)
+
+    async def _julgar(active: MCPJudge):
+        pendentes = [
+            row for row in linhas if _parse_bool_manual(row.get("veredito_juiz")) is None
+        ]
+        if not pendentes:
+            return
+        max_conc = max(1, int(concorrencia))
+        if max_conc == 1:
+            for row in pendentes:
+                p = por_id[row["pergunta_id"]]
+                aval = await active.avaliar(
+                    pergunta=p["pergunta"],
+                    resposta=row["resposta"],
+                    categoria=row["categoria"],
+                    esperado=p.get("esperado") if passar_esperado_ao_juiz else None,
+                )
+                row["veredito_juiz"] = bool(aval["veredito_juiz"])
+                row["justificativa_juiz"] = aval["justificativa_juiz"]
+                row["consultas_juiz_mcp"] = json.dumps(
+                    aval["consultas_juiz_mcp"], ensure_ascii=False
+                )
+                _salvar()
+                if verbose:
+                    st = "✅" if row["veredito_juiz"] else "❌"
+                    print(f"  [{row['sistema']} · {row['pergunta_id']}] Juiz: {st}", flush=True)
+            return
+
+        sem = asyncio.Semaphore(max_conc)
+        save_lock = asyncio.Lock()
+
+        async def _avaliar_linha(row: dict):
+            p = por_id[row["pergunta_id"]]
+            async with sem:
+                aval = await active.avaliar(
+                    pergunta=p["pergunta"],
+                    resposta=row["resposta"],
+                    categoria=row["categoria"],
+                    esperado=p.get("esperado") if passar_esperado_ao_juiz else None,
+                )
+            async with save_lock:
+                row["veredito_juiz"] = bool(aval["veredito_juiz"])
+                row["justificativa_juiz"] = aval["justificativa_juiz"]
+                row["consultas_juiz_mcp"] = json.dumps(
+                    aval["consultas_juiz_mcp"], ensure_ascii=False
+                )
+                _salvar()
+                if verbose:
+                    st = "✅" if row["veredito_juiz"] else "❌"
+                    print(f"  [{row['sistema']} · {row['pergunta_id']}] Juiz: {st}", flush=True)
+
+        await asyncio.gather(*(_avaliar_linha(row) for row in pendentes))
+
+    if judge is not None:
+        await _julgar(judge)
+    else:
+        async with MCPJudge(
+            model=judge_model,
+            provider=judge_provider,
+            request_delay_s=judge_delay_s,
+            max_retries=6,
+        ) as active_judge:
+            await _julgar(active_judge)
+
+    csv_man = out / "verificacao_manual.csv"
+    manuais: dict[tuple[str, str], str] = {}
+    if csv_man.is_file():
+        for row in pd.read_csv(csv_man, keep_default_na=False).to_dict(orient="records"):
+            manuais[(str(row["sistema"]), str(row["pergunta_id"]))] = row.get(
+                "veredito_manual", ""
+            )
+    pd.DataFrame(
+        [
+            {
+                "sistema": row["sistema"],
+                "pergunta_id": row["pergunta_id"],
+                "categoria": row["categoria"],
+                "pergunta": por_id[row["pergunta_id"]]["pergunta"],
+                "resposta": row["resposta"],
+                "veredito_juiz": row["veredito_juiz"],
+                "justificativa_juiz": row["justificativa_juiz"],
+                "veredito_manual": manuais.get(
+                    (str(row["sistema"]), str(row["pergunta_id"])), ""
+                ),
+            }
+            for row in linhas
+        ],
+        columns=list(COLUNAS_VERIFICACAO_MANUAL),
+    ).to_csv(csv_man, index=False)
+
+    return pd.DataFrame(linhas, columns=list(COLUNAS_RESULTADOS))
+
+
 async def executar_benchmark_completo_cli(
     *,
     perguntas_path: str | Path = PERGUNTAS_PATH,
@@ -590,6 +785,8 @@ async def executar_benchmark_completo_cli(
     sistemas_filtro: list[str] | None = None,
     data_path: str | Path | None = None,
     resume: bool = False,
+    etapa: str = "all",
+    timeout_pergunta_s: float = 180.0,
 ):
     """Inicializa LangGraph + CrewAI com o servidor MCP unificado e executa o benchmark."""
     from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -649,6 +846,8 @@ async def executar_benchmark_completo_cli(
             output_dir=output_dir,
             modelo_local=modelo_local,
             resume=resume,
+            etapa=etapa,
+            timeout_pergunta_s=timeout_pergunta_s,
         )
     finally:
         if mcp_crew is not None:
@@ -660,7 +859,7 @@ async def executar_benchmark_completo_cli(
 
 def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(
-        description="Executa o benchmark multiagente BUWeb com Juiz LLM (Groq openai/gpt-oss-120b ou HF) + MCP."
+        description="Executa o benchmark multiagente BUWeb com Juiz LLM (Groq, Gemini ou HF) + MCP."
     )
     parser.add_argument(
         "--perguntas",
@@ -680,13 +879,13 @@ def main(argv: list[str] | None = None):
     parser.add_argument(
         "--judge-provider",
         default=None,
-        choices=["groq", "huggingface"],
+        choices=["groq", "gemini", "huggingface"],
         help="Provedor do juiz (padrão: JUDGE_PROVIDER ou groq)",
     )
     parser.add_argument(
         "--judge-model",
         default=None,
-        help="Modelo do juiz (padrão Groq: openai/gpt-oss-120b; HF: Qwen/Qwen2.5-72B-Instruct)",
+        help="Modelo do juiz (padrão Groq: openai/gpt-oss-120b; Gemini: gemini-2.5-flash; HF: Qwen/Qwen2.5-72B-Instruct)",
     )
     parser.add_argument(
         "--delay-judge",
@@ -705,7 +904,43 @@ def main(argv: list[str] | None = None):
         action="store_true",
         help="Retoma de results/resultados_execucoes.csv pulando pares (sistema, pergunta_id) já salvos",
     )
+    parser.add_argument(
+        "--etapa",
+        default="all",
+        choices=["run", "judge", "all"],
+        help=(
+            "run: executa os agentes, checagem automática e trilhas (sem Groq); "
+            "judge: aplica o juiz às respostas já salvas; all: as duas juntas"
+        ),
+    )
+    parser.add_argument(
+        "--timeout-pergunta",
+        type=float,
+        default=180.0,
+        help="Tempo máximo por pergunta, em segundos",
+    )
+    parser.add_argument(
+        "--concorrencia",
+        type=int,
+        default=1,
+        help="Número de perguntas julgadas em paralelo na etapa judge (padrão: 1)",
+    )
     args = parser.parse_args(argv)
+
+    if args.etapa == "judge":
+        df_res = asyncio.run(
+            julgar_resultados(
+                args.output_dir,
+                perguntas_path=args.perguntas,
+                judge_provider=args.judge_provider,
+                judge_model=args.judge_model,
+                judge_delay_s=args.delay_judge,
+                concorrencia=args.concorrencia,
+            )
+        )
+        print("\n=== RESUMO POR SISTEMA ===")
+        print(resumo_metricas_por_sistema(df_res).to_string(index=False))
+        return
 
     df_res, _df_manual, arquivos = asyncio.run(
         executar_benchmark_completo_cli(
@@ -717,10 +952,20 @@ def main(argv: list[str] | None = None):
             judge_delay_s=args.delay_judge,
             sistemas_filtro=args.sistemas,
             resume=args.resume,
+            etapa=args.etapa,
+            timeout_pergunta_s=args.timeout_pergunta,
         )
     )
-    print("\n=== RESUMO POR SISTEMA ===")
-    print(resumo_metricas_por_sistema(df_res).to_string(index=False))
+    if args.etapa == "run":
+        print("\n=== ACERTO PELA CHECAGEM AUTOMÁTICA (juiz pendente) ===")
+        print(
+            df_res.groupby("sistema", sort=False)["veredito_auto"]
+            .agg(acertos="sum", perguntas="count")
+            .to_string()
+        )
+    else:
+        print("\n=== RESUMO POR SISTEMA ===")
+        print(resumo_metricas_por_sistema(df_res).to_string(index=False))
     print("\nArquivos gerados:")
     for chave, caminho in arquivos.items():
         print(f"  - {chave}: {caminho}")

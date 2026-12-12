@@ -1,0 +1,59 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q30",
+ "pergunta": "Quais são as 3 seções de Natal com mais abstenções em número absoluto?",
+ "resposta": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 3, Seção 312** - 114 abstenciones.\n2. **Zona 3, Seção 379** - 114 abstenciones.\n3. **Zona 4, Seção 443** - 127 abstenciones.",
+ "trilha": [
+  {
+   "t": 2.857,
+   "dur": 2.857,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "ordem": "desc",
+      "top_n": 3,
+      "municipio": "Natal",
+      "ordenar_por": "abstencoes"
+     }
+    }
+   ],
+   "tokens_in": 1633,
+   "tokens_out": 48
+  },
+  {
+   "t": 3.999,
+   "dur": 1.142,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordem": "desc",
+    "top_n": 3,
+    "municipio": "Natal",
+    "ordenar_por": "abstencoes"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":1477,\\\"resumo\\\":\\\"1477 seções atendem ao filtro. Abaixo, as 3 primeiras ordenadas por abstencoes (desc).\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":null,\\\"zona\\\":null,\\\"municipio\\\":\\\"Natal\\\",\\\"cargo\\\":null,\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"abstencoes\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":443,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":614,\\\"ABSTENCOES\\\":127},{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":312,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":680,\\\"ABSTENCOES\\\":114},{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":379,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":594,\\\"ABSTENCOES\\\":114}]}\", \"id\": \"lc_5d116eb5-b24b-44d5-89f4-057fff065c23\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 10.31,
+   "dur": 6.311,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 3, Seção 312** - 114 abstenciones.\n2. **Zona 3, Seção 379** - 114 abstenciones.\n3. **Zona 4, Seção 443** - 127 abstenciones.",
+   "pedidos": null,
+   "tokens_in": 1909,
+   "tokens_out": 91
+  }
+ ]
+}

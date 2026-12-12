@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q04",
+ "pergunta": "Qual o município da seção 41 da zona 22?",
+ "resposta": "A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.",
+ "trilha": [
+  {
+   "t": 1.884,
+   "dur": 1.884,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "secao": "41",
+      "zona": "22"
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 31
+  },
+  {
+   "t": 3.245,
+   "dur": 1.36,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": "41",
+    "zona": "22"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":22,\\\"secao\\\":41,\\\"municipio\\\":\\\"CARNAÚBA DOS DANTAS\\\",\\\"aptos\\\":376,\\\"comparecimento\\\":340,\\\"abstencoes\\\":36,\\\"sem_biometria\\\":31,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":13},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":291},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":36},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":8},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":316},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":16}]}\", \"id\": \"lc_d465b3ac-a553-4665-834a-4c74f902f862\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.315,
+   "dur": 3.07,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 41 da zona 22 está localizada no município de **Carnaúba dos Dantás**.",
+   "pedidos": null,
+   "tokens_in": 1911,
+   "tokens_out": 29
+  }
+ ]
+}

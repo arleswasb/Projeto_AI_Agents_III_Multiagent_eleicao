@@ -23,10 +23,10 @@ PERGUNTAS_JSON = ROOT / "data" / "perguntas.json"
 
 def test_perguntas_json_schema_and_coverage():
     perguntas = evaluate.carregar_perguntas(PERGUNTAS_JSON)
-    assert len(perguntas) == 20
+    assert len(perguntas) == 32
 
     ids = [p["id"] for p in perguntas]
-    assert ids == [f"Q{i:02d}" for i in range(1, 21)]
+    assert ids == [f"Q{i:02d}" for i in range(1, 33)]
 
     obrigatorios = {
         "id",
@@ -36,6 +36,7 @@ def test_perguntas_json_schema_and_coverage():
         "esperado",
         "checar",
         "proibido",
+        "conjunto",
     }
     categorias = set()
     ferramentas = set()
@@ -61,9 +62,41 @@ def test_perguntas_json_schema_and_coverage():
         "total_por_tipo",
         "total_sem_biometria",
         "soma_secoes",
+        "resultado_candidatos",
+        "ranking_municipios",
+        "voto_cruzado",
+        "secoes_atipicas",
         None,
     ):
         assert ferramenta in ferramentas, f"Ferramenta não coberta: {ferramenta}"
+
+    assert [p["conjunto"] for p in perguntas[:20]] == ["nucleo"] * 20
+    assert [p["conjunto"] for p in perguntas[20:]] == ["novas"] * 12
+
+
+def test_checar_automatico_aceita_os_gabaritos():
+    """O texto de `esperado` de cada pergunta tem de passar na própria checagem."""
+    for p in evaluate.carregar_perguntas(PERGUNTAS_JSON):
+        assert evaluate.checar_automatico(p, p["esperado"]), p["id"]
+
+
+def test_checar_automatico_regras():
+    resposta_item = {
+        "tipo": "resposta",
+        "checar": ["1.073.024", "cadu"],
+        "proibido": ["allyson venceu"],
+    }
+    assert evaluate.checar_automatico(resposta_item, "Cadu de Lula teve 1073024 votos.")
+    assert evaluate.checar_automatico(resposta_item, "CADU: 1.073.024")
+    assert not evaluate.checar_automatico(resposta_item, "Cadu teve muitos votos.")
+    assert not evaluate.checar_automatico(
+        resposta_item, "Allyson venceu; Cadu teve 1.073.024."
+    )
+
+    recusa_item = {"tipo": "recusa", "checar": ["não consta", "não há"], "proibido": []}
+    assert evaluate.checar_automatico(recusa_item, "Esse nome não consta no arquivo.")
+    assert not evaluate.checar_automatico(recusa_item, "Ele teve 10 votos.")
+    assert not evaluate.checar_automatico(resposta_item, "")
 
 
 # ── 2. Cálculo automático de trajetória (trajetoria_ok) ───────────────────────
@@ -269,6 +302,38 @@ def test_judge_groq_default_and_hf_provider(monkeypatch):
         _ = j_hf.client
 
 
+def test_judge_gemini_provider(monkeypatch):
+    for var in (
+        "JUDGE_PROVIDER",
+        "JUDGE_MODEL",
+        "GEMINI_JUDGE_MODEL",
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+    ):
+        monkeypatch.delenv(var, raising=False)
+
+    assert judge.get_judge_provider("gemini") == "gemini"
+    assert judge.get_judge_provider("google") == "gemini"
+    assert judge.get_judge_model(provider="gemini") == "gemini-2.5-flash"
+
+    monkeypatch.setenv("GEMINI_JUDGE_MODEL", judge.GEMINI_JUDGE_FALLBACK_MODEL)
+    assert judge.get_judge_model(provider="gemini") == "gemini-2.5-pro"
+
+    j_gem = judge.MCPJudge(provider="gemini")
+    assert j_gem.provider == "gemini"
+    with pytest.raises(EnvironmentError, match="GEMINI_API_KEY"):
+        _ = j_gem.client
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIza_test_key")
+    client_gem = judge.MCPJudge(provider="gemini").client
+    assert "generativelanguage.googleapis.com/v1beta/openai" in str(client_gem.base_url)
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GOOGLE_API_KEY", "AIza_google_key")
+    client_google = judge.MCPJudge(provider="google").client
+    assert "generativelanguage.googleapis.com/v1beta/openai" in str(client_google.base_url)
+
+
 def test_judge_recovers_from_groq_tool_use_failed():
     req = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
     resp = httpx.Response(400, request=req)
@@ -320,6 +385,56 @@ def test_judge_recovers_from_groq_tool_use_failed():
     assert res["consultas_juiz_mcp"] == [
         {"ferramenta": "secao_details", "argumentos": {"zona": 3, "secao": 505}}
     ]
+
+
+def test_judge_recovers_when_model_calls_tool_on_final_round():
+    req = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
+    resp = httpx.Response(400, request=req)
+    bad_req = BadRequestError(
+        "Tool choice is none, but model called a tool",
+        response=resp,
+        body={
+            "error": {
+                "message": "Tool choice is none, but model called a tool",
+                "type": "invalid_request_error",
+                "code": "tool_use_failed",
+                "failed_generation": '{"name": "secao_details", "arguments": {"secao": 504, "zona": 3}}',
+            }
+        },
+    )
+    fake_client = FakeHFClient(
+        [
+            _make_completion(
+                content="",
+                tool_calls=[
+                    _make_tool_call("tc_1", "secao_details", {"zona": 3, "secao": 505})
+                ],
+            ),
+            bad_req,
+            _make_completion(
+                content='{"veredito_juiz": true, "justificativa_juiz": "Conferido após limite de rodadas."}'
+            ),
+        ]
+    )
+
+    async def run():
+        async with judge.MCPJudge(
+            client=fake_client,
+            max_tool_rounds=1,
+            tools_schema=[
+                {
+                    "type": "function",
+                    "function": {"name": "secao_details", "parameters": {"type": "object"}},
+                }
+            ],
+            tool_executor=lambda n, a: {"zona": 3, "secao": 505, "aptos": 460},
+        ) as j:
+            return await j.avaliar("Pergunta", "Resposta correta")
+
+    res = asyncio.run(run())
+    assert res["veredito_juiz"] is True
+    assert "limite" in res["justificativa_juiz"]
+    assert fake_client.completions.calls == 3
 
 
 # ── 4. Pipeline completo: ambiente.json, CSVs e verificação manual ────────────
@@ -527,3 +642,210 @@ def test_calcular_concordancia_juiz():
     assert conc["falsos_positivos_juiz"] == 1
     assert conc["falsos_negativos_juiz"] == 0
     assert conc["kappa_cohen"] is not None
+
+
+def _sistema_falso() -> dict:
+    async def runner(question: str) -> dict:
+        if "biometria" in question.lower():
+            resp, usadas = "180.838 eleitores sem biometria válida.", ["total_sem_biometria"]
+        else:
+            resp, usadas = "Seção 505, NATAL: 460 aptos, 432 comparecimento.", ["secao_details"]
+        return {
+            "resposta": resp,
+            "ferramentas_chamadas": usadas,
+            "chamadas_modelo": 2,
+            "chamadas_ferramentas": 1,
+            "latencia_s": 1.0,
+            "tokens_entrada": 100,
+            "tokens_saida": 20,
+            "tokens_total": 120,
+            "cpu_percent_max": 10.0,
+            "ram_mb_max": 100.0,
+            "gpu_mem_mb_max": None,
+            "trilha": [{"t": 0.5, "dur": 0.5, "tipo": "modelo", "agente": "assistente",
+                        "nome": "", "entrada": None, "saida": resp, "pedidos": None,
+                        "tokens_in": 100, "tokens_out": 20}],
+        }
+
+    return {
+        "langgraph_unico": SistemaAgente(
+            sistema="langgraph_unico",
+            framework="LangGraph",
+            arquitetura="agente único",
+            runner=runner,
+        )
+    }
+
+
+def _amostra_duas() -> list[dict]:
+    perguntas = evaluate.carregar_perguntas(PERGUNTAS_JSON)
+    return [p for p in perguntas if p["id"] in {"Q01", "Q14"}]
+
+
+def test_etapa_run_nao_usa_juiz_e_grava_trilhas(tmp_path: Path):
+    df_res, _df_manual, arquivos = asyncio.run(
+        evaluate.executar_benchmark(
+            _sistema_falso(),
+            perguntas=_amostra_duas(),
+            etapa="run",
+            output_dir=tmp_path,
+            salvar_copia_timestamp=False,
+            verbose=False,
+        )
+    )
+
+    csv_res = pd.read_csv(arquivos["resultados"])
+    assert list(csv_res.columns) == list(evaluate.COLUNAS_RESULTADOS)
+    assert csv_res["veredito_juiz"].isna().all()
+    auto = dict(zip(csv_res["pergunta_id"], csv_res["veredito_auto"]))
+    assert auto == {"Q01": False, "Q14": True}  # Q01 omite abstenções e biometria
+
+    trilha_path = tmp_path / "trilhas" / "langgraph_unico" / "Q14.json"
+    salvo = json.loads(trilha_path.read_text(encoding="utf-8"))
+    assert set(salvo) == {"sistema", "pergunta_id", "pergunta", "resposta", "trilha"}
+    assert salvo["trilha"][0]["tipo"] == "modelo"
+
+
+def test_etapa_judge_preenche_e_nao_rejulga(tmp_path: Path):
+    asyncio.run(
+        evaluate.executar_benchmark(
+            _sistema_falso(),
+            perguntas=_amostra_duas(),
+            etapa="run",
+            output_dir=tmp_path,
+            salvar_copia_timestamp=False,
+            verbose=False,
+        )
+    )
+    fake_client = FakeHFClient(
+        [_make_completion(content='{"veredito_juiz": true, "justificativa_juiz": "Ok."}')]
+    )
+
+    async def julgar():
+        async with judge.MCPJudge(
+            client=fake_client, tools_schema=[], tool_executor=lambda n, a: {}
+        ) as j:
+            primeira = await evaluate.julgar_resultados(
+                tmp_path, perguntas=_amostra_duas(), judge=j, verbose=False
+            )
+            chamadas = fake_client.completions.calls
+            await evaluate.julgar_resultados(
+                tmp_path, perguntas=_amostra_duas(), judge=j, verbose=False
+            )
+            return primeira, chamadas, fake_client.completions.calls
+
+    df, chamadas_1, chamadas_2 = asyncio.run(julgar())
+
+    assert df["veredito_juiz"].tolist() == [True, True]
+    assert chamadas_1 == 2 and chamadas_2 == 2  # a segunda passada não chama o juiz
+
+    csv_res = pd.read_csv(tmp_path / "resultados_execucoes.csv")
+    assert csv_res["veredito_juiz"].all()
+    assert (csv_res["justificativa_juiz"] == "Ok.").all()
+    csv_man = pd.read_csv(tmp_path / "verificacao_manual.csv", keep_default_na=False)
+    assert len(csv_man) == 2 and (csv_man["veredito_manual"] == "").all()
+
+
+def _rodar_etapa_run(tmp_path: Path, sistemas: dict | None = None, **kw):
+    return asyncio.run(
+        evaluate.executar_benchmark(
+            sistemas if sistemas is not None else _sistema_falso(),
+            perguntas=_amostra_duas(),
+            etapa="run",
+            output_dir=tmp_path,
+            salvar_copia_timestamp=False,
+            verbose=False,
+            **kw,
+        )
+    )
+
+
+def _julgar_com_falso(tmp_path: Path) -> pd.DataFrame:
+    fake_client = FakeHFClient(
+        [_make_completion(content='{"veredito_juiz": true, "justificativa_juiz": "Ok."}')]
+    )
+
+    async def julgar():
+        async with judge.MCPJudge(
+            client=fake_client, tools_schema=[], tool_executor=lambda n, a: {}
+        ) as j:
+            return await evaluate.julgar_resultados(
+                tmp_path, perguntas=_amostra_duas(), judge=j, verbose=False
+            )
+
+    return asyncio.run(julgar())
+
+
+def test_etapa_judge_resumo_funciona(tmp_path: Path):
+    _rodar_etapa_run(tmp_path)
+    df = _julgar_com_falso(tmp_path)
+
+    resumo = evaluate.resumo_metricas_por_sistema(df)
+
+    assert len(resumo) == 1
+    assert resumo["taxa_acerto_juiz"].iloc[0] == 1.0
+    assert isinstance(float(resumo["taxa_trajetoria_ok"].iloc[0]), float)
+
+
+def test_resume_apos_run_nao_reexecuta(tmp_path: Path):
+    _rodar_etapa_run(tmp_path)
+    antes = pd.read_csv(tmp_path / "resultados_execucoes.csv", keep_default_na=False)
+
+    chamadas: list[str] = []
+    sistema = _sistema_falso()
+    original = sistema["langgraph_unico"].runner
+
+    async def runner_contador(question: str) -> dict:
+        chamadas.append(question)
+        return await original(question)
+
+    sistema["langgraph_unico"].runner = runner_contador
+    _rodar_etapa_run(tmp_path, sistema, resume=True)
+
+    assert chamadas == []
+    depois = pd.read_csv(tmp_path / "resultados_execucoes.csv", keep_default_na=False)
+    assert len(depois) == 2
+    assert (depois["veredito_juiz"] == "").all()
+    assert depois["veredito_auto"].tolist() == antes["veredito_auto"].tolist()
+
+
+def test_julgar_preserva_veredito_manual(tmp_path: Path):
+    _rodar_etapa_run(tmp_path)
+    csv_man = tmp_path / "verificacao_manual.csv"
+    man = pd.read_csv(csv_man, keep_default_na=False)
+    man.loc[0, "veredito_manual"] = "True"
+    man.to_csv(csv_man, index=False)
+
+    _julgar_com_falso(tmp_path)
+
+    depois = pd.read_csv(csv_man, keep_default_na=False)
+    assert depois.loc[0, "veredito_manual"] == "True"
+    assert depois.loc[1, "veredito_manual"] == ""
+
+
+def test_julgar_em_paralelo_preserva_ordem_e_salva(tmp_path: Path):
+    _rodar_etapa_run(tmp_path)
+    fake_client = FakeHFClient(
+        [
+            _make_completion(
+                content='{"veredito_juiz": true, "justificativa_juiz": "ok paralelo"}'
+            )
+        ]
+    )
+
+    async def julgar():
+        async with judge.MCPJudge(
+            client=fake_client, tools_schema=[], tool_executor=lambda n, a: {}
+        ) as j:
+            return await evaluate.julgar_resultados(
+                tmp_path,
+                perguntas=_amostra_duas(),
+                judge=j,
+                verbose=False,
+                concorrencia=2,
+            )
+
+    df = asyncio.run(julgar())
+    assert df["pergunta_id"].tolist() == [p["id"] for p in _amostra_duas()]
+    assert df["veredito_juiz"].tolist() == [True, True]
+    assert fake_client.completions.calls == 2

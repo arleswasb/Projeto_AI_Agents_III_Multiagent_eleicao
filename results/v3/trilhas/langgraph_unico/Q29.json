@@ -1,0 +1,55 @@
+{
+ "sistema": "langgraph_unico",
+ "pergunta_id": "Q29",
+ "pergunta": "Qual foi a última seção do estado a encerrar a votação?",
+ "resposta": "A última seção do estado a encerrar a votação foi a **seção 115 da zona 9**, localizada no município de **Tibau do Sul**, com encerramento às **19h02min do dia 25 de outubro de 2026**.",
+ "trilha": [
+  {
+   "t": 2.322,
+   "dur": 2.322,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secoes_atipicas",
+     "args": {
+      "criterio": "encerramento_tardio",
+      "top_n": 1
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 37
+  },
+  {
+   "t": 3.464,
+   "dur": 1.142,
+   "tipo": "ferramenta",
+   "agente": "assistente",
+   "nome": "secoes_atipicas",
+   "entrada": {
+    "criterio": "encerramento_tardio",
+    "top_n": 1
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"criterio\\\":\\\"encerramento_tardio\\\",\\\"total_secoes\\\":8115,\\\"secoes\\\":[{\\\"zona\\\":9,\\\"secao\\\":115,\\\"municipio\\\":\\\"TIBAU DO SUL\\\",\\\"encerramento\\\":\\\"2026-10-25 19:02:01\\\"}]}\", \"id\": \"lc_eb1231ac-056e-4f93-ab4f-188ddede70de\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 7.772,
+   "dur": 4.309,
+   "tipo": "modelo",
+   "agente": "assistente",
+   "nome": "",
+   "entrada": null,
+   "saida": "A última seção do estado a encerrar a votação foi a **seção 115 da zona 9**, localizada no município de **Tibau do Sul**, com encerramento às **19h02min do dia 25 de outubro de 2026**.",
+   "pedidos": null,
+   "tokens_in": 1745,
+   "tokens_out": 68
+  }
+ ]
+}
