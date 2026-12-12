@@ -17,7 +17,7 @@ def resolve_path(path_value: str | None) -> Path:
 
 # ── LLM ──────────────────────────────────────────────────────────────────────
 OLLAMA_URL  = os.getenv("OLLAMA_URL", "http://localhost:11434")
-MODEL       = os.getenv("BU_MODEL",   "qwen2.5:7b")
+MODEL       = os.getenv("BU_MODEL",   "qwen3:8b")
 
 # ── Dados ─────────────────────────────────────────────────────────────────────
 DATA_PATH   = resolve_path(os.getenv("BU_DATA_PATH"))

@@ -149,15 +149,43 @@ pj_eleicao_multiagente/
 - o CSV em `data/` (já incluído no repositório) ou um caminho definido por
   `BU_DATA_PATH`.
 
-Clone o repositório e crie um ambiente virtual:
+Clone o repositório:
 
 ```bash
 git clone https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao.git
 cd Projeto_AI_Agents_III_Multiagent_eleicao
+```
 
+### Windows — PowerShell
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+& ".\.venv\Scripts\Activate.ps1"
+
+python -m pip install --upgrade pip
 python -m pip install -r requirement.txt
+python -m pip install -e .
+```
+
+Se o arquivo `Activate.ps1` estiver bloqueado, o comando anterior permite a
+ativação somente neste processo do PowerShell. Outra opção, sem ativar o
+ambiente, é executar diretamente:
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m pytest -q
+& ".\.venv\Scripts\eleicao-ma.exe" --help
+```
+
+### Linux — Bash
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install -r requirement.txt
+python -m pip install -e .
 ```
 
 Instale as dependências do servidor MCP isoladamente; não as misture com as do
@@ -169,13 +197,60 @@ python -m pip install --target servidor_libs -r requirements-servidor.txt
 
 O notebook também prepara essas dependências quando executado, se necessário.
 Para executar o experimento validado no Colab, o notebook configura o modelo
-`qwen3:8b`. Inicie o Ollama e baixe esse modelo:
+`qwen3:8b`.
+
+### Ollama no Windows
+
+Instale pelo WinGet:
+
+```powershell
+winget install Ollama.Ollama
+```
+
+Feche e abra um novo terminal, confirme a instalação e inicie o servidor:
+
+```powershell
+ollama serve
+```
+
+Se o comando continuar não sendo encontrado, atualize o `PATH` nesta sessão
+ou use o executável diretamente:
+
+```powershell
+$env:PATH = "$env:LOCALAPPDATA\Programs\Ollama;$env:PATH"
+ollama --version
+
+# Alternativa sem atualizar o PATH:
+& "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" serve
+```
+
+Em outro terminal, baixe o modelo. Com o `PATH` atualizado:
+
+```powershell
+ollama pull qwen3:8b
+```
+
+Sem atualizar o `PATH`:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" pull qwen3:8b
+```
+
+### Ollama no Linux
+
+Instale pelo script oficial:
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Inicie o servidor:
 
 ```bash
 ollama serve
 ```
 
-Em outro terminal:
+Em outro terminal, baixe o modelo:
 
 ```bash
 ollama pull qwen3:8b
@@ -199,6 +274,58 @@ O notebook organiza o experimento em etapas:
 4. repete o benchmark em CrewAI;
 5. compara as respostas com um gabarito calculado sobre o CSV e com um juiz LLM;
 6. consolida acertos, chamadas ao modelo e tempo de execução.
+
+## 📓 Executar pela versão Python
+
+A CLI aceita os dois frameworks e as três arquiteturas. Antes de executar,
+instale as dependências, inicie o Ollama e mantenha o CSV em `data/`.
+
+```bash
+ollama serve
+ollama pull qwen3:8b
+```
+
+### Exemplos no Windows — PowerShell
+
+Com o ambiente virtual ativado:
+
+```powershell
+eleicao-ma --framework langgraph --architecture unico --pergunta "Me dá os detalhes da seção 505 da zona 3."
+eleicao-ma --framework langgraph --architecture gerador_verificador --pergunta "Quantos votos nulos existem nas seções 505 e 504 da zona 3?"
+eleicao-ma --framework crewai --architecture supervisor --pergunta "Qual seção da zona 3 tem mais votos nulos?"
+```
+
+Sem ativar o ambiente virtual:
+
+```powershell
+& ".\.venv\Scripts\eleicao-ma.exe" --framework langgraph --architecture unico --pergunta "Me dá os detalhes da seção 505 da zona 3."
+```
+
+### Exemplos no Linux — Bash
+
+Com o ambiente virtual ativado:
+
+```bash
+eleicao-ma --framework langgraph --architecture unico --pergunta "Me dá os detalhes da seção 505 da zona 3."
+eleicao-ma --framework langgraph --architecture gerador_verificador --pergunta "Quantos votos nulos existem nas seções 505 e 504 da zona 3?"
+eleicao-ma --framework crewai --architecture supervisor --pergunta "Qual seção da zona 3 tem mais votos nulos?"
+```
+
+Sem ativar o ambiente virtual:
+
+```bash
+.venv/bin/eleicao-ma --framework langgraph --architecture unico --pergunta "Me dá os detalhes da seção 505 da zona 3."
+```
+
+As opções disponíveis são:
+
+- Framework: `langgraph` ou `crewai`;
+- Arquitetura: `unico`, `gerador_verificador` ou `supervisor`;
+- `--pergunta`: texto enviado ao sistema de agentes.
+
+No LangGraph, as ferramentas são fornecidas pelo servidor MCP. No CrewAI, a
+mesma base de dados é consultada pelas funções pandas encapsuladas como
+ferramentas CrewAI.
 
 ---
 
@@ -286,3 +413,48 @@ CSV BUWeb.
 O arquivo do projeto é baseado nos Boletins de Urna disponibilizados pelo TSE.
 Consulte o [Portal de Dados Abertos do TSE](https://dadosabertos.tse.jus.br/)
 para informações sobre os dados eleitorais e suas atualizações.
+
+---
+
+## ⚠️ Solução de problemas
+
+### Servidor MCP
+
+Se aparecer `McpError: Connection closed`, verifique primeiro se o servidor
+FastMCP isolado foi instalado:
+
+```powershell
+python -m pip install --target servidor_libs -r requirements-servidor.txt
+& ".\.venv\Scripts\python.exe" -c "import sys; sys.path.insert(0, 'servidor_libs'); import fastmcp; print(fastmcp.__version__)"
+```
+
+Confirme também que o Ollama está ativo:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:11434/api/tags
+```
+
+Depois execute novamente:
+
+```powershell
+eleicao-ma --framework langgraph --architecture unico --pergunta "Me dá os detalhes da seção 505 da zona 3."
+```
+
+### CrewAI: prompt de compartilhamento de traces
+
+Se o CrewAI pedir `Share this execution trace with CrewAI?`, esta versão já
+desativa `tracing` e `share_crew` ao construir todas as crews. Isso evita
+prompts interativos e garante execução não interativa em servidores e terminal.
+
+Um teste local já validado com o Agente Único foi concluído em cerca de
+97 segundos com `qwen3:8b`:
+
+```powershell
+eleicao-ma --framework crewai --architecture unico --pergunta "Me dá os detalhes da seção 505 da zona 3."
+```
+
+Se o teste anterior tiver sido iniciado por uma versão sem essa correção,
+reinicie o terminal ou execute a instalação novamente em modo editável:
+
+```powershell
+python -m pip install -e .

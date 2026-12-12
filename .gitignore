@@ -11,3 +11,4 @@ ollama.log
 resultados.csv
 *.log
 lesson12.ipynb
+*.egg-info/

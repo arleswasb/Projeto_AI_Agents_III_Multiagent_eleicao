@@ -59,3 +59,41 @@ def test_tipo_invalido(csv_path):
     from eleicao_ma.tools import total_por_tipo
     r = total_por_tipo(tipo_voto="Invalido")
     assert "error" in r
+
+
+def test_crewai_tools_available():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+    from eleicao_ma.crewai_agents import crewai_available, build_crewai_tools
+
+    assert crewai_available()
+    tools = build_crewai_tools()
+    assert set(tools) == {
+        "search_secoes",
+        "secao_details",
+        "compare_secoes",
+        "total_por_tipo",
+        "total_sem_biometria",
+    }
+
+
+def test_runner_architecture_factories():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+    from eleicao_ma.runner import main
+    assert callable(main)
+
+
+def test_benchmark_has_20_questions():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from eleicao_ma.benchmark import PERGUNTAS, checagem
+
+    assert len(PERGUNTAS) == 20
+    resposta = "A seção 505 da zona 3 existe e tem 432 comparecimento, 460 aptos, 28 abstenções e 39 sem biometria."
+    assert checagem(PERGUNTAS[0], resposta) == []

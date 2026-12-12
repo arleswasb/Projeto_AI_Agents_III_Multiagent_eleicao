@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eleicao-multiagente"
+version = "0.1.0"
+description = "Analise de BUWeb com LangGraph e CrewAI"
+requires-python = ">=3.10"
+
+[project.scripts]
+eleicao-ma = "eleicao_ma.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
