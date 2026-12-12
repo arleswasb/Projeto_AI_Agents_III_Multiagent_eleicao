@@ -23,8 +23,8 @@ A pasta [`site/`](./site/) leva o projeto um passo adiante: uma página estátic
 que mostra os dados da eleição e deixa ver, passo a passo, como cada sistema de
 agentes chegou (ou não) à resposta.
 
-**Endereço previsto:** <https://arleswasb.github.io/Projeto_AI_Agents_III_Multiagent_eleicao/>
-(fica no ar depois que o Pages for ativado; veja [Publicação](#publicação-no-github-pages)).
+**Página no ar:** <https://arleswasb.github.io/Projeto_AI_Agents_III_Multiagent_eleicao/>
+(publicada via GitHub Actions; veja [Publicação](#publicação-no-github-pages)).
 
 | | |
 |---|---|
@@ -72,11 +72,11 @@ PYTHONPATH=src python scripts/build_site_data.py --results results/v3
 ### Estado da rodada `results/v3`
 
 A página mostra hoje um **ensaio parcial**: 64 execuções (32 perguntas × 2
-sistemas, `langgraph_unico` e `crewai_unico`), com acerto medido só pela checagem
-automática: 26/32 em cada um. Os quatro sistemas multiagente aparecem como
-"execução pendente", e o juiz LLM ainda não foi aplicado. Um teste de fumaça
-confirmou que os quatro rodam e gravam trilhas; a rodada completa leva cerca de
-duas horas numa máquina sem GPU dedicada.
+sistemas, `langgraph_unico` e `crewai_unico`), já avaliadas tanto pela checagem
+automática (26/32 em cada um) quanto pelo juiz LLM (`langgraph_unico`: 25/32;
+`crewai_unico`: 26/32). Os quatro sistemas multiagente ainda aparecem como
+"execução pendente". Um teste de fumaça confirmou que os quatro rodam e gravam
+trilhas; a rodada completa leva cerca de duas horas numa máquina sem GPU dedicada.
 
 Para completar a rodada (retoma de onde parou) e atualizar a página:
 
@@ -282,8 +282,8 @@ BUWeb/
 
 ### Arquivos principais
 
-- <a href="https://github.com/DPDck972/BUWeb/blob/main/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb"><img src="https://img.shields.io/badge/-Notebook-191A1B?style=flat-square&logo=jupyter" height="20" alt="Notebook" /></a>
-  <a href="https://colab.research.google.com/github/DPDck972/BUWeb/blob/main/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" height="20" alt="Open in Colab" /></a>
+- <a href="https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao/blob/main/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb"><img src="https://img.shields.io/badge/-Notebook-191A1B?style=flat-square&logo=jupyter" height="20" alt="Notebook" /></a>
+  <a href="https://colab.research.google.com/github/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao/blob/main/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" height="20" alt="Open in Colab" /></a>
   [**`notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb`**](./notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb):
   notebook de preparação, experimentos, comparação das arquiteturas e avaliação.
 - [**`data/bweb_2t_RN_261020260742.csv`**](./data/bweb_2t_RN_261020260742.csv):
@@ -311,6 +311,9 @@ Clone o repositório:
 ```bash
 git clone https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao.git
 cd Projeto_AI_Agents_III_Multiagent_eleicao
+```
+
+### Windows — PowerShell
 
 ```powershell
 python -m venv .venv
@@ -664,7 +667,7 @@ argumentos, sequência ou resposta corretos.
 ## 🎥 Vídeo de apresentação
 
 - **Link do vídeo (15–20 min):** [Vídeo da apresentação do projeto](https://drive.google.com/file/d/14WmkWfWxnFDi1Gu0VUr1Zq6aHazY8FdZ/view?usp=sharing)
-- **Slides da apresentação:** [Abrir apresentação em PDF](./Apresentac%CC%A7a%CC%83o.pdf).
+- **Slides da apresentação:** [Abrir apresentação em PDF](./Apresenta%C3%A7%C3%A3o.pdf).
 
 > O PDF anexado apresenta os resultados da execução anterior (`312eec3`), incluindo
 > concordância de 90%. Os resultados do PR #3 resumidos acima têm concordância de
@@ -742,3 +745,4 @@ reinicie o terminal ou execute a instalação novamente em modo editável:
 
 ```powershell
 python -m pip install -e .
+```
