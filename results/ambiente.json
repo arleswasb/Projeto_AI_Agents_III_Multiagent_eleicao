@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-11-29T16:33:34.567947+00:00",
+  "sistema_operacional": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
+  "cpu": {
+    "modelo": "AMD Ryzen 7 9700X 8-Core Processor",
+    "nucleos_fisicos": 8,
+    "nucleos_logicos": 16
+  },
+  "ram_total_gb": 30.94,
+  "gpu": "NVIDIA GeForce RTX 5060, 8151 MiB",
+  "modelo_local": "qwen3:8b",
+  "quantizacao_modelo_local": "Q4_K_M",
+  "provedor_juiz": "groq",
+  "modelo_juiz": "openai/gpt-oss-120b (LangGraph 60/60); fallback TPD Groq: qwen/qwen3.8-27b (CrewAI 37/60) e openai/gpt-oss-20b (CrewAI 23/60)",
+  "versoes": {
+    "python": "3.12.3",
+    "langgraph": "1.2.20",
+    "crewai": "1.15.45",
+    "mcp": "1.30.0",
+    "fastmcp": "4.1.4",
+    "pandas": "3.1.1"
+  },
+  "modelos_juiz_detalhado": {
+    "langgraph_unico": "openai/gpt-oss-120b",
+    "langgraph_gerador_verificador": "openai/gpt-oss-120b",
+    "langgraph_supervisor": "openai/gpt-oss-120b",
+    "crewai_unico": "qwen/qwen3.8-27b",
+    "crewai_gerador_verificador": "qwen/qwen3.8-27b (Q01-Q17) + openai/gpt-oss-20b (Q18-Q20)",
+    "crewai_supervisor": "openai/gpt-oss-20b"
+  }
+}
