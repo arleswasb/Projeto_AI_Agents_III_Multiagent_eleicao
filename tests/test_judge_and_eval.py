@@ -302,6 +302,38 @@ def test_judge_groq_default_and_hf_provider(monkeypatch):
         _ = j_hf.client
 
 
+def test_judge_gemini_provider(monkeypatch):
+    for var in (
+        "JUDGE_PROVIDER",
+        "JUDGE_MODEL",
+        "GEMINI_JUDGE_MODEL",
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+    ):
+        monkeypatch.delenv(var, raising=False)
+
+    assert judge.get_judge_provider("gemini") == "gemini"
+    assert judge.get_judge_provider("google") == "gemini"
+    assert judge.get_judge_model(provider="gemini") == "gemini-2.5-flash"
+
+    monkeypatch.setenv("GEMINI_JUDGE_MODEL", judge.GEMINI_JUDGE_FALLBACK_MODEL)
+    assert judge.get_judge_model(provider="gemini") == "gemini-2.5-pro"
+
+    j_gem = judge.MCPJudge(provider="gemini")
+    assert j_gem.provider == "gemini"
+    with pytest.raises(EnvironmentError, match="GEMINI_API_KEY"):
+        _ = j_gem.client
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIza_test_key")
+    client_gem = judge.MCPJudge(provider="gemini").client
+    assert "generativelanguage.googleapis.com/v1beta/openai" in str(client_gem.base_url)
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GOOGLE_API_KEY", "AIza_google_key")
+    client_google = judge.MCPJudge(provider="google").client
+    assert "generativelanguage.googleapis.com/v1beta/openai" in str(client_google.base_url)
+
+
 def test_judge_recovers_from_groq_tool_use_failed():
     req = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
     resp = httpx.Response(400, request=req)
@@ -353,6 +385,56 @@ def test_judge_recovers_from_groq_tool_use_failed():
     assert res["consultas_juiz_mcp"] == [
         {"ferramenta": "secao_details", "argumentos": {"zona": 3, "secao": 505}}
     ]
+
+
+def test_judge_recovers_when_model_calls_tool_on_final_round():
+    req = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
+    resp = httpx.Response(400, request=req)
+    bad_req = BadRequestError(
+        "Tool choice is none, but model called a tool",
+        response=resp,
+        body={
+            "error": {
+                "message": "Tool choice is none, but model called a tool",
+                "type": "invalid_request_error",
+                "code": "tool_use_failed",
+                "failed_generation": '{"name": "secao_details", "arguments": {"secao": 504, "zona": 3}}',
+            }
+        },
+    )
+    fake_client = FakeHFClient(
+        [
+            _make_completion(
+                content="",
+                tool_calls=[
+                    _make_tool_call("tc_1", "secao_details", {"zona": 3, "secao": 505})
+                ],
+            ),
+            bad_req,
+            _make_completion(
+                content='{"veredito_juiz": true, "justificativa_juiz": "Conferido após limite de rodadas."}'
+            ),
+        ]
+    )
+
+    async def run():
+        async with judge.MCPJudge(
+            client=fake_client,
+            max_tool_rounds=1,
+            tools_schema=[
+                {
+                    "type": "function",
+                    "function": {"name": "secao_details", "parameters": {"type": "object"}},
+                }
+            ],
+            tool_executor=lambda n, a: {"zona": 3, "secao": 505, "aptos": 460},
+        ) as j:
+            return await j.avaliar("Pergunta", "Resposta correta")
+
+    res = asyncio.run(run())
+    assert res["veredito_juiz"] is True
+    assert "limite" in res["justificativa_juiz"]
+    assert fake_client.completions.calls == 3
 
 
 # ── 4. Pipeline completo: ambiente.json, CSVs e verificação manual ────────────
@@ -739,3 +821,31 @@ def test_julgar_preserva_veredito_manual(tmp_path: Path):
     depois = pd.read_csv(csv_man, keep_default_na=False)
     assert depois.loc[0, "veredito_manual"] == "True"
     assert depois.loc[1, "veredito_manual"] == ""
+
+
+def test_julgar_em_paralelo_preserva_ordem_e_salva(tmp_path: Path):
+    _rodar_etapa_run(tmp_path)
+    fake_client = FakeHFClient(
+        [
+            _make_completion(
+                content='{"veredito_juiz": true, "justificativa_juiz": "ok paralelo"}'
+            )
+        ]
+    )
+
+    async def julgar():
+        async with judge.MCPJudge(
+            client=fake_client, tools_schema=[], tool_executor=lambda n, a: {}
+        ) as j:
+            return await evaluate.julgar_resultados(
+                tmp_path,
+                perguntas=_amostra_duas(),
+                judge=j,
+                verbose=False,
+                concorrencia=2,
+            )
+
+    df = asyncio.run(julgar())
+    assert df["pergunta_id"].tolist() == [p["id"] for p in _amostra_duas()]
+    assert df["veredito_juiz"].tolist() == [True, True]
+    assert fake_client.completions.calls == 2

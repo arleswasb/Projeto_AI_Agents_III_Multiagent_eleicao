@@ -660,6 +660,7 @@ async def julgar_resultados(
     judge_delay_s: float = 1.0,
     passar_esperado_ao_juiz: bool = False,
     verbose: bool = True,
+    concorrencia: int = 1,
 ) -> pd.DataFrame:
     """
     Etapa `judge`: aplica o juiz LLM às respostas já salvas pela etapa `run`.
@@ -681,25 +682,56 @@ async def julgar_resultados(
         pd.DataFrame(linhas, columns=list(COLUNAS_RESULTADOS)).to_csv(csv_res, index=False)
 
     async def _julgar(active: MCPJudge):
-        for row in linhas:
-            if _parse_bool_manual(row.get("veredito_juiz")) is not None:
-                continue
+        pendentes = [
+            row for row in linhas if _parse_bool_manual(row.get("veredito_juiz")) is None
+        ]
+        if not pendentes:
+            return
+        max_conc = max(1, int(concorrencia))
+        if max_conc == 1:
+            for row in pendentes:
+                p = por_id[row["pergunta_id"]]
+                aval = await active.avaliar(
+                    pergunta=p["pergunta"],
+                    resposta=row["resposta"],
+                    categoria=row["categoria"],
+                    esperado=p.get("esperado") if passar_esperado_ao_juiz else None,
+                )
+                row["veredito_juiz"] = bool(aval["veredito_juiz"])
+                row["justificativa_juiz"] = aval["justificativa_juiz"]
+                row["consultas_juiz_mcp"] = json.dumps(
+                    aval["consultas_juiz_mcp"], ensure_ascii=False
+                )
+                _salvar()
+                if verbose:
+                    st = "✅" if row["veredito_juiz"] else "❌"
+                    print(f"  [{row['sistema']} · {row['pergunta_id']}] Juiz: {st}", flush=True)
+            return
+
+        sem = asyncio.Semaphore(max_conc)
+        save_lock = asyncio.Lock()
+
+        async def _avaliar_linha(row: dict):
             p = por_id[row["pergunta_id"]]
-            aval = await active.avaliar(
-                pergunta=p["pergunta"],
-                resposta=row["resposta"],
-                categoria=row["categoria"],
-                esperado=p.get("esperado") if passar_esperado_ao_juiz else None,
-            )
-            row["veredito_juiz"] = bool(aval["veredito_juiz"])
-            row["justificativa_juiz"] = aval["justificativa_juiz"]
-            row["consultas_juiz_mcp"] = json.dumps(
-                aval["consultas_juiz_mcp"], ensure_ascii=False
-            )
-            _salvar()
-            if verbose:
-                st = "✅" if row["veredito_juiz"] else "❌"
-                print(f"  [{row['sistema']} · {row['pergunta_id']}] Juiz: {st}", flush=True)
+            async with sem:
+                aval = await active.avaliar(
+                    pergunta=p["pergunta"],
+                    resposta=row["resposta"],
+                    categoria=row["categoria"],
+                    esperado=p.get("esperado") if passar_esperado_ao_juiz else None,
+                )
+            async with save_lock:
+                row["veredito_juiz"] = bool(aval["veredito_juiz"])
+                row["justificativa_juiz"] = aval["justificativa_juiz"]
+                row["consultas_juiz_mcp"] = json.dumps(
+                    aval["consultas_juiz_mcp"], ensure_ascii=False
+                )
+                _salvar()
+                if verbose:
+                    st = "✅" if row["veredito_juiz"] else "❌"
+                    print(f"  [{row['sistema']} · {row['pergunta_id']}] Juiz: {st}", flush=True)
+
+        await asyncio.gather(*(_avaliar_linha(row) for row in pendentes))
 
     if judge is not None:
         await _julgar(judge)
@@ -827,7 +859,7 @@ async def executar_benchmark_completo_cli(
 
 def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(
-        description="Executa o benchmark multiagente BUWeb com Juiz LLM (Groq openai/gpt-oss-120b ou HF) + MCP."
+        description="Executa o benchmark multiagente BUWeb com Juiz LLM (Groq, Gemini ou HF) + MCP."
     )
     parser.add_argument(
         "--perguntas",
@@ -847,13 +879,13 @@ def main(argv: list[str] | None = None):
     parser.add_argument(
         "--judge-provider",
         default=None,
-        choices=["groq", "huggingface"],
+        choices=["groq", "gemini", "huggingface"],
         help="Provedor do juiz (padrão: JUDGE_PROVIDER ou groq)",
     )
     parser.add_argument(
         "--judge-model",
         default=None,
-        help="Modelo do juiz (padrão Groq: openai/gpt-oss-120b; HF: Qwen/Qwen2.5-72B-Instruct)",
+        help="Modelo do juiz (padrão Groq: openai/gpt-oss-120b; Gemini: gemini-2.5-flash; HF: Qwen/Qwen2.5-72B-Instruct)",
     )
     parser.add_argument(
         "--delay-judge",
@@ -887,6 +919,12 @@ def main(argv: list[str] | None = None):
         default=180.0,
         help="Tempo máximo por pergunta, em segundos",
     )
+    parser.add_argument(
+        "--concorrencia",
+        type=int,
+        default=1,
+        help="Número de perguntas julgadas em paralelo na etapa judge (padrão: 1)",
+    )
     args = parser.parse_args(argv)
 
     if args.etapa == "judge":
@@ -897,6 +935,7 @@ def main(argv: list[str] | None = None):
                 judge_provider=args.judge_provider,
                 judge_model=args.judge_model,
                 judge_delay_s=args.delay_judge,
+                concorrencia=args.concorrencia,
             )
         )
         print("\n=== RESUMO POR SISTEMA ===")
