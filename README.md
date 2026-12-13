@@ -32,6 +32,9 @@ agentes chegou (ou não) à resposta.
 | ![Corrida e município](./docs/prints/3-corrida-e-municipio.jpg) | ![Ferramentas](./docs/prints/4-ferramentas.jpg) |
 | ![Arena dos Agentes](./docs/prints/5-arena.jpg) | ![Placar](./docs/prints/6-placar.jpg) |
 
+*(Os prints da Arena e do Placar acima são do ensaio inicial; a página ao vivo já
+exibe os **6 sistemas completos** da rodada `results/v3`.)*
+
 O que há na página:
 
 - **Apuração**: mapa dos 167 municípios do RN que se pinta conforme as 8.115
@@ -91,11 +94,11 @@ latência entre esses dois blocos refletem máquinas diferentes.)*
 Para reproduzir a rodada do zero (ou retomar com `--resume`) e atualizar a página:
 
 ```bash
-PYTHONPATH=src python -m eleicao_ma.evaluate --etapa run --output-dir results/v3 --resume --timeout-pergunta 600
+PYTHONPATH=src python -m eleicao_ma.evaluate --etapa run --model qwen3:8b --output-dir results/v3 --resume --timeout-pergunta 600
 ```
 
 ```bash
-export GROQ_API_KEY="sua-chave-groq"
+export GROQ_API_KEY="sua-chave-groq"   # ou GEMINI_API_KEY / HF_TOKEN (também lidos do .env)
 PYTHONPATH=src python -m eleicao_ma.evaluate --etapa judge --output-dir results/v3
 ```
 
@@ -103,8 +106,9 @@ PYTHONPATH=src python -m eleicao_ma.evaluate --etapa judge --output-dir results/
 PYTHONPATH=src python scripts/build_site_data.py --results results/v3
 ```
 
-A etapa `run` usa só o Ollama; a etapa `judge` é a única que precisa da chave do
-Groq. Os resultados do PR #3, em `results/`, não são alterados por esses comandos.
+A etapa `run` usa só o Ollama; a etapa `judge` aceita os provedores `groq`
+(padrão), `gemini` ou `huggingface` (com suporte opcional a `--concorrencia`).
+Os resultados do PR #3, em `results/`, não são alterados por esses comandos.
 
 ### Publicação no GitHub Pages
 
@@ -259,7 +263,7 @@ BUWeb/
 │   ├── mcp_server.py                  # Servidor FastMCP (10 tools, 1 resource, 1 prompt)
 │   ├── prompts.py                     # Instruções dos agentes
 │   ├── tools.py                       # Ferramentas de consulta e cálculo eleitoral
-│   ├── judge.py                       # Juiz LLM (Groq openai/gpt-oss-120b) com MCP somente leitura
+│   ├── judge.py                       # Juiz LLM (Groq, Gemini ou HF) com MCP somente leitura
 │   ├── evaluate.py                    # Pipeline CLI de benchmark, métricas, CSVs e concordância
 │   ├── trace.py                       # Grava a trilha de cada execução (modelo, ferramentas, tempos)
 │   └── utils.py                       # Execução, tokens e monitoramento CPU/RAM/GPU
@@ -273,7 +277,7 @@ BUWeb/
 │   └── data/  geo/                    # Dados gerados e malha municipal do IBGE
 ├── results/
 │   ├── ...                            # Resultados do PR #3 (120 execuções)
-│   └── v3/                            # Rodada com 32 perguntas e trilhas (em andamento)
+│   └── v3/                            # Rodada completa: 32 perguntas × 6 sistemas (192 execuções com trilhas e juiz)
 ├── docs/                              # Prints, validação do MCP e uso de IA
 ├── .github/workflows/pages.yml        # Publicação da página
 ├── tests/
@@ -500,19 +504,21 @@ As opções disponíveis são:
 - Arquitetura: `unico`, `gerador_verificador` ou `supervisor`;
 - `--pergunta`: texto enviado ao sistema de agentes.
 
-No LangGraph, as ferramentas são fornecidas pelo servidor MCP. No CrewAI, a
-mesma base de dados é consultada pelas funções pandas encapsuladas como
-ferramentas CrewAI.
+No benchmark (`eleicao_ma.evaluate`), tanto o LangGraph quanto o CrewAI consultam
+o **mesmo servidor MCP** (via `MultiServerMCPClient` e `MCPServerAdapter`,
+respectivamente). Na CLI avulsa (`eleicao-ma`), o CrewAI usa as mesmas funções
+pandas encapsuladas como ferramentas CrewAI.
 
 ---
 
-## 📊 Resultados do último PR — 120 execuções
+## 📊 Benchmark de referência (PR #3 — 20 perguntas, 120 execuções em GPU)
 
-Esta seção resume a nova execução do [PR #3](https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao/pull/3),
-incorporada à branch `v2_fix` no commit `e64fdfa` (execução registrada em `f80622b`).
-A `main` ainda contém os CSVs da execução anterior (`312eec3`). Por isso, os links
-de dados, notebook e gráficos desta seção apontam para o commit do PR #3,
-preservando a correspondência entre os números e suas fontes.
+Esta seção preserva os resultados controlados do [PR #3](https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao/pull/3)
+(20 perguntas originais, 6 ferramentas MCP, todos os 6 sistemas executados na mesma
+máquina com GPU RTX 5060 e revisão manual completa), distinta da rodada posterior
+`results/v3` (32 perguntas + 10 ferramentas + trilhas) exibida na página interativa.
+Os links abaixo apontam para o commit `e64fdfa` do PR #3 para manter correspondência
+exata entre os números, o notebook e os gráficos.
 
 [Notebook executado do PR #3](https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao/blob/e64fdfaff01f0f53f11e9a4cd7e69143a972a0d4/notebooks/Projeto_AI_Agents_III_Agentes_eleicao.ipynb) ·
 [Vereditos manuais do PR #3](https://github.com/arleswasb/Projeto_AI_Agents_III_Multiagent_eleicao/blob/e64fdfaff01f0f53f11e9a4cd7e69143a972a0d4/results/verificacao_manual.csv)
@@ -695,7 +701,7 @@ python -m pytest -q
 
 Os testes de métricas usam modelos falsos, sem necessidade de iniciar o Ollama,
 e `tests/test_mcp_server.py` valida diretamente o servidor FastMCP via `stdio`
-sem LLM (6 ferramentas, tratamento de erros, resource `eleicao-RN://schema` e
+sem LLM (10 ferramentas, tratamento de erros, resource `eleicao-RN://schema` e
 prompt `recomendar_analise`). As quatro ferramentas novas são cobertas por
 `tests/test_novas_ferramentas.py`, e a gravação das trilhas por
 `tests/test_trace.py`. A evidência completa da validação sem LLM está
