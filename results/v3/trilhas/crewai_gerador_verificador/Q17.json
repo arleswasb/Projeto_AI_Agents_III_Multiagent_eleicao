@@ -1,0 +1,32 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q17",
+ "pergunta": "Qual é a cor da seção 999 da zona 3?",
+ "resposta": "A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante disponível é sobre os votos, resultados dos candidatos, e outros dados eleitorais. Para obter detalhes sobre uma seção específica, é possível utilizar a função `secao_details` informando a zona e a seção.",
+ "trilha": [
+  {
+   "t": 19.261,
+   "dur": 19.261,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante disponível é sobre os votos, resultados dos candidatos, e outros dados eleitorais. Para obter detalhes sobre uma seção específica, é possível utilizar a função `secao_details` informando a zona e a seção.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 41.09,
+   "dur": 21.829,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A cor da seção 999 da zona 3 não é uma informação disponível no sistema BUWeb, pois o sistema não armazena dados sobre a cor das seções eleitorais. A informação relevante disponível é sobre os votos, resultados dos candidatos, e outros dados eleitorais. Para obter detalhes sobre uma seção específica, é possível utilizar a função `secao_details` informando a zona e a seção.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

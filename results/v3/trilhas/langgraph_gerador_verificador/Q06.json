@@ -1,0 +1,235 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q06",
+ "pergunta": "Quais seções têm mais votos nulos para Presidente?",
+ "resposta": "As 10 seções com mais votos nulos para Presidente são:\n\n1. **ZONA 25, SEÇÃO 105** - CAICÓ - 26 votos nulos\n2. **ZONA 4, SEÇÃO 16** - NATAL - 23 votos nulos\n3. **ZONA 4, SEÇÃO 426** - NATAL - 22 votos nulos\n4. **ZONA 51, SEÇÃO 176** - SÃO GONÇALO DO AMARANTE - 22 votos nulos\n5. **ZONA 69, SEÇÃO 281** - NATAL - 22 votos nulos\n6. **ZONA 1, SEÇÃO 352** - NATAL - 22 votos nulos\n7. **ZONA 33, SEÇÃO 59** - MOSSORÓ - 22 votos nulos\n8. **ZONA 69, SEÇÃO 371** - NATAL - 21 votos nulos\n9. **ZONA 58, SEÇÃO 44** - SERRA DO MEL - 21 votos nulos\n10. **ZONA 33, SEÇÃO 277** - MOSSORÓ - 21 votos nulos\n\nSe precisar de mais detalhes sobre alguma seção, posso ajudar!",
+ "trilha": [
+  {
+   "t": 8.684,
+   "dur": 8.684,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "ordem": "desc",
+      "top_n": 10,
+      "tipo_voto": "Nulo",
+      "cargo": "Presidente",
+      "ordenar_por": "votos"
+     }
+    }
+   ],
+   "tokens_in": 1627,
+   "tokens_out": 55
+  },
+  {
+   "t": 11.396,
+   "dur": 2.712,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordem": "desc",
+    "top_n": 10,
+    "tipo_voto": "Nulo",
+    "cargo": "Presidente",
+    "ordenar_por": "votos"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":8083,\\\"resumo\\\":\\\"8083 seções atendem ao filtro. Abaixo, as 10 com mais votos.\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":\\\"Nulo\\\",\\\"zona\\\":null,\\\"municipio\\\":null,\\\"cargo\\\":\\\"Presidente\\\",\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"votos\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":25,\\\"SECAO_N\\\":105,\\\"NM_MUNICIPIO\\\":\\\"CAICÓ\\\",\\\"QT_VOTOS_N\\\":26},{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":16,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":23},{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":426,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":51,\\\"SECAO_N\\\":176,\\\"NM_MUNICIPIO\\\":\\\"SÃO GONÇALO DO AMARANTE\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":69,\\\"SECAO_N\\\":281,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":1,\\\"SECAO_N\\\":352,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":33,\\\"SECAO_N\\\":59,\\\"NM_MUNICIPIO\\\":\\\"MOSSORÓ\\\",\\\"QT_VOTOS_N\\\":22},{\\\"ZONA_N\\\":69,\\\"SECAO_N\\\":371,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":21},{\\\"ZONA_N\\\":58,\\\"SECAO_N\\\":44,\\\"NM_MUNICIPIO\\\":\\\"SERRA DO MEL\\\",\\\"QT_VOTOS_N\\\":21},{\\\"ZONA_N\\\":33,\\\"SECAO_N\\\":277,\\\"NM_MUNICIPIO\\\":\\\"MOSSORÓ\\\",\\\"QT_VOTOS_N\\\":21}]}\", \"id\": \"lc_293a93a5-7655-4077-bd11-6abeac812ec7\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 74.36,
+   "dur": 62.964,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 10 seções com mais votos nulos para Presidente são:\n\n1. **ZONA 25, SEÇÃO 105** - CAICÓ - 26 votos nulos\n2. **ZONA 4, SEÇÃO 16** - NATAL - 23 votos nulos\n3. **ZONA 4, SEÇÃO 426** - NATAL - 22 votos nulos\n4. **ZONA 51, SEÇÃO 176** - SÃO GONÇALO DO AMARANTE - 22 votos nulos\n5. **ZONA 69, SEÇÃO 281** - NATAL - 22 votos nulos\n6. **ZONA 1, SEÇÃO 352** - NATAL - 22 votos nulos\n7. **ZONA 33, SEÇÃO 59** - MOSSORÓ - 22 votos nulos\n8. **ZONA 69, SEÇÃO 371** - NATAL - 21 votos nulos\n9. **ZONA 58, SEÇÃO 44** - SERRA DO MEL - 21 votos nulos\n10. **ZONA 33, SEÇÃO 277** - MOSSORÓ - 21 votos nulos\n\nSe precisar de mais detalhes sobre alguma seção, posso ajudar!",
+   "pedidos": null,
+   "tokens_in": 2114,
+   "tokens_out": 329
+  },
+  {
+   "t": 79.658,
+   "dur": 5.297,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 1,
+    "secao": 352
+   },
+   "saida": "{\"zona\":1,\"secao\":352,\"municipio\":\"NATAL\",\"aptos\":399,\"comparecimento\":320,\"abstencoes\":79,\"sem_biometria\":22,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":286},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":29},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":295},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":22}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 82.817,
+   "dur": 3.16,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 25,
+    "secao": 105
+   },
+   "saida": "{\"zona\":25,\"secao\":105,\"municipio\":\"CAICÓ\",\"aptos\":347,\"comparecimento\":291,\"abstencoes\":56,\"sem_biometria\":42,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":12},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":257},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":22},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":260},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":26}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 85.835,
+   "dur": 3.018,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 33,
+    "secao": 277
+   },
+   "saida": "{\"zona\":33,\"secao\":277,\"municipio\":\"MOSSORÓ\",\"aptos\":374,\"comparecimento\":328,\"abstencoes\":46,\"sem_biometria\":30,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":312},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":11},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":305},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":21}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 88.828,
+   "dur": 2.993,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 33,
+    "secao": 59
+   },
+   "saida": "{\"zona\":33,\"secao\":59,\"municipio\":\"MOSSORÓ\",\"aptos\":388,\"comparecimento\":348,\"abstencoes\":40,\"sem_biometria\":40,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":8},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":325},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":15},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":321},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":22}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 92.325,
+   "dur": 3.496,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 4,
+    "secao": 16
+   },
+   "saida": "{\"zona\":4,\"secao\":16,\"municipio\":\"NATAL\",\"aptos\":457,\"comparecimento\":387,\"abstencoes\":70,\"sem_biometria\":37,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":12},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":350},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":25},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":362},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":23}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 95.338,
+   "dur": 3.013,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 4,
+    "secao": 426
+   },
+   "saida": "{\"zona\":4,\"secao\":426,\"municipio\":\"NATAL\",\"aptos\":446,\"comparecimento\":380,\"abstencoes\":66,\"sem_biometria\":25,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":6},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":356},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":18},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":355},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":22}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 98.356,
+   "dur": 3.018,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 51,
+    "secao": 176
+   },
+   "saida": "{\"zona\":51,\"secao\":176,\"municipio\":\"SÃO GONÇALO DO AMARANTE\",\"aptos\":375,\"comparecimento\":320,\"abstencoes\":55,\"sem_biometria\":17,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":8},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":292},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":20},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":1},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":297},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":22}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 101.355,
+   "dur": 2.999,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 58,
+    "secao": 44
+   },
+   "saida": "{\"zona\":58,\"secao\":44,\"municipio\":\"SERRA DO MEL\",\"aptos\":377,\"comparecimento\":345,\"abstencoes\":32,\"sem_biometria\":36,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":331},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":11},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":319},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":21}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 104.33,
+   "dur": 2.976,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 69,
+    "secao": 281
+   },
+   "saida": "{\"zona\":69,\"secao\":281,\"municipio\":\"NATAL\",\"aptos\":406,\"comparecimento\":338,\"abstencoes\":68,\"sem_biometria\":31,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":314},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":20},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":314},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":22}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 107.324,
+   "dur": 2.994,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 69,
+    "secao": 371
+   },
+   "saida": "{\"zona\":69,\"secao\":371,\"municipio\":\"NATAL\",\"aptos\":447,\"comparecimento\":382,\"abstencoes\":65,\"sem_biometria\":38,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":352},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":21},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":356},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":21}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 302.082,
+   "dur": 194.758,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 3602,
+   "tokens_out": 521
+  },
+  {
+   "t": 302.082,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

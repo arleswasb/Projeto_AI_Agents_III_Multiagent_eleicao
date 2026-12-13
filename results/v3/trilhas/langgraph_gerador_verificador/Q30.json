@@ -1,0 +1,128 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q30",
+ "pergunta": "Quais são as 3 seções de Natal com mais abstenções em número absoluto?",
+ "resposta": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 3, Seção 312** - 114 abstenciones.\n2. **Zona 3, Seção 379** - 114 abstenciones.\n3. **Zona 4, Seção 443** - 127 abstenciones.",
+ "trilha": [
+  {
+   "t": 10.294,
+   "dur": 10.294,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "municipio": "Natal",
+      "ordenar_por": "abstencoes",
+      "ordem": "desc",
+      "top_n": 3
+     }
+    }
+   ],
+   "tokens_in": 1633,
+   "tokens_out": 48
+  },
+  {
+   "t": 13.686,
+   "dur": 3.392,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "search_secoes",
+   "entrada": {
+    "municipio": "Natal",
+    "ordenar_por": "abstencoes",
+    "ordem": "desc",
+    "top_n": 3
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":1477,\\\"resumo\\\":\\\"1477 seções atendem ao filtro. Abaixo, as 3 primeiras ordenadas por abstencoes (desc).\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":null,\\\"zona\\\":null,\\\"municipio\\\":\\\"Natal\\\",\\\"cargo\\\":null,\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"abstencoes\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":443,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":614,\\\"ABSTENCOES\\\":127},{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":312,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":680,\\\"ABSTENCOES\\\":114},{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":379,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":594,\\\"ABSTENCOES\\\":114}]}\", \"id\": \"lc_0dce3d38-2714-4981-bd60-50fc58cfb8a2\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 36.795,
+   "dur": 23.109,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 3, Seção 312** - 114 abstenciones.\n2. **Zona 3, Seção 379** - 114 abstenciones.\n3. **Zona 4, Seção 443** - 127 abstenciones.",
+   "pedidos": null,
+   "tokens_in": 1909,
+   "tokens_out": 91
+  },
+  {
+   "t": 40.031,
+   "dur": 3.235,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 312
+   },
+   "saida": "{\"zona\":3,\"secao\":312,\"municipio\":\"NATAL\",\"aptos\":467,\"comparecimento\":353,\"abstencoes\":114,\"sem_biometria\":31,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":7},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":308},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":12},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":1},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":341},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":11}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 43.764,
+   "dur": 3.733,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 379
+   },
+   "saida": "{\"zona\":3,\"secao\":379,\"municipio\":\"NATAL\",\"aptos\":411,\"comparecimento\":297,\"abstencoes\":114,\"sem_biometria\":32,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":6},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":275},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":16},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":294},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":3}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 46.908,
+   "dur": 3.145,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 4,
+    "secao": 443
+   },
+   "saida": "{\"zona\":4,\"secao\":443,\"municipio\":\"NATAL\",\"aptos\":434,\"comparecimento\":307,\"abstencoes\":127,\"sem_biometria\":13,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":8},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":290},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":303},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":2}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 172.138,
+   "dur": 125.229,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 1328,
+   "tokens_out": 562
+  },
+  {
+   "t": 172.138,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

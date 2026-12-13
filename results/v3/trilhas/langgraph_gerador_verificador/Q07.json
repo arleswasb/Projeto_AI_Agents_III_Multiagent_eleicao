@@ -1,0 +1,235 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q07",
+ "pergunta": "Quais seções têm mais votos nulos para Governador?",
+ "resposta": "As 10 seções com mais votos nulos para Governador são:\n\n1. **ZONA 24, SEÇÃO 35** - PARELHAS - 37 votos nulos\n2. **ZONA 22, SEÇÃO 41** - CARNAÚBA DOS DANTAS - 36 votos nulos\n3. **ZONA 69, SEÇÃO 106** - NATAL - 35 votos nulos\n4. **ZONA 20, SEÇÃO 59** - CURRAIS NOVOS - 31 votos nulos\n5. **ZONA 20, SEÇÃO 115** - CERRO CORÁ - 29 votos nulos\n6. **ZONA 1, SEÇÃO 329** - NATAL - 29 votos nulos\n7. **ZONA 69, SEÇÃO 317** - NATAL - 29 votos nulos\n8. **ZONA 22, SEÇÃO 43** - CARNAÚBA DOS DANTAS - 29 votos nulos\n9. **ZONA 22, SEÇÃO 26** - CARNAÚBA DOS DANTAS - 29 votos nulos\n10. **ZONA 1, SEÇÃO 559** - NATAL - 29 votos nulos\n\nSe precisar de mais detalhes sobre alguma seção, posso ajudar!",
+ "trilha": [
+  {
+   "t": 10.898,
+   "dur": 10.898,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "tipo_voto": "Nulo",
+      "cargo": "Governador",
+      "ordenar_por": "votos",
+      "ordem": "desc",
+      "top_n": 10
+     }
+    }
+   ],
+   "tokens_in": 1627,
+   "tokens_out": 55
+  },
+  {
+   "t": 14.48,
+   "dur": 3.582,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "search_secoes",
+   "entrada": {
+    "tipo_voto": "Nulo",
+    "cargo": "Governador",
+    "ordenar_por": "votos",
+    "ordem": "desc",
+    "top_n": 10
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":8095,\\\"resumo\\\":\\\"8095 seções atendem ao filtro. Abaixo, as 10 com mais votos.\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":\\\"Nulo\\\",\\\"zona\\\":null,\\\"municipio\\\":null,\\\"cargo\\\":\\\"Governador\\\",\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"votos\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":24,\\\"SECAO_N\\\":35,\\\"NM_MUNICIPIO\\\":\\\"PARELHAS\\\",\\\"QT_VOTOS_N\\\":37},{\\\"ZONA_N\\\":22,\\\"SECAO_N\\\":41,\\\"NM_MUNICIPIO\\\":\\\"CARNAÚBA DOS DANTAS\\\",\\\"QT_VOTOS_N\\\":36},{\\\"ZONA_N\\\":69,\\\"SECAO_N\\\":106,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":35},{\\\"ZONA_N\\\":20,\\\"SECAO_N\\\":59,\\\"NM_MUNICIPIO\\\":\\\"CURRAIS NOVOS\\\",\\\"QT_VOTOS_N\\\":31},{\\\"ZONA_N\\\":20,\\\"SECAO_N\\\":115,\\\"NM_MUNICIPIO\\\":\\\"CERRO CORÁ\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":1,\\\"SECAO_N\\\":329,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":69,\\\"SECAO_N\\\":317,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":22,\\\"SECAO_N\\\":43,\\\"NM_MUNICIPIO\\\":\\\"CARNAÚBA DOS DANTAS\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":22,\\\"SECAO_N\\\":26,\\\"NM_MUNICIPIO\\\":\\\"CARNAÚBA DOS DANTAS\\\",\\\"QT_VOTOS_N\\\":29},{\\\"ZONA_N\\\":1,\\\"SECAO_N\\\":559,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":29}]}\", \"id\": \"lc_5ba87fb9-2ae5-4ffa-84f6-dc51ffec2f61\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 90.216,
+   "dur": 75.736,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 10 seções com mais votos nulos para Governador são:\n\n1. **ZONA 24, SEÇÃO 35** - PARELHAS - 37 votos nulos\n2. **ZONA 22, SEÇÃO 41** - CARNAÚBA DOS DANTAS - 36 votos nulos\n3. **ZONA 69, SEÇÃO 106** - NATAL - 35 votos nulos\n4. **ZONA 20, SEÇÃO 59** - CURRAIS NOVOS - 31 votos nulos\n5. **ZONA 20, SEÇÃO 115** - CERRO CORÁ - 29 votos nulos\n6. **ZONA 1, SEÇÃO 329** - NATAL - 29 votos nulos\n7. **ZONA 69, SEÇÃO 317** - NATAL - 29 votos nulos\n8. **ZONA 22, SEÇÃO 43** - CARNAÚBA DOS DANTAS - 29 votos nulos\n9. **ZONA 22, SEÇÃO 26** - CARNAÚBA DOS DANTAS - 29 votos nulos\n10. **ZONA 1, SEÇÃO 559** - NATAL - 29 votos nulos\n\nSe precisar de mais detalhes sobre alguma seção, posso ajudar!",
+   "pedidos": null,
+   "tokens_in": 2122,
+   "tokens_out": 337
+  },
+  {
+   "t": 93.362,
+   "dur": 3.146,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 1,
+    "secao": 329
+   },
+   "saida": "{\"zona\":1,\"secao\":329,\"municipio\":\"NATAL\",\"aptos\":393,\"comparecimento\":350,\"abstencoes\":43,\"sem_biometria\":13,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":13},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":308},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":29},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":6},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":333},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":11}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 96.325,
+   "dur": 2.963,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 1,
+    "secao": 559
+   },
+   "saida": "{\"zona\":1,\"secao\":559,\"municipio\":\"NATAL\",\"aptos\":396,\"comparecimento\":338,\"abstencoes\":58,\"sem_biometria\":33,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":305},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":29},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":1},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":323},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":14}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 99.348,
+   "dur": 3.023,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 20,
+    "secao": 115
+   },
+   "saida": "{\"zona\":20,\"secao\":115,\"municipio\":\"CERRO CORÁ\",\"aptos\":384,\"comparecimento\":290,\"abstencoes\":94,\"sem_biometria\":25,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":259},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":29},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":270},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":17}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 102.374,
+   "dur": 3.026,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 20,
+    "secao": 59
+   },
+   "saida": "{\"zona\":20,\"secao\":59,\"municipio\":\"CURRAIS NOVOS\",\"aptos\":361,\"comparecimento\":299,\"abstencoes\":62,\"sem_biometria\":14,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":264},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":31},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":277},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":18}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 105.353,
+   "dur": 2.979,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 22,
+    "secao": 26
+   },
+   "saida": "{\"zona\":22,\"secao\":26,\"municipio\":\"CARNAÚBA DOS DANTAS\",\"aptos\":355,\"comparecimento\":307,\"abstencoes\":48,\"sem_biometria\":30,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":269},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":29},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":7},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":287},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":13}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 108.39,
+   "dur": 3.037,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 22,
+    "secao": 41
+   },
+   "saida": "{\"zona\":22,\"secao\":41,\"municipio\":\"CARNAÚBA DOS DANTAS\",\"aptos\":376,\"comparecimento\":340,\"abstencoes\":36,\"sem_biometria\":31,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":13},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":291},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":36},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":8},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":316},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":16}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 111.414,
+   "dur": 3.023,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 22,
+    "secao": 43
+   },
+   "saida": "{\"zona\":22,\"secao\":43,\"municipio\":\"CARNAÚBA DOS DANTAS\",\"aptos\":372,\"comparecimento\":330,\"abstencoes\":42,\"sem_biometria\":14,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":11},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":290},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":29},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":6},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":314},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 114.387,
+   "dur": 2.973,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 24,
+    "secao": 35
+   },
+   "saida": "{\"zona\":24,\"secao\":35,\"municipio\":\"PARELHAS\",\"aptos\":342,\"comparecimento\":295,\"abstencoes\":47,\"sem_biometria\":22,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":7},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":251},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":37},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":6},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":276},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":13}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 117.372,
+   "dur": 2.986,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 69,
+    "secao": 106
+   },
+   "saida": "{\"zona\":69,\"secao\":106,\"municipio\":\"NATAL\",\"aptos\":453,\"comparecimento\":368,\"abstencoes\":85,\"sem_biometria\":25,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":328},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":35},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":352},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":14}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 120.383,
+   "dur": 3.011,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 69,
+    "secao": 317
+   },
+   "saida": "{\"zona\":69,\"secao\":317,\"municipio\":\"NATAL\",\"aptos\":448,\"comparecimento\":367,\"abstencoes\":81,\"sem_biometria\":28,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":335},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":29},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":345},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":18}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 330.298,
+   "dur": 209.915,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 3626,
+   "tokens_out": 725
+  },
+  {
+   "t": 330.298,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

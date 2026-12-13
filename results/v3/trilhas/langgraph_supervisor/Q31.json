@@ -1,0 +1,221 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q31",
+ "pergunta": "Qual seção da zona 3 teve o menor comparecimento?",
+ "resposta": "A função `ranking_municipios` não permite filtrar por zona, e o parâmetro \"zona\" não é aceito nessa função. Para identificar qual seção da zona 3 teve o menor comparecimento, é necessário utilizar a função `search_secoes` com os parâmetros `tipo_voto=\"comparecimento\"`, `cargo=\"presidente\"`, `zona=3`, `ordenar_por=\"comparecimento\"`, `ordem=\"asc\"` e `top_n=1`. Vamos realizar essa consulta para obter o resultado.",
+ "trilha": [
+  {
+   "t": 7.269,
+   "dur": 7.269,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"ranking_municipios zona 3\"}",
+   "pedidos": null,
+   "tokens_in": 242,
+   "tokens_out": 24
+  },
+  {
+   "t": 7.269,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "ranking_municipios zona 3"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 22.567,
+   "dur": 15.299,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A função `ranking_municipios` exige a especificação da métrica para ranquear os municípios, como `comparecimento_pct`, `abstencao_pct`, `sem_biometria_pct` ou `votos_candidato_pct`. Além disso, se a métrica for `votos_candidato_pct`, é necessário informar o cargo e o candidato. Por favor, forneça mais detalhes para que eu possa realizar a consulta corretamente.",
+   "pedidos": null,
+   "tokens_in": 1425,
+   "tokens_out": 106
+  },
+  {
+   "t": 29.672,
+   "dur": 7.104,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{ \"proximo\": \"comparador\", \"tarefa\": \"compare_secoes zona 3 com métrica comparecimento_pct e ordem ascendente\" }",
+   "pedidos": null,
+   "tokens_in": 347,
+   "tokens_out": 38
+  },
+  {
+   "t": 29.672,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "comparador",
+   "entrada": {
+    "tarefa": "compare_secoes zona 3 com métrica comparecimento_pct e ordem ascendente"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 39.715,
+   "dur": 10.044,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": null,
+   "tokens_in": 935,
+   "tokens_out": 71
+  },
+  {
+   "t": 44.497,
+   "dur": 4.782,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{ \"proximo\": \"buscador\", \"tarefa\": \"ranking_municipios com metrica comparecimento_pct para zona 3\" }",
+   "pedidos": null,
+   "tokens_in": 353,
+   "tokens_out": 34
+  },
+  {
+   "t": 44.497,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "ranking_municipios com metrica comparecimento_pct para zona 3"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 49.765,
+   "dur": 5.268,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "ranking_municipios",
+     "args": {
+      "metrica": "comparecimento_pct",
+      "zona": "3"
+     }
+    }
+   ],
+   "tokens_in": 1433,
+   "tokens_out": 33
+  },
+  {
+   "t": 52.611,
+   "dur": 2.846,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "comparecimento_pct",
+    "zona": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"1 validation error for call[ranking_municipios]\\nzona\\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='3', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.14/v/unexpected_keyword_argument\", \"id\": \"lc_c9cfcd7d-6d73-4b9a-a520-177cf293a6a0\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 69.784,
+   "dur": 17.173,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A parâmetro \"zona\" não é aceito na função \"ranking_municipios\". A função \"ranking_municipios\" não permite filtrar por zona. Para obter o ranking de municípios com base na métrica \"comparecimento_pct\", você pode omitir o parâmetro \"zona\" ou usar outros filtros aceitos, como \"cargo\" e \"candidato\", se aplicável. Se quiser, posso ajustar a busca conforme suas necessidades.",
+   "pedidos": null,
+   "tokens_in": 1532,
+   "tokens_out": 106
+  },
+  {
+   "t": 76.96,
+   "dur": 7.177,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{ \"proximo\": \"comparador\", \"tarefa\": \"buscar seções da zona 3 e identificar aquela com o menor comparecimento\" }",
+   "pedidos": null,
+   "tokens_in": 463,
+   "tokens_out": 37
+  },
+  {
+   "t": 76.96,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "comparador",
+   "entrada": {
+    "tarefa": "buscar seções da zona 3 e identificar aquela com o menor comparecimento"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 86.043,
+   "dur": 9.083,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": null,
+   "tokens_in": 934,
+   "tokens_out": 62
+  },
+  {
+   "t": 86.045,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "motivo": "max_passos"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 107.759,
+   "dur": 21.714,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "A função `ranking_municipios` não permite filtrar por zona, e o parâmetro \"zona\" não é aceito nessa função. Para identificar qual seção da zona 3 teve o menor comparecimento, é necessário utilizar a função `search_secoes` com os parâmetros `tipo_voto=\"comparecimento\"`, `cargo=\"presidente\"`, `zona=3`, `ordenar_por=\"comparecimento\"`, `ordem=\"asc\"` e `top_n=1`. Vamos realizar essa consulta para obter o resultado.",
+   "pedidos": null,
+   "tokens_in": 871,
+   "tokens_out": 123
+  }
+ ]
+}

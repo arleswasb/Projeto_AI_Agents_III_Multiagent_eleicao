@@ -1,0 +1,59 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q01",
+ "pergunta": "Me dá os detalhes da seção 505 da zona 3.",
+ "resposta": "A seção 505 da zona 3 está localizada no município de Natal. Foram aptos 460 eleitores, dos quais 432 compareceram, resultando em 28 abstencoes. Houve 39 eleitores sem biometria válida.\n\nOs votos distribuídos na seção são os seguintes:\n\n- **Governador**:\n  - Branco: 9 votos\n  - Nominal: 414 votos\n  - Nulo: 9 votos\n\n- **Presidente**:\n  - Branco: 3 votos\n  - Nominal: 424 votos\n  - Nulo: 5 votos",
+ "trilha": [
+  {
+   "t": 43.529,
+   "dur": 43.529,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_t1j2ftz6', 'function': {'arguments': '{\"zona\":\"3\",\"secao\":\"505\"}', 'name': 'secao_details'}, 'type': 'function'}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 43.548,
+   "dur": 0.019,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": "3",
+    "secao": "505"
+   },
+   "saida": "{\"zona\":3,\"secao\":505,\"municipio\":\"NATAL\",\"aptos\":460,\"comparecimento\":432,\"abstencoes\":28,\"sem_biometria\":39,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":414},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":424},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":5}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 72.717,
+   "dur": 29.169,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 505 da zona 3 está localizada no município de Natal. Foram aptos 460 eleitores, dos quais 432 compareceram, resultando em 28 abstencoes. Houve 39 eleitores sem biometria válida.\n\nOs votos distribuídos na seção são os seguintes:\n\n- **Governador**:\n  - Branco: 9 votos\n  - Nominal: 414 votos\n  - Nulo: 9 votos\n\n- **Presidente**:\n  - Branco: 3 votos\n  - Nominal: 424 votos\n  - Nulo: 5 votos",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 129.563,
+   "dur": 56.847,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 505 da zona 3 está localizada no município de Natal. Foram aptos 460 eleitores, dos quais 432 compareceram, resultando em 28 abstencoes. Houve 39 eleitores sem biometria válida.\n\nOs votos distribuídos na seção são os seguintes:\n\n- **Governador**:\n  - Branco: 9 votos\n  - Nominal: 414 votos\n  - Nulo: 9 votos\n\n- **Presidente**:\n  - Branco: 3 votos\n  - Nominal: 424 votos\n  - Nulo: 5 votos",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

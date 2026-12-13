@@ -1,0 +1,103 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q22",
+ "pergunta": "Qual foi o resultado da eleição para Governador em Mossoró?",
+ "resposta": "A eleição para Governador em Mossoró teve os seguintes resultados:\n\n- **ALLYSON** (UNIÃO):  \n  - Votos: 95.118  \n  - Percentual dos válidos: 61.29%  \n  - Vencedor\n\n- **CADU DE LULA** (PT):  \n  - Votos: 60.085  \n  - Percentual dos válidos: 38.71%\n\n- **Votos válidos**: 155.203  \n- **Brancos**: 2.433  \n- **Nulos**: 5.321  \n- **Diferença de votos entre os dois candidatos**: 35.033",
+ "trilha": [
+  {
+   "t": 15.78,
+   "dur": 15.78,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_bn6ekow2', 'function': {'arguments': '{\"context\":\"O usuário está solicitando o resultado da eleição para Governador em Mossoró. Para obter esse resultado, é necessário buscar os dados de resultado por candidato em Mossoró.\",\"coworker\":\"buscador\",\"task\":\"resultado_candidatos com filtro para Mossoró\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 15.781,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "context": "O usuário está solicitando o resultado da eleição para Governador em Mossoró. Para obter esse resultado, é necessário buscar os dados de resultado por candidato em Mossoró.",
+    "coworker": "buscador",
+    "task": "resultado_candidatos com filtro para Mossoró"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 23.77,
+   "dur": 7.989,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_2o0cxwuc', 'function': {'arguments': '{\"cargo\":\"Governador\",\"municipio\":\"Mossoró\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 23.817,
+   "dur": 0.047,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador",
+    "municipio": "Mossoró"
+   },
+   "saida": "{\"cargo\":\"Governador\",\"filtros\":{\"municipio\":\"Mossoró\",\"zona\":null},\"candidatos\":[{\"candidato\":\"ALLYSON\",\"partido\":\"UNIÃO\",\"votos\":95118,\"percentual_validos\":61.29},{\"candidato\":\"CADU DE LULA\",\"partido\":\"PT\",\"votos\":60085,\"percentual_validos\":38.71}],\"votos_validos\":155203,\"brancos\":2433,\"nulos\":5321,\"vencedor\":\"ALLYSON\",\"diferenca_votos\":35033}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 56.889,
+   "dur": 33.071,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui está o resultado da eleição para Governador em Mossoró:\n\n- **ALLYSON** (UNIÃO):  \n  - Votos: 95.118  \n  - Percentual dos válidos: 61.29%  \n  - Vencedor\n\n- **CADU DE LULA** (PT):  \n  - Votos: 60.085  \n  - Percentual dos válidos: 38.71%\n\n- **Votos válidos**: 155.203  \n- **Brancos**: 2.433  \n- **Nulos**: 5.321  \n- **Diferença de votos entre os dois candidatos**: 35.033",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 56.897,
+   "dur": 0.008,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "context": "O usuário está solicitando o resultado da eleição para Governador em Mossoró. Para obter esse resultado, é necessário buscar os dados de resultado por candidato em Mossoró.",
+    "coworker": "buscador",
+    "task": "resultado_candidatos com filtro para Mossoró"
+   },
+   "saida": "Aqui está o resultado da eleição para Governador em Mossoró:\n\n- **ALLYSON** (UNIÃO):  \n  - Votos: 95.118  \n  - Percentual dos válidos: 61.29%  \n  - Vencedor\n\n- **CADU DE LULA** (PT):  \n  - Votos: 60.085  \n  - Percentual dos válidos: 38.71%\n\n- **Votos válidos**: 155.203  \n- **Brancos**: 2.433  \n- **Nulos**: 5.321  \n- **Diferença de votos entre os dois candidatos**: 35.033",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 89.139,
+   "dur": 32.242,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "A eleição para Governador em Mossoró teve os seguintes resultados:\n\n- **ALLYSON** (UNIÃO):  \n  - Votos: 95.118  \n  - Percentual dos válidos: 61.29%  \n  - Vencedor\n\n- **CADU DE LULA** (PT):  \n  - Votos: 60.085  \n  - Percentual dos válidos: 38.71%\n\n- **Votos válidos**: 155.203  \n- **Brancos**: 2.433  \n- **Nulos**: 5.321  \n- **Diferença de votos entre os dois candidatos**: 35.033",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

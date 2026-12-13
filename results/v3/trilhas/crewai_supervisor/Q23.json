@@ -1,0 +1,184 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q23",
+ "pergunta": "Qual o percentual de votos válidos de Lula para Presidente em Natal?",
+ "resposta": "O percentual de votos válidos de Lula para Presidente em Natal é **56.0%**, com um total de **460.999** votos válidos em Natal.",
+ "trilha": [
+  {
+   "t": 20.523,
+   "dur": 20.523,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_ql6j66b7', 'function': {'arguments': '{\"context\":\"Preciso saber o percentual de votos válidos de Lula para Presidente em Natal. Isso envolve encontrar os totais de votos válidos para Lula e o total de votos válidos em Natal, depois calcular o percentual.\",\"coworker\":\"buscador\",\"task\":\"Buscar os totais de votos válidos para Lula para Presidente e o total de votos válidos em Natal.\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 20.524,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "context": "Preciso saber o percentual de votos válidos de Lula para Presidente em Natal. Isso envolve encontrar os totais de votos válidos para Lula e o total de votos válidos em Natal, depois calcular o percentual.",
+    "coworker": "buscador",
+    "task": "Buscar os totais de votos válidos para Lula para Presidente e o total de votos válidos em Natal."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 41.262,
+   "dur": 20.738,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_4io2dmbi', 'function': {'arguments': '{\"cargo\":\"Presidente\",\"candidato\":\"Lula\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}, {'id': 'call_ecwdlbsl', 'function': {'arguments': '{\"tipo_voto\":\"Nominal\",\"cargo\":\"Presidente\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 1}, {'id': 'call_3dt8scj6', 'function': {'arguments': '{\"tipo_voto\":\"Nominal\",\"cargo\":\"Presidente\",\"municipio\":\"Natal\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 2}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 41.322,
+   "dur": 0.06,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Nominal",
+    "cargo": "Presidente"
+   },
+   "saida": "{\"total_votos\":2151005,\"tipo_voto\":\"Nominal\",\"cargo\":\"Presidente\",\"linhas\":16230}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 62.874,
+   "dur": 21.551,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_4lrrjoif', 'function': {'arguments': '{\"cargo\":\"Presidente\",\"municipio\":\"Natal\",\"candidato\":\"Lula\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}, {'id': 'call_gln93jok', 'function': {'arguments': '{\"tipo_voto\":\"Nominal\",\"municipio\":\"Natal\",\"cargo\":\"Presidente\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 1}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 87.288,
+   "dur": 24.415,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_h28ocuvi', 'function': {'arguments': '{\"cargo\":\"Presidente\",\"municipio\":\"Natal\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}, {'id': 'call_3wzmi0cw', 'function': {'arguments': '{\"cargo\":\"Presidente\",\"tipo_voto\":\"Nominal\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 1}, {'id': 'call_fn0ndmel', 'function': {'arguments': '{\"cargo\":\"Presidente\",\"municipio\":\"Natal\",\"tipo_voto\":\"Nominal\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 2}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 87.355,
+   "dur": 0.067,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "cargo": "Presidente",
+    "tipo_voto": "Nominal"
+   },
+   "saida": "{\"total_votos\":2151005,\"tipo_voto\":\"Nominal\",\"cargo\":\"Presidente\",\"linhas\":16230}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 87.361,
+   "dur": 0.006,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Presidente",
+    "municipio": "Natal"
+   },
+   "saida": "{\"cargo\":\"Presidente\",\"filtros\":{\"municipio\":\"Natal\",\"zona\":null},\"candidatos\":[{\"candidato\":\"LULA\",\"partido\":\"PT\",\"votos\":258155,\"percentual_validos\":56.0},{\"candidato\":\"FLAVIO BOLSONARO\",\"partido\":\"PL\",\"votos\":202844,\"percentual_validos\":44.0}],\"votos_validos\":460999,\"brancos\":4221,\"nulos\":12681,\"vencedor\":\"LULA\",\"diferenca_votos\":55311}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 103.078,
+   "dur": 15.717,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_31rpfke6', 'function': {'arguments': '{\"tipo_voto\":\"Nominal\",\"cargo\":\"Presidente\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 103.145,
+   "dur": 0.067,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Nominal",
+    "cargo": "Presidente"
+   },
+   "saida": "{\"total_votos\":2151005,\"tipo_voto\":\"Nominal\",\"cargo\":\"Presidente\",\"linhas\":16230}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 121.658,
+   "dur": 18.513,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos válidos para Lula para Presidente em Natal é **56.0%** do total de votos válidos em Natal. O total de votos válidos em Natal é **460.999**. Portanto, o percentual de votos válidos de Lula para Presidente em Natal é **56.0%**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 121.665,
+   "dur": 0.007,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "context": "Preciso saber o percentual de votos válidos de Lula para Presidente em Natal. Isso envolve encontrar os totais de votos válidos para Lula e o total de votos válidos em Natal, depois calcular o percentual.",
+    "coworker": "buscador",
+    "task": "Buscar os totais de votos válidos para Lula para Presidente e o total de votos válidos em Natal."
+   },
+   "saida": "O total de votos válidos para Lula para Presidente em Natal é **56.0%** do total de votos válidos em Natal. O total de votos válidos em Natal é **460.999**. Portanto, o percentual de votos válidos de Lula para Presidente em Natal é **56.0%**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 132.963,
+   "dur": 11.298,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "O percentual de votos válidos de Lula para Presidente em Natal é **56.0%**, com um total de **460.999** votos válidos em Natal.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

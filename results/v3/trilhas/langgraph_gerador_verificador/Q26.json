@@ -1,0 +1,229 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q26",
+ "pergunta": "Em quantas seções de Mossoró o mais votado para Presidente e o mais votado para Governador são de partidos diferentes?",
+ "resposta": "Em Mossoró, em 98,22% das seções analisadas, o mais votado para Presidente e o mais votado para Governador são de partidos diferentes. Foram analisadas 563 seções, e 553 delas apresentaram essa divergência partidária.\n\nAs combinações mais comuns foram:\n- **LULA + ALLYSON**: 551 seções\n- **FLAVIO BOLSONARO + ALLYSON**: 2 seções\n\nAs seções com maior divergência partidária incluem:\n1. **Zona 34, Seção 228**: LULA (Presidente) e ALLYSON (Governador)\n2. **Zona 34, Seção 237**: LULA (Presidente) e ALLYSON (Governador)\n3. **Zona 34, Seção 235**: LULA (Presidente) e ALLYSON (Governador)\n4. **Zona 33, Seção 277**: LULA (Presidente) e ALLYSON (Governador)\n5. **Zona 33, Seção 279**: LULA (Presidente) e ALLYSON (Governador)\n6. **Zona 34, Seção 135**: LULA (Presidente) e ALLYSON (Governador)\n7. **Zona 34, Seção 316**: LULA (Presidente) e ALLYSON (Governador)\n8. **Zona 34, Seção 230**: LULA (Presidente) e ALLYSON (Governador)\n9. **Zona 34, Seção 231**: LULA (Presidente) e ALLYSON (Governador)\n10. **Zona 34, Seção 242**: LULA (Presidente) e ALLYSON (Governador)",
+ "trilha": [
+  {
+   "t": 6.619,
+   "dur": 6.619,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "voto_cruzado",
+     "args": {
+      "municipio": "Mossoró",
+      "top_n": 10
+     }
+    }
+   ],
+   "tokens_in": 1643,
+   "tokens_out": 35
+  },
+  {
+   "t": 10.021,
+   "dur": 3.402,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "municipio": "Mossoró",
+    "top_n": 10
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"filtros\\\":{\\\"municipio\\\":\\\"Mossoró\\\",\\\"zona\\\":null},\\\"secoes_analisadas\\\":563,\\\"secoes_cruzadas\\\":553,\\\"percentual\\\":98.22,\\\"combinacoes\\\":{\\\"LULA + ALLYSON\\\":551,\\\"FLAVIO BOLSONARO + ALLYSON\\\":2},\\\"secoes\\\":[{\\\"zona\\\":34,\\\"secao\\\":228,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":64.0,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":54.96},{\\\"zona\\\":34,\\\"secao\\\":237,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":51.59,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":53.26},{\\\"zona\\\":34,\\\"secao\\\":235,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":24.43,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":77.14},{\\\"zona\\\":33,\\\"secao\\\":277,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":50.82,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":50.0},{\\\"zona\\\":33,\\\"secao\\\":279,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":60.95,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":37.8},{\\\"zona\\\":34,\\\"secao\\\":135,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":49.29,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":48.23},{\\\"zona\\\":34,\\\"secao\\\":316,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":42.22,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":53.19},{\\\"zona\\\":34,\\\"secao\\\":230,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":70.27,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":23.21},{\\\"zona\\\":34,\\\"secao\\\":231,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":62.7,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":29.69},{\\\"zona\\\":34,\\\"secao\\\":242,\\\"municipio\\\":\\\"MOSSORÓ\\\",\\\"presidente\\\":\\\"LULA\\\",\\\"margem_presidente_pp\\\":54.95,\\\"governador\\\":\\\"ALLYSON\\\",\\\"margem_governador_pp\\\":33.92}]}\", \"id\": \"lc_59b9e5b1-e34f-4182-b41b-eb2395ce5e8d\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 92.405,
+   "dur": 82.384,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Em Mossoró, em 98,22% das seções analisadas, o mais votado para Presidente e o mais votado para Governador são de partidos diferentes. Foram analisadas 563 seções, e 553 delas apresentaram essa divergência partidária.\n\nAs combinações mais comuns foram:\n- **LULA + ALLYSON**: 551 seções\n- **FLAVIO BOLSONARO + ALLYSON**: 2 seções\n\nAs seções com maior divergência partidária incluem:\n1. **Zona 34, Seção 228**: LULA (Presidente) e ALLYSON (Governador)\n2. **Zona 34, Seção 237**: LULA (Presidente) e ALLYSON (Governador)\n3. **Zona 34, Seção 235**: LULA (Presidente) e ALLYSON (Governador)\n4. **Zona 33, Seção 277**: LULA (Presidente) e ALLYSON (Governador)\n5. **Zona 33, Seção 279**: LULA (Presidente) e ALLYSON (Governador)\n6. **Zona 34, Seção 135**: LULA (Presidente) e ALLYSON (Governador)\n7. **Zona 34, Seção 316**: LULA (Presidente) e ALLYSON (Governador)\n8. **Zona 34, Seção 230**: LULA (Presidente) e ALLYSON (Governador)\n9. **Zona 34, Seção 231**: LULA (Presidente) e ALLYSON (Governador)\n10. **Zona 34, Seção 242**: LULA (Presidente) e ALLYSON (Governador)",
+   "pedidos": null,
+   "tokens_in": 2373,
+   "tokens_out": 429
+  },
+  {
+   "t": 95.755,
+   "dur": 3.35,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 33,
+    "secao": 277
+   },
+   "saida": "{\"zona\":33,\"secao\":277,\"municipio\":\"MOSSORÓ\",\"aptos\":374,\"comparecimento\":328,\"abstencoes\":46,\"sem_biometria\":30,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":312},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":11},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":305},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":21}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 99.261,
+   "dur": 3.506,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 33,
+    "secao": 279
+   },
+   "saida": "{\"zona\":33,\"secao\":279,\"municipio\":\"MOSSORÓ\",\"aptos\":226,\"comparecimento\":215,\"abstencoes\":11,\"sem_biometria\":23,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":209},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":210},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":2}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 102.039,
+   "dur": 2.778,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 34,
+    "secao": 135
+   },
+   "saida": "{\"zona\":34,\"secao\":135,\"municipio\":\"MOSSORÓ\",\"aptos\":329,\"comparecimento\":293,\"abstencoes\":36,\"sem_biometria\":25,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":282},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":280},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":11}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 105.331,
+   "dur": 3.292,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 34,
+    "secao": 228
+   },
+   "saida": "{\"zona\":34,\"secao\":228,\"municipio\":\"MOSSORÓ\",\"aptos\":299,\"comparecimento\":268,\"abstencoes\":31,\"sem_biometria\":22,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":262},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":6},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":250},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":12}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 108.63,
+   "dur": 3.3,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 34,
+    "secao": 230
+   },
+   "saida": "{\"zona\":34,\"secao\":230,\"municipio\":\"MOSSORÓ\",\"aptos\":265,\"comparecimento\":234,\"abstencoes\":31,\"sem_biometria\":24,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":224},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":7},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":1},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":222},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":11}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 111.435,
+   "dur": 2.805,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 34,
+    "secao": 231
+   },
+   "saida": "{\"zona\":34,\"secao\":231,\"municipio\":\"MOSSORÓ\",\"aptos\":303,\"comparecimento\":263,\"abstencoes\":40,\"sem_biometria\":20,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":256},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":1},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":252},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 114.358,
+   "dur": 2.923,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 34,
+    "secao": 235
+   },
+   "saida": "{\"zona\":34,\"secao\":235,\"municipio\":\"MOSSORÓ\",\"aptos\":368,\"comparecimento\":321,\"abstencoes\":47,\"sem_biometria\":24,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":315},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":6},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":307},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 117.189,
+   "dur": 2.831,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 34,
+    "secao": 237
+   },
+   "saida": "{\"zona\":34,\"secao\":237,\"municipio\":\"MOSSORÓ\",\"aptos\":318,\"comparecimento\":270,\"abstencoes\":48,\"sem_biometria\":21,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":2},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":261},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":7},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":6},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":252},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":12}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 120.012,
+   "dur": 2.823,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 34,
+    "secao": 242
+   },
+   "saida": "{\"zona\":34,\"secao\":242,\"municipio\":\"MOSSORÓ\",\"aptos\":275,\"comparecimento\":232,\"abstencoes\":43,\"sem_biometria\":37,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":227},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":1},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":222},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 122.875,
+   "dur": 2.863,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 34,
+    "secao": 316
+   },
+   "saida": "{\"zona\":34,\"secao\":316,\"municipio\":\"MOSSORÓ\",\"aptos\":118,\"comparecimento\":97,\"abstencoes\":21,\"sem_biometria\":7,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":94},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":1},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":90},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":6}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 321.657,
+   "dur": 198.782,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 3862,
+   "tokens_out": 689
+  },
+  {
+   "t": 321.657,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

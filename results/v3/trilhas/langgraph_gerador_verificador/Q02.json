@@ -1,0 +1,94 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q02",
+ "pergunta": "Quais os dados de comparecimento da seção 504 da zona 3?",
+ "resposta": "A seção 504 da zona 3 teve os seguintes dados de comparecimento:\n\n- **Aptos**: 476 eleitores\n- **Comparecimento**: 435 eleitores\n- **Abstenções**: 41 eleitores\n- **Sem biometria válida**: 43 eleitores\n\nOs votos distribuídos foram:\n\n- **Governador**:\n  - Branco: 14 votos\n  - Nominal: 411 votos\n  - Nulo: 10 votos\n\n- **Presidente**:\n  - Branco: 5 votos\n  - Nominal: 423 votos\n  - Nulo: 7 votos",
+ "trilha": [
+  {
+   "t": 5.705,
+   "dur": 5.705,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "secao": "504",
+      "zona": "3"
+     }
+    }
+   ],
+   "tokens_in": 1633,
+   "tokens_out": 31
+  },
+  {
+   "t": 8.405,
+   "dur": 2.7,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": "504",
+    "zona": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":3,\\\"secao\\\":504,\\\"municipio\\\":\\\"NATAL\\\",\\\"aptos\\\":476,\\\"comparecimento\\\":435,\\\"abstencoes\\\":41,\\\"sem_biometria\\\":43,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":14},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":411},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":10},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":5},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":423},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":7}]}\", \"id\": \"lc_70a66b3c-6298-40d6-97da-4fdeb4d6b760\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 38.075,
+   "dur": 29.67,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 504 da zona 3 teve os seguintes dados de comparecimento:\n\n- **Aptos**: 476 eleitores\n- **Comparecimento**: 435 eleitores\n- **Abstenções**: 41 eleitores\n- **Sem biometria válida**: 43 eleitores\n\nOs votos distribuídos foram:\n\n- **Governador**:\n  - Branco: 14 votos\n  - Nominal: 411 votos\n  - Nulo: 10 votos\n\n- **Presidente**:\n  - Branco: 5 votos\n  - Nominal: 423 votos\n  - Nulo: 7 votos",
+   "pedidos": null,
+   "tokens_in": 1909,
+   "tokens_out": 165
+  },
+  {
+   "t": 40.76,
+   "dur": 2.685,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 504
+   },
+   "saida": "{\"zona\":3,\"secao\":504,\"municipio\":\"NATAL\",\"aptos\":476,\"comparecimento\":435,\"abstencoes\":41,\"sem_biometria\":43,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":14},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":411},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":423},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":7}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 102.605,
+   "dur": 61.845,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 922,
+   "tokens_out": 346
+  },
+  {
+   "t": 102.605,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

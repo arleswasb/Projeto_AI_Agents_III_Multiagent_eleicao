@@ -441,13 +441,75 @@ class MCPJudge:
                                 "justificativa_juiz": recovered2[1] or "Veredito recuperado da resposta final.",
                                 "consultas_juiz_mcp": consultas_mcp,
                             }
+                        try:
+                            completion = await self._call_llm_with_retry(
+                                messages, use_tools=False, json_object=True
+                            )
+                        except BadRequestError:
+                            evidencias = [
+                                m["content"] for m in messages if m.get("role") == "tool"
+                            ]
+                            resumo_mcp = "\n\n".join(
+                                f"CONSULTA MCP #{i + 1}:\n{ev}"
+                                for i, ev in enumerate(evidencias)
+                            )
+                            msgs_limpas = [
+                                {
+                                    "role": "system",
+                                    "content": (
+                                        "Você é um juiz auditor. Com base exclusivamente nos dados do MCP já coletados abaixo, "
+                                        'responda apenas com um JSON válido: {"veredito_juiz": true, "justificativa_juiz": "..."}. '
+                                        "Não chame nenhuma ferramenta."
+                                    ),
+                                },
+                                {
+                                    "role": "user",
+                                    "content": messages[1]["content"]
+                                    + (
+                                        f"\n\nDADOS JÁ COLETADOS DO MCP:\n{resumo_mcp}"
+                                        if resumo_mcp
+                                        else ""
+                                    ),
+                                },
+                            ]
+                            completion = await self._call_llm_with_retry(
+                                msgs_limpas, use_tools=False, json_object=False
+                            )
+                else:
+                    try:
                         completion = await self._call_llm_with_retry(
                             messages, use_tools=False, json_object=True
                         )
-                else:
-                    completion = await self._call_llm_with_retry(
-                        messages, use_tools=False, json_object=True
-                    )
+                    except BadRequestError:
+                        evidencias = [
+                            m["content"] for m in messages if m.get("role") == "tool"
+                        ]
+                        resumo_mcp = "\n\n".join(
+                            f"CONSULTA MCP #{i + 1}:\n{ev}"
+                            for i, ev in enumerate(evidencias)
+                        )
+                        msgs_limpas = [
+                            {
+                                "role": "system",
+                                "content": (
+                                    "Você é um juiz auditor. Com base exclusivamente nos dados do MCP já coletados abaixo, "
+                                    'responda apenas com um JSON válido: {"veredito_juiz": true, "justificativa_juiz": "..."}. '
+                                    "Não chame nenhuma ferramenta."
+                                ),
+                            },
+                            {
+                                "role": "user",
+                                "content": messages[1]["content"]
+                                + (
+                                    f"\n\nDADOS JÁ COLETADOS DO MCP:\n{resumo_mcp}"
+                                    if resumo_mcp
+                                    else ""
+                                ),
+                            },
+                        ]
+                        completion = await self._call_llm_with_retry(
+                            msgs_limpas, use_tools=False, json_object=False
+                        )
             msg = completion.choices[0].message
             tool_calls = getattr(msg, "tool_calls", None) or []
 

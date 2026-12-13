@@ -1,0 +1,129 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q21",
+ "pergunta": "Quem venceu a eleição para Governador no RN e com quantos votos?",
+ "resposta": "CADU DE LULA (PT) venceu a eleição para Governador no Rio Grande do Norte (RN) com **1.073.024 votos**, sendo eleito com **50.77% dos votos válidos**. A diferença de votos entre ele e ALLYSON (UNIÃO) foi de **32.625 votos**.",
+ "trilha": [
+  {
+   "t": 19.256,
+   "dur": 19.256,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_9aow5e8g', 'function': {'arguments': '{\"task\":\"Obtenha os resultados totais por candidato na eleição para Governador no RN.\",\"context\":\"Preciso saber quem venceu a eleição para Governador no RN e com quantos votos. Para isso, preciso que o buscador me forneça os resultados totais por candidato na eleição para Governador no RN.\",\"coworker\":\"buscador\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 19.258,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "task": "Obtenha os resultados totais por candidato na eleição para Governador no RN.",
+    "context": "Preciso saber quem venceu a eleição para Governador no RN e com quantos votos. Para isso, preciso que o buscador me forneça os resultados totais por candidato na eleição para Governador no RN.",
+    "coworker": "buscador"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 27.33,
+   "dur": 8.072,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_pkr5x2z9', 'function': {'arguments': '{\"cargo\":\"Governador\",\"municipio\":\"RN\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 27.368,
+   "dur": 0.038,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador",
+    "municipio": "RN"
+   },
+   "saida": "{\"error\":\"município 'RN' não encontrado no arquivo\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 32.828,
+   "dur": 5.46,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_eu4eyutx', 'function': {'arguments': '{\"cargo\":\"Governador\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 32.911,
+   "dur": 0.084,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador"
+   },
+   "saida": "{\"cargo\":\"Governador\",\"filtros\":{\"municipio\":null,\"zona\":null},\"candidatos\":[{\"candidato\":\"CADU DE LULA\",\"partido\":\"PT\",\"votos\":1073024,\"percentual_validos\":50.77},{\"candidato\":\"ALLYSON\",\"partido\":\"UNIÃO\",\"votos\":1040399,\"percentual_validos\":49.23}],\"votos_validos\":2113423,\"brancos\":35873,\"nulos\":80214,\"vencedor\":\"CADU DE LULA\",\"diferenca_votos\":32625}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 76.807,
+   "dur": 43.895,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A eleição para Governador no Rio Grande do Norte (RN) teve os seguintes resultados totais por candidato:\n\n- **CADU DE LULA** (PT):  \n  - **Votos**: 1.073.024  \n  - **Percentual dos válidos**: 50.77%  \n  - **Vencedor**: Sim  \n\n- **ALLYSON** (UNIÃO):  \n  - **Votos**: 1.040.399  \n  - **Percentual dos válidos**: 49.23%  \n\n### Totais Gerais:\n- **Votos válidos**: 2.113.423  \n- **Brancos**: 35.873  \n- **Nulos**: 80.214  \n- **Diferença de votos entre os dois candidatos**: 32.625  \n\nPortanto, **CADU DE LULA** venceu a eleição para Governador no RN.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 76.812,
+   "dur": 0.006,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "task": "Obtenha os resultados totais por candidato na eleição para Governador no RN.",
+    "context": "Preciso saber quem venceu a eleição para Governador no RN e com quantos votos. Para isso, preciso que o buscador me forneça os resultados totais por candidato na eleição para Governador no RN.",
+    "coworker": "buscador"
+   },
+   "saida": "A eleição para Governador no Rio Grande do Norte (RN) teve os seguintes resultados totais por candidato:\n\n- **CADU DE LULA** (PT):  \n  - **Votos**: 1.073.024  \n  - **Percentual dos válidos**: 50.77%  \n  - **Vencedor**: Sim  \n\n- **ALLYSON** (UNIÃO):  \n  - **Votos**: 1.040.399  \n  - **Percentual dos válidos**: 49.23%  \n\n### Totais Gerais:\n- **Votos válidos**: 2.113.423  \n- **Brancos**: 35.873  \n- **Nulos**: 80.214  \n- **Diferença de votos entre os dois candidatos**: 32.625  \n\nPortanto, **CADU DE LULA** venceu a eleição para Governador no RN.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 97.284,
+   "dur": 20.472,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "CADU DE LULA (PT) venceu a eleição para Governador no Rio Grande do Norte (RN) com **1.073.024 votos**, sendo eleito com **50.77% dos votos válidos**. A diferença de votos entre ele e ALLYSON (UNIÃO) foi de **32.625 votos**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

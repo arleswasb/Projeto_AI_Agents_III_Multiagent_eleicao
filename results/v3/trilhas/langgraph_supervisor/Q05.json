@@ -1,0 +1,180 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q05",
+ "pergunta": "Quais seções têm mais votos nulos no total geral?",
+ "resposta": "Os relatórios dos especialistas não fornecem informações sobre o número de votos nulos em cada seção eleitoral, apenas dados sobre eleitores sem biometria válida. Portanto, não é possível identificar quais seções têm mais votos nulos com base nas informações disponíveis.",
+ "trilha": [
+  {
+   "t": 4.601,
+   "dur": 4.601,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"total_sem_biometria\"}",
+   "pedidos": null,
+   "tokens_in": 241,
+   "tokens_out": 22
+  },
+  {
+   "t": 4.601,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "total_sem_biometria"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 23.955,
+   "dur": 19.353,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "total_sem_biometria",
+     "args": {}
+    }
+   ],
+   "tokens_in": 1423,
+   "tokens_out": 19
+  },
+  {
+   "t": 27.735,
+   "dur": 3.78,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "total_sem_biometria",
+   "entrada": {},
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_sem_biometria\\\":180838,\\\"total_aptos\\\":2659148,\\\"percentual\\\":6.8,\\\"secoes\\\":8115,\\\"filtros\\\":{\\\"zona\\\":null,\\\"municipio\\\":null}}\", \"id\": \"lc_85f0d09b-9481-4423-8112-94a9aab0f6f8\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 44.007,
+   "dur": 16.272,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de eleitores sem biometria válida no Rio Grande do Norte foi de **180.838**, representando **6,8%** do total de aptos, que foi de **2.659.148**. Esse total foi calculado com base em **8.115 seções eleitorais**.",
+   "pedidos": null,
+   "tokens_in": 1509,
+   "tokens_out": 80
+  },
+  {
+   "t": 49.362,
+   "dur": 5.355,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"total_sem_biometria\"}",
+   "pedidos": null,
+   "tokens_in": 320,
+   "tokens_out": 22
+  },
+  {
+   "t": 49.362,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "total_sem_biometria"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 52.907,
+   "dur": 3.545,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "total_sem_biometria",
+     "args": {}
+    }
+   ],
+   "tokens_in": 1423,
+   "tokens_out": 19
+  },
+  {
+   "t": 56.163,
+   "dur": 3.256,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "total_sem_biometria",
+   "entrada": {},
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_sem_biometria\\\":180838,\\\"total_aptos\\\":2659148,\\\"percentual\\\":6.8,\\\"secoes\\\":8115,\\\"filtros\\\":{\\\"zona\\\":null,\\\"municipio\\\":null}}\", \"id\": \"lc_fb8c12a7-e39a-4e8f-9c27-8788f0582d33\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 72.265,
+   "dur": 16.102,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de eleitores sem biometria válida no Rio Grande do Norte foi de **180.838**, representando **6,8%** do total de aptos, que foi de **2.659.148**. Esse total foi calculado com base em **8.115 seções eleitorais**.",
+   "pedidos": null,
+   "tokens_in": 1509,
+   "tokens_out": 80
+  },
+  {
+   "t": 91.565,
+   "dur": 19.301,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"answer\", \"tarefa\": \"A resposta é que os dados fornecidos não indicam quais seções específicas têm mais votos nulos. Apenas o total de eleitores sem biometria válida no estado foi informado. Para identificar as seções com mais votos nulos, seria necessário utilizar a ferramenta `voto_cruzado` ou `secoes_atipicas` para analisar os dados por seção.\"}",
+   "pedidos": null,
+   "tokens_in": 404,
+   "tokens_out": 106
+  },
+  {
+   "t": 91.565,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "A resposta é que os dados fornecidos não indicam quais seções específicas têm mais votos nulos. Apenas o total de eleitores sem biometria válida no estado foi informado. Para identificar as seções com mais votos nulos, seria necessário utilizar a ferramenta `voto_cruzado` ou `secoes_atipicas` para analisar os dados por seção."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 107.006,
+   "dur": 15.441,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "Os relatórios dos especialistas não fornecem informações sobre o número de votos nulos em cada seção eleitoral, apenas dados sobre eleitores sem biometria válida. Portanto, não é possível identificar quais seções têm mais votos nulos com base nas informações disponíveis.",
+   "pedidos": null,
+   "tokens_in": 806,
+   "tokens_out": 66
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q15",
+ "pergunta": "Qual o total de votos nominais no arquivo?",
+ "resposta": "O total de votos nominais no arquivo é de **4.264.428**, sendo **32.460** linhas registradas.",
+ "trilha": [
+  {
+   "t": 6.364,
+   "dur": 6.364,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_b9nu396z', 'function': {'arguments': '{\"tipo_voto\":\"Nominal\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.422,
+   "dur": 0.059,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Nominal"
+   },
+   "saida": "{\"total_votos\":4264428,\"tipo_voto\":\"Nominal\",\"cargo\":null,\"linhas\":32460}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 15.025,
+   "dur": 8.602,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos nominais no arquivo é de **4.264.428**, sendo **32.460** linhas registradas.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 25.316,
+   "dur": 10.291,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos nominais no arquivo é de **4.264.428**, sendo **32.460** linhas registradas.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

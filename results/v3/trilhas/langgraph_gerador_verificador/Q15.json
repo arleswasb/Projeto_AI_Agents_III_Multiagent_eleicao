@@ -1,0 +1,77 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q15",
+ "pergunta": "Qual o total de votos nominais no arquivo?",
+ "resposta": "O total de votos nominais no arquivo é **4.264.428**.",
+ "trilha": [
+  {
+   "t": 4.505,
+   "dur": 4.505,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "total_por_tipo",
+     "args": {
+      "tipo_voto": "Nominal"
+     }
+    }
+   ],
+   "tokens_in": 1625,
+   "tokens_out": 24
+  },
+  {
+   "t": 7.457,
+   "dur": 2.952,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Nominal"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_votos\\\":4264428,\\\"tipo_voto\\\":\\\"Nominal\\\",\\\"cargo\\\":null,\\\"linhas\\\":32460}\", \"id\": \"lc_8ae1c7f3-e471-4c01-8b8c-618e4043bf91\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 12.368,
+   "dur": 4.911,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos nominais no arquivo é **4.264.428**.",
+   "pedidos": null,
+   "tokens_in": 1693,
+   "tokens_out": 24
+  },
+  {
+   "t": 57.451,
+   "dur": 45.083,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"problemas\": []}",
+   "pedidos": null,
+   "tokens_in": 310,
+   "tokens_out": 335
+  },
+  {
+   "t": 57.451,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q02",
+ "pergunta": "Quais os dados de comparecimento da seção 504 da zona 3?",
+ "resposta": "A seção 504 da zona 3, localizada em Natal, apresenta os seguintes dados de comparecimento:\n\n- **Total de aptos**: 476 eleitores  \n- **Comparecimento**: 435 eleitores (91,3%)  \n- **Abstenções**: 41 eleitores (8,6%)  \n- **Eleitores sem biometria válida**: 43 eleitores (9,0%)  \n\nA seção registra um comparecimento elevado, com apenas 8,6% de abstenções, e a maioria dos eleitores votou nominalmente.",
+ "trilha": [
+  {
+   "t": 6.409,
+   "dur": 6.409,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"search_secoes?secao=504&zona=3\"}",
+   "pedidos": null,
+   "tokens_in": 247,
+   "tokens_out": 32
+  },
+  {
+   "t": 6.409,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "search_secoes?secao=504&zona=3"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 31.063,
+   "dur": 24.654,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 504 da zona 3 não foi encontrada com os parâmetros fornecidos. Por favor, forneça mais detalhes ou verifique se a seção e a zona estão corretas.",
+   "pedidos": null,
+   "tokens_in": 1433,
+   "tokens_out": 49
+  },
+  {
+   "t": 38.001,
+   "dur": 6.938,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{ \"proximo\": \"comparador\", \"tarefa\": \"detalhar_secao_secao_504_zona_3\" }",
+   "pedidos": null,
+   "tokens_in": 295,
+   "tokens_out": 34
+  },
+  {
+   "t": 38.001,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "comparador",
+   "entrada": {
+    "tarefa": "detalhar_secao_secao_504_zona_3"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 49.927,
+   "dur": 11.925,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "secao": "504",
+      "zona": "3"
+     }
+    }
+   ],
+   "tokens_in": 931,
+   "tokens_out": 31
+  },
+  {
+   "t": 53.179,
+   "dur": 3.253,
+   "tipo": "ferramenta",
+   "agente": "comparador",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": "504",
+    "zona": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":3,\\\"secao\\\":504,\\\"municipio\\\":\\\"NATAL\\\",\\\"aptos\\\":476,\\\"comparecimento\\\":435,\\\"abstencoes\\\":41,\\\"sem_biometria\\\":43,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":14},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":411},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":10},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":5},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":423},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":7}]}\", \"id\": \"lc_6fb7a0ed-6e03-4817-a687-be17517142cc\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 103.703,
+   "dur": 50.523,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 504, zona 3, localizada em Natal, possui os seguintes dados eleitorais:\n\n- **Total de aptos**: 476 eleitores\n- **Comparecimento**: 435 eleitores (91,3%)\n- **Abstenções**: 41 eleitores (8,6%)\n- **Eleitores sem biometria válida**: 43 eleitores (9,0%)\n\n### Votos por cargo e tipo:\n#### **Governador**\n- **Votos Brancos**: 14 (3,2%)\n- **Votos Nominais**: 411 (94,5%)\n- **Votos Nulos**: 10 (2,3%)\n\n#### **Presidente**\n- **Votos Brancos**: 5 (1,2%)\n- **Votos Nominais**: 423 (97,6%)\n- **Votos Nulos**: 7 (1,6%)\n\nA seção apresenta um comparecimento elevado, com apenas 8,6% de abstenções, e a maioria dos eleitores votou nominalmente.",
+   "pedidos": null,
+   "tokens_in": 1207,
+   "tokens_out": 258
+  },
+  {
+   "t": 116.473,
+   "dur": 12.771,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{ \"proximo\": \"answer\",\n  \"tarefa\": \"Resposta final com os dados de comparecimento da seção 504 da zona 3, conforme relatório do comparador.\" }",
+   "pedidos": null,
+   "tokens_in": 557,
+   "tokens_out": 47
+  },
+  {
+   "t": 116.473,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "Resposta final com os dados de comparecimento da seção 504 da zona 3, conforme relatório do comparador."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 148.409,
+   "dur": 31.936,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 504 da zona 3, localizada em Natal, apresenta os seguintes dados de comparecimento:\n\n- **Total de aptos**: 476 eleitores  \n- **Comparecimento**: 435 eleitores (91,3%)  \n- **Abstenções**: 41 eleitores (8,6%)  \n- **Eleitores sem biometria válida**: 43 eleitores (9,0%)  \n\nA seção registra um comparecimento elevado, com apenas 8,6% de abstenções, e a maioria dos eleitores votou nominalmente.",
+   "pedidos": null,
+   "tokens_in": 959,
+   "tokens_out": 143
+  }
+ ]
+}

@@ -1,23 +1,23 @@
 {
-  "timestamp_utc": "2026-12-07T14:53:17.622439+00:00",
-  "sistema_operacional": "macOS-27.2.1-arm64-arm-64bit",
+  "timestamp_utc": "2026-12-12T20:40:50.999833+00:00",
+  "sistema_operacional": "Windows-11-10.0.26300-SP0",
   "cpu": {
-    "modelo": "arm",
-    "nucleos_fisicos": 10,
-    "nucleos_logicos": 10
+    "modelo": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "nucleos_fisicos": 8,
+    "nucleos_logicos": 16
   },
-  "ram_total_gb": 16.0,
+  "ram_total_gb": 31.3,
   "gpu": null,
   "modelo_local": "qwen3:8b",
-  "quantizacao_modelo_local": "Q4_K_M",
+  "quantizacao_modelo_local": null,
   "provedor_juiz": "groq",
   "modelo_juiz": "openai/gpt-oss-120b",
   "versoes": {
-    "python": "3.12.9",
+    "python": "3.13.8",
     "langgraph": "1.2.20",
-    "crewai": "1.15.50",
+    "crewai": "1.15.44",
     "mcp": "1.30.0",
     "fastmcp": "4.1.4",
-    "pandas": "3.1.2"
+    "pandas": "3.1.1"
   }
 }

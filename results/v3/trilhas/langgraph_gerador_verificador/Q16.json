@@ -1,0 +1,77 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q16",
+ "pergunta": "Quantos votos brancos existem no total?",
+ "resposta": "No total, há **55.812 votos brancos** registrados.",
+ "trilha": [
+  {
+   "t": 4.612,
+   "dur": 4.612,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "total_por_tipo",
+     "args": {
+      "tipo_voto": "Branco"
+     }
+    }
+   ],
+   "tokens_in": 1625,
+   "tokens_out": 25
+  },
+  {
+   "t": 7.482,
+   "dur": 2.87,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Branco"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_votos\\\":55812,\\\"tipo_voto\\\":\\\"Branco\\\",\\\"cargo\\\":null,\\\"linhas\\\":15038}\", \"id\": \"lc_2deed5c7-7632-416f-a678-d950b81a935e\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 12.024,
+   "dur": 4.542,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "No total, há **55.812 votos brancos** registrados.",
+   "pedidos": null,
+   "tokens_in": 1693,
+   "tokens_out": 21
+  },
+  {
+   "t": 46.446,
+   "dur": 34.422,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 307,
+   "tokens_out": 252
+  },
+  {
+   "t": 46.446,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q15",
+ "pergunta": "Qual o total de votos nominais no arquivo?",
+ "resposta": "O total de votos nominais no arquivo é de **4.264.428** votos, registrados em todas as seções eleitorais do Rio Grande do Norte.",
+ "trilha": [
+  {
+   "t": 18.455,
+   "dur": 18.455,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_c87v98pz', 'function': {'arguments': '{\"context\":\"Preciso saber o total de votos nominais no arquivo. Isso envolve somar todos os votos nominais registrados em todas as seções eleitorais do Rio Grande do Norte.\",\"coworker\":\"buscador\",\"task\":\"Calcular o total de votos nominais em todas as seções eleitorais do Rio Grande do Norte.\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 18.456,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "context": "Preciso saber o total de votos nominais no arquivo. Isso envolve somar todos os votos nominais registrados em todas as seções eleitorais do Rio Grande do Norte.",
+    "coworker": "buscador",
+    "task": "Calcular o total de votos nominais em todas as seções eleitorais do Rio Grande do Norte."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 25.158,
+   "dur": 6.703,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_1qiitvr4', 'function': {'arguments': '{\"tipo_voto\":\"Nominal\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 25.194,
+   "dur": 0.036,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Nominal"
+   },
+   "saida": "{\"total_votos\":4264428,\"tipo_voto\":\"Nominal\",\"cargo\":null,\"linhas\":32460}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 33.31,
+   "dur": 8.115,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos nominais em todas as seções eleitorais do Rio Grande do Norte é de **4.264.428** votos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 33.317,
+   "dur": 0.008,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "context": "Preciso saber o total de votos nominais no arquivo. Isso envolve somar todos os votos nominais registrados em todas as seções eleitorais do Rio Grande do Norte.",
+    "coworker": "buscador",
+    "task": "Calcular o total de votos nominais em todas as seções eleitorais do Rio Grande do Norte."
+   },
+   "saida": "O total de votos nominais em todas as seções eleitorais do Rio Grande do Norte é de **4.264.428** votos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 43.297,
+   "dur": 9.98,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos nominais no arquivo é de **4.264.428** votos, registrados em todas as seções eleitorais do Rio Grande do Norte.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

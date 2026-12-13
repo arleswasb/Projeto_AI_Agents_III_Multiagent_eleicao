@@ -1,0 +1,118 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q18",
+ "pergunta": "Entre as seções 505 e 500 da zona 3, qual possui mais votos nulos no total geral?",
+ "resposta": "A seção 3/500 não foi encontrada. Por favor, verifique se os dados estão corretos ou se há algum erro na informação fornecida. Se houver dúvidas ou necessidade de mais detalhes, estou à disposição para ajudar.",
+ "trilha": [
+  {
+   "t": 23.934,
+   "dur": 23.934,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_5bq0qee5', 'function': {'arguments': '{\"context\":\"Preciso saber qual das seções 505 e 500 da zona 3 possui mais votos nulos no total geral. Para isso, preciso que o comparador detalhe as seções 505 e 500 da zona 3 e compare os votos nulos.\",\"coworker\":\"comparador\",\"task\":\"detalhe_secoes e compare_secoes para secoes 505 e 500 da zona 3, com foco em votos nulos\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 23.935,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "comparador",
+   "entrada": {
+    "context": "Preciso saber qual das seções 505 e 500 da zona 3 possui mais votos nulos no total geral. Para isso, preciso que o comparador detalhe as seções 505 e 500 da zona 3 e compare os votos nulos.",
+    "coworker": "comparador",
+    "task": "detalhe_secoes e compare_secoes para secoes 505 e 500 da zona 3, com foco em votos nulos"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 47.46,
+   "dur": 23.526,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_lglsbgv0', 'function': {'arguments': '{\"zona\":\"3\",\"secao\":\"505\"}', 'name': 'compare_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 64.391,
+   "dur": 16.931,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_td9d584l', 'function': {'arguments': '{\"secao_b\":\"500\",\"tipo_voto\":\"Nulo\",\"zona_a\":\"3\",\"secao_a\":\"505\",\"zona_b\":\"3\"}', 'name': 'compare_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 64.417,
+   "dur": 0.026,
+   "tipo": "ferramenta",
+   "agente": "comparador",
+   "nome": "compare_secoes",
+   "entrada": {
+    "secao_b": "500",
+    "tipo_voto": "Nulo",
+    "zona_a": "3",
+    "secao_a": "505",
+    "zona_b": "3"
+   },
+   "saida": "{\"error\":\"seção 3/500 não encontrada\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 76.396,
+   "dur": 11.978,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 3/500 não foi encontrada. Por favor, verifique se os dados estão corretos ou se há algum erro na informação fornecida. Se houver dúvidas ou necessidade de mais detalhes, estou à disposição para ajudar.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 76.405,
+   "dur": 0.009,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "context": "Preciso saber qual das seções 505 e 500 da zona 3 possui mais votos nulos no total geral. Para isso, preciso que o comparador detalhe as seções 505 e 500 da zona 3 e compare os votos nulos.",
+    "coworker": "comparador",
+    "task": "detalhe_secoes e compare_secoes para secoes 505 e 500 da zona 3, com foco em votos nulos"
+   },
+   "saida": "A seção 3/500 não foi encontrada. Por favor, verifique se os dados estão corretos ou se há algum erro na informação fornecida. Se houver dúvidas ou necessidade de mais detalhes, estou à disposição para ajudar.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 90.245,
+   "dur": 13.841,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 3/500 não foi encontrada. Por favor, verifique se os dados estão corretos ou se há algum erro na informação fornecida. Se houver dúvidas ou necessidade de mais detalhes, estou à disposição para ajudar.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q31",
+ "pergunta": "Qual seção da zona 3 teve o menor comparecimento?",
+ "resposta": "A seção 399 da zona 3 teve o menor comparecimento, com 245 eleitores.",
+ "trilha": [
+  {
+   "t": 9.632,
+   "dur": 9.632,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "zona": "3",
+      "ordenar_por": "comparecimento",
+      "ordem": "asc",
+      "top_n": 1
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 46
+  },
+  {
+   "t": 13.612,
+   "dur": 3.979,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "search_secoes",
+   "entrada": {
+    "zona": "3",
+    "ordenar_por": "comparecimento",
+    "ordem": "asc",
+    "top_n": 1
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":312,\\\"resumo\\\":\\\"312 seções atendem ao filtro. Abaixo, as 1 primeiras ordenadas por comparecimento (asc).\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":null,\\\"zona\\\":\\\"3\\\",\\\"municipio\\\":null,\\\"cargo\\\":null,\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"comparecimento\\\",\\\"ordem\\\":\\\"asc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":399,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":490,\\\"COMPARECIMENTO\\\":245}]}\", \"id\": \"lc_6a0edc3d-d2eb-412a-ba38-0e335171387c\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 22.825,
+   "dur": 9.214,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 399 da zona 3 teve o menor comparecimento, com 245 eleitores.",
+   "pedidos": null,
+   "tokens_in": 1811,
+   "tokens_out": 29
+  },
+  {
+   "t": 26.555,
+   "dur": 3.73,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 399
+   },
+   "saida": "{\"zona\":3,\"secao\":399,\"municipio\":\"NATAL\",\"aptos\":311,\"comparecimento\":245,\"abstencoes\":66,\"sem_biometria\":15,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":232},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":8},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":4},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":238},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":3}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 69.555,
+   "dur": 43.0,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 690,
+   "tokens_out": 184
+  },
+  {
+   "t": 69.555,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

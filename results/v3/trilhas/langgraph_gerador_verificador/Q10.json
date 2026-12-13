@@ -1,0 +1,115 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q10",
+ "pergunta": "Entre as seções 505 e 504 da zona 3, qual possui MENOS votos nulos no total geral (Governador + Presidente)?",
+ "resposta": "A seção **3/505** possui **14 votos nulos**, enquanto a seção **3/504** tem **17 votos nulos**. Portanto, a seção com **menos votos nulos** é a **3/505**.",
+ "trilha": [
+  {
+   "t": 9.799,
+   "dur": 9.799,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "compare_secoes",
+     "args": {
+      "secao_a": "504",
+      "secao_b": "505",
+      "tipo_voto": "Nulo",
+      "zona_a": "3",
+      "zona_b": "3"
+     }
+    }
+   ],
+   "tokens_in": 1649,
+   "tokens_out": 60
+  },
+  {
+   "t": 12.69,
+   "dur": 2.89,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "compare_secoes",
+   "entrada": {
+    "secao_a": "504",
+    "secao_b": "505",
+    "tipo_voto": "Nulo",
+    "zona_a": "3",
+    "zona_b": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"resposta\\\":\\\"3/504 tem mais votos: 17 vs 14\\\",\\\"secoes\\\":[{\\\"chave\\\":\\\"3/504\\\",\\\"NR_ZONA\\\":3,\\\"NR_SECAO\\\":504,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_APTOS\\\":476,\\\"QT_COMPARECIMENTO\\\":435,\\\"QT_ABSTENCOES\\\":41,\\\"votos_por_cargo\\\":{\\\"Governador\\\":10,\\\"Presidente\\\":7},\\\"total_votos\\\":17,\\\"AGREGADA\\\":false,\\\"DS_SECOES_AGREGADAS\\\":\\\"#NULO#\\\"},{\\\"chave\\\":\\\"3/505\\\",\\\"NR_ZONA\\\":3,\\\"NR_SECAO\\\":505,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_APTOS\\\":460,\\\"QT_COMPARECIMENTO\\\":432,\\\"QT_ABSTENCOES\\\":28,\\\"votos_por_cargo\\\":{\\\"Governador\\\":9,\\\"Presidente\\\":5},\\\"total_votos\\\":14,\\\"AGREGADA\\\":false,\\\"DS_SECOES_AGREGADAS\\\":\\\"#NULO#\\\"}],\\\"best\\\":{\\\"mais_aptos\\\":[\\\"3/504\\\"],\\\"mais_comparecimento\\\":[\\\"3/504\\\"],\\\"mais_abstencoes\\\":[\\\"3/504\\\"],\\\"mais_votos\\\":[\\\"3/504\\\"]},\\\"tipo_voto_aplicado\\\":\\\"Nulo\\\"}\", \"id\": \"lc_19eab1f2-bdc0-4070-8d71-c5e7795c5368\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 29.188,
+   "dur": 16.499,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção **3/505** possui **14 votos nulos**, enquanto a seção **3/504** tem **17 votos nulos**. Portanto, a seção com **menos votos nulos** é a **3/505**.",
+   "pedidos": null,
+   "tokens_in": 2010,
+   "tokens_out": 66
+  },
+  {
+   "t": 32.049,
+   "dur": 2.861,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 504
+   },
+   "saida": "{\"zona\":3,\"secao\":504,\"municipio\":\"NATAL\",\"aptos\":476,\"comparecimento\":435,\"abstencoes\":41,\"sem_biometria\":43,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":14},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":411},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":423},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":7}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 35.066,
+   "dur": 3.017,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 505
+   },
+   "saida": "{\"zona\":3,\"secao\":505,\"municipio\":\"NATAL\",\"aptos\":460,\"comparecimento\":432,\"abstencoes\":28,\"sem_biometria\":39,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":414},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":424},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":5}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 93.672,
+   "dur": 58.606,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 1181,
+   "tokens_out": 283
+  },
+  {
+   "t": 93.672,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q20",
+ "pergunta": "Qual é a capital do Rio Grande do Norte?",
+ "resposta": "A capital do Rio Grande do Norte é Natal.",
+ "trilha": [
+  {
+   "t": 2.682,
+   "dur": 2.682,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A capital do Rio Grande do Norte é Natal.",
+   "pedidos": null,
+   "tokens_in": 1623,
+   "tokens_out": 11
+  },
+  {
+   "t": 19.841,
+   "dur": 17.159,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 248,
+   "tokens_out": 128
+  },
+  {
+   "t": 19.841,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

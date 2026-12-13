@@ -1,0 +1,84 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q17",
+ "pergunta": "Qual é a cor da seção 999 da zona 3?",
+ "resposta": "A seção 999 da zona 3 não foi encontrada nos dados disponíveis. Por favor, verifique se a seção e a zona estão corretas ou forneça mais detalhes sobre o que você está buscando.",
+ "trilha": [
+  {
+   "t": 6.196,
+   "dur": 6.196,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"search_secoes?secao=999&zona=3\"}",
+   "pedidos": null,
+   "tokens_in": 243,
+   "tokens_out": 32
+  },
+  {
+   "t": 6.196,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "search_secoes?secao=999&zona=3"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 15.944,
+   "dur": 9.748,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 999 da zona 3 não foi encontrada nos dados disponíveis. Por favor, verifique se a seção e a zona estão corretas ou forneça mais detalhes sobre o que você está buscando.",
+   "pedidos": null,
+   "tokens_in": 1433,
+   "tokens_out": 51
+  },
+  {
+   "t": 28.04,
+   "dur": 12.096,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"answer\", \"tarefa\": \"A seção 999 da zona 3 não foi encontrada nos dados disponíveis. Por favor, verifique se a seção e a zona estão corretas ou forneça mais detalhes sobre o que você está buscando.\"}",
+   "pedidos": null,
+   "tokens_in": 293,
+   "tokens_out": 65
+  },
+  {
+   "t": 28.04,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "A seção 999 da zona 3 não foi encontrada nos dados disponíveis. Por favor, verifique se a seção e a zona estão corretas ou forneça mais detalhes sobre o que você está buscando."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 38.272,
+   "dur": 10.231,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 999 da zona 3 não foi encontrada nos dados disponíveis. Por favor, verifique se a seção e a zona estão corretas ou forneça mais detalhes sobre o que você está buscando.",
+   "pedidos": null,
+   "tokens_in": 695,
+   "tokens_out": 51
+  }
+ ]
+}

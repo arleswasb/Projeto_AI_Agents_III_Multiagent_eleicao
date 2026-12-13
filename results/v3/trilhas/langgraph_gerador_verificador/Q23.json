@@ -1,0 +1,81 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q23",
+ "pergunta": "Qual o percentual de votos válidos de Lula para Presidente em Natal?",
+ "resposta": "O percentual de votos válidos de Lula para Presidente em Natal foi de **56,0%**.",
+ "trilha": [
+  {
+   "t": 6.489,
+   "dur": 6.489,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "resultado_candidatos",
+     "args": {
+      "cargo": "Presidente",
+      "municipio": "Natal",
+      "zona": ""
+     }
+    }
+   ],
+   "tokens_in": 1631,
+   "tokens_out": 37
+  },
+  {
+   "t": 9.566,
+   "dur": 3.077,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Presidente",
+    "municipio": "Natal",
+    "zona": ""
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"cargo\\\":\\\"Presidente\\\",\\\"filtros\\\":{\\\"municipio\\\":\\\"Natal\\\",\\\"zona\\\":null},\\\"candidatos\\\":[{\\\"candidato\\\":\\\"LULA\\\",\\\"partido\\\":\\\"PT\\\",\\\"votos\\\":258155,\\\"percentual_validos\\\":56.0},{\\\"candidato\\\":\\\"FLAVIO BOLSONARO\\\",\\\"partido\\\":\\\"PL\\\",\\\"votos\\\":202844,\\\"percentual_validos\\\":44.0}],\\\"votos_validos\\\":460999,\\\"brancos\\\":4221,\\\"nulos\\\":12681,\\\"vencedor\\\":\\\"LULA\\\",\\\"diferenca_votos\\\":55311}\", \"id\": \"lc_c2ce8581-f5b9-4a0f-9836-6a0137169292\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 17.342,
+   "dur": 7.776,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "O percentual de votos válidos de Lula para Presidente em Natal foi de **56,0%**.",
+   "pedidos": null,
+   "tokens_in": 1820,
+   "tokens_out": 27
+  },
+  {
+   "t": 48.185,
+   "dur": 30.843,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 444,
+   "tokens_out": 202
+  },
+  {
+   "t": 48.185,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

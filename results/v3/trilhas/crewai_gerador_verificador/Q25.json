@@ -1,0 +1,56 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q25",
+ "pergunta": "Em qual município Allyson teve o maior percentual de votos válidos para Governador?",
+ "resposta": "A resposta correta é: O candidato Allyson não está registrado no sistema como um candidato válido para o cargo de Governador. Portanto, não é possível obter informações sobre o percentual de votos válidos para Governador relacionado a Allyson.",
+ "trilha": [
+  {
+   "t": 8.04,
+   "dur": 8.04,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_qyyps6ix', 'function': {'arguments': '{\"cargo\":\"Governador\",\"candidato\":\"Allyson\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 18.907,
+   "dur": 10.868,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_eq6zhhgj', 'function': {'arguments': '{\"cargo\":\"Governador\",\"candidato\":\"Allyson\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 33.352,
+   "dur": 14.445,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "O candidato Allyson não está registrado no sistema como um candidato válido para o cargo de Governador. Portanto, não é possível obter informações sobre o percentual de votos válidos para Governador relacionado a Allyson.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 47.44,
+   "dur": 14.088,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A resposta correta é: O candidato Allyson não está registrado no sistema como um candidato válido para o cargo de Governador. Portanto, não é possível obter informações sobre o percentual de votos válidos para Governador relacionado a Allyson.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

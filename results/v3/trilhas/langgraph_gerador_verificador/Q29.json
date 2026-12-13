@@ -1,0 +1,94 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q29",
+ "pergunta": "Qual foi a última seção do estado a encerrar a votação?",
+ "resposta": "A última seção do estado a encerrar a votação foi a **seção 115 da zona 9**, localizada no município de **Tibau do Sul**, com encerramento às **19h02min** do dia **25 de outubro de 2026**.",
+ "trilha": [
+  {
+   "t": 8.026,
+   "dur": 8.026,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secoes_atipicas",
+     "args": {
+      "criterio": "encerramento_tardio",
+      "top_n": 1
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 37
+  },
+  {
+   "t": 11.83,
+   "dur": 3.803,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "secoes_atipicas",
+   "entrada": {
+    "criterio": "encerramento_tardio",
+    "top_n": 1
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"criterio\\\":\\\"encerramento_tardio\\\",\\\"total_secoes\\\":8115,\\\"secoes\\\":[{\\\"zona\\\":9,\\\"secao\\\":115,\\\"municipio\\\":\\\"TIBAU DO SUL\\\",\\\"encerramento\\\":\\\"2026-10-25 19:02:01\\\"}]}\", \"id\": \"lc_6443ba79-a76e-4285-b68e-f1b1150a1798\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 27.074,
+   "dur": 15.244,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A última seção do estado a encerrar a votação foi a **seção 115 da zona 9**, localizada no município de **Tibau do Sul**, com encerramento às **19h02min** do dia **25 de outubro de 2026**.",
+   "pedidos": null,
+   "tokens_in": 1745,
+   "tokens_out": 69
+  },
+  {
+   "t": 30.859,
+   "dur": 3.785,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 9,
+    "secao": 115
+   },
+   "saida": "{\"zona\":9,\"secao\":115,\"municipio\":\"TIBAU DO SUL\",\"aptos\":373,\"comparecimento\":317,\"abstencoes\":56,\"sem_biometria\":7,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":10},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":295},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":12},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":313},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":1}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 73.414,
+   "dur": 42.554,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 665,
+   "tokens_out": 182
+  },
+  {
+   "t": 73.414,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

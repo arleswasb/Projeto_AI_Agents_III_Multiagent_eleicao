@@ -1,0 +1,94 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q01",
+ "pergunta": "Me dá os detalhes da seção 505 da zona 3.",
+ "resposta": "Aqui estão os detalhes da seção 505 da zona 3:\n\n- **Município**: Natal\n- **Total de aptos**: 460\n- **Comparecimento**: 432\n- **Abstenções**: 28\n- **Eleitores sem biometria válida**: 39\n\n### Votos por cargo e tipo:\n#### Governador:\n- **Branco**: 9\n- **Nominal**: 414\n- **Nulo**: 9\n\n#### Presidente:\n- **Branco**: 3\n- **Nominal**: 424\n- **Nulo**: 5",
+ "trilha": [
+  {
+   "t": 44.488,
+   "dur": 44.488,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "secao": "505",
+      "zona": "3"
+     }
+    }
+   ],
+   "tokens_in": 1630,
+   "tokens_out": 31
+  },
+  {
+   "t": 47.655,
+   "dur": 3.167,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": "505",
+    "zona": "3"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":3,\\\"secao\\\":505,\\\"municipio\\\":\\\"NATAL\\\",\\\"aptos\\\":460,\\\"comparecimento\\\":432,\\\"abstencoes\\\":28,\\\"sem_biometria\\\":39,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":9},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":414},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":9},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":3},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":424},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":5}]}\", \"id\": \"lc_f8d7a3d3-e17d-4d54-93b6-1839f2498369\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 74.376,
+   "dur": 26.721,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui estão os detalhes da seção 505 da zona 3:\n\n- **Município**: Natal\n- **Total de aptos**: 460\n- **Comparecimento**: 432\n- **Abstenções**: 28\n- **Eleitores sem biometria válida**: 39\n\n### Votos por cargo e tipo:\n#### Governador:\n- **Branco**: 9\n- **Nominal**: 414\n- **Nulo**: 9\n\n#### Presidente:\n- **Branco**: 3\n- **Nominal**: 424\n- **Nulo**: 5",
+   "pedidos": null,
+   "tokens_in": 1904,
+   "tokens_out": 145
+  },
+  {
+   "t": 77.024,
+   "dur": 2.648,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 505
+   },
+   "saida": "{\"zona\":3,\"secao\":505,\"municipio\":\"NATAL\",\"aptos\":460,\"comparecimento\":432,\"abstencoes\":28,\"sem_biometria\":39,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":414},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":9},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":3},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":424},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":5}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 123.529,
+   "dur": 46.505,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 895,
+   "tokens_out": 240
+  },
+  {
+   "t": 123.529,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

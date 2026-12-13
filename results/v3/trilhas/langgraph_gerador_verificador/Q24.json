@@ -1,0 +1,81 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q24",
+ "pergunta": "Quais são os 3 municípios com a maior taxa de abstenção?",
+ "resposta": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",
+ "trilha": [
+  {
+   "t": 7.044,
+   "dur": 7.044,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "ranking_municipios",
+     "args": {
+      "metrica": "abstencao_pct",
+      "top_n": 3,
+      "ordem": "desc"
+     }
+    }
+   ],
+   "tokens_in": 1631,
+   "tokens_out": 40
+  },
+  {
+   "t": 10.407,
+   "dur": 3.363,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "abstencao_pct",
+    "top_n": 3,
+    "ordem": "desc"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"metrica\\\":\\\"abstencao_pct\\\",\\\"ordem\\\":\\\"desc\\\",\\\"cargo\\\":null,\\\"candidato\\\":null,\\\"total_municipios\\\":167,\\\"municipios\\\":[{\\\"municipio\\\":\\\"PEDRO AVELINO\\\",\\\"valor\\\":27.68,\\\"aptos\\\":6558},{\\\"municipio\\\":\\\"JOÃO DIAS\\\",\\\"valor\\\":25.7,\\\"aptos\\\":3074},{\\\"municipio\\\":\\\"GALINHOS\\\",\\\"valor\\\":24.28,\\\"aptos\\\":2858}]}\", \"id\": \"lc_7e1d481a-3d4d-410d-92c8-c7d18d65cb8c\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 31.668,
+   "dur": 21.261,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",
+   "pedidos": null,
+   "tokens_in": 1789,
+   "tokens_out": 123
+  },
+  {
+   "t": 55.432,
+   "dur": 23.764,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 509,
+   "tokens_out": 140
+  },
+  {
+   "t": 55.432,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

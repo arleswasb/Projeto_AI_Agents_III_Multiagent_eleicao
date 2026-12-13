@@ -1,0 +1,129 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q27",
+ "pergunta": "Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?",
+ "resposta": "A combinação de mais votado para Presidente e para Governador mais comum no estado é **LULA + ALLYSON**, que ocorreu em 3270 seções, representando o maior número de seções com voto cruzado.",
+ "trilha": [
+  {
+   "t": 18.632,
+   "dur": 18.632,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_mjrznzz4', 'function': {'arguments': '{\"task\":\"Buscar todas as seções com voto cruzado no estado, identificando a combinação de candidatos mais votados para Presidente e Governador.\",\"context\":\"Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?\",\"coworker\":\"buscador\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 18.633,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "task": "Buscar todas as seções com voto cruzado no estado, identificando a combinação de candidatos mais votados para Presidente e Governador.",
+    "context": "Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?",
+    "coworker": "buscador"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 26.924,
+   "dur": 8.291,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_7iz9g63r', 'function': {'arguments': '{\"municipio\":\"estado\",\"top_n\":\"1\"}', 'name': 'voto_cruzado'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 26.933,
+   "dur": 0.01,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "municipio": "estado",
+    "top_n": "1"
+   },
+   "saida": "{\"error\":\"município 'estado' não encontrado no arquivo\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 32.614,
+   "dur": 5.681,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_vols91gr', 'function': {'arguments': '{\"top_n\":\"1\"}', 'name': 'voto_cruzado'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 32.635,
+   "dur": 0.02,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "top_n": "1"
+   },
+   "saida": "{\"filtros\":{\"municipio\":null,\"zona\":null},\"secoes_analisadas\":8060,\"secoes_cruzadas\":3830,\"percentual\":47.52,\"combinacoes\":{\"LULA + ALLYSON\":3270,\"FLAVIO BOLSONARO + ALLYSON\":558,\"FLAVIO BOLSONARO + CADU DE LULA\":2},\"secoes\":[{\"zona\":34,\"secao\":228,\"municipio\":\"MOSSORÓ\",\"presidente\":\"LULA\",\"margem_presidente_pp\":64.0,\"governador\":\"ALLYSON\",\"margem_governador_pp\":54.96}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 46.804,
+   "dur": 14.17,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A combinação de mais votado para Presidente e para Governador mais comum no estado é **LULA + ALLYSON**, que ocorreu em 3270 seções, representando o maior número de seções com voto cruzado.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 46.814,
+   "dur": 0.009,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "task": "Buscar todas as seções com voto cruzado no estado, identificando a combinação de candidatos mais votados para Presidente e Governador.",
+    "context": "Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?",
+    "coworker": "buscador"
+   },
+   "saida": "A combinação de mais votado para Presidente e para Governador mais comum no estado é **LULA + ALLYSON**, que ocorreu em 3270 seções, representando o maior número de seções com voto cruzado.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 59.273,
+   "dur": 12.46,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "A combinação de mais votado para Presidente e para Governador mais comum no estado é **LULA + ALLYSON**, que ocorreu em 3270 seções, representando o maior número de seções com voto cruzado.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

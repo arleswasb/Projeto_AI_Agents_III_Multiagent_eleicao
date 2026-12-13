@@ -1,0 +1,59 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q02",
+ "pergunta": "Quais os dados de comparecimento da seção 504 da zona 3?",
+ "resposta": "A seção 504 da zona 3 tem os seguintes dados de comparecimento:\n\n- **Comparecimento**: 435 eleitores.\n- **Abstenções**: 41 eleitores.\n- **Sem biometria válida**: 43 eleitores.\n\nOs votos distribuídos foram:\n\n- **Governador**:\n  - Branco: 14 votos.\n  - Nominal: 411 votos.\n  - Nulo: 10 votos.\n\n- **Presidente**:\n  - Branco: 5 votos.\n  - Nominal: 423 votos.\n  - Nulo: 7 votos.",
+ "trilha": [
+  {
+   "t": 6.435,
+   "dur": 6.435,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_azdkbfsq', 'function': {'arguments': '{\"zona\":3,\"secao\":504}', 'name': 'secao_details'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.449,
+   "dur": 0.014,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 504
+   },
+   "saida": "{\"zona\":3,\"secao\":504,\"municipio\":\"NATAL\",\"aptos\":476,\"comparecimento\":435,\"abstencoes\":41,\"sem_biometria\":43,\"votos\":[{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":14},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":411},{\"DS_CARGO_PERGUNTA\":\"Governador\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":10},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Branco\",\"QT_VOTOS\":5},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nominal\",\"QT_VOTOS\":423},{\"DS_CARGO_PERGUNTA\":\"Presidente\",\"DS_TIPO_VOTAVEL\":\"Nulo\",\"QT_VOTOS\":7}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 34.674,
+   "dur": 28.225,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 504 da zona 3 tem os seguintes dados de comparecimento:\n\n- **Comparecimento**: 435 eleitores.\n- **Abstenções**: 41 eleitores.\n- **Sem biometria válida**: 43 eleitores.\n\nOs votos distribuídos foram:\n\n- **Governador**:\n  - Branco: 14 votos.\n  - Nominal: 411 votos.\n  - Nulo: 10 votos.\n\n- **Presidente**:\n  - Branco: 5 votos.\n  - Nominal: 423 votos.\n  - Nulo: 7 votos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 62.486,
+   "dur": 27.812,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 504 da zona 3 tem os seguintes dados de comparecimento:\n\n- **Comparecimento**: 435 eleitores.\n- **Abstenções**: 41 eleitores.\n- **Sem biometria válida**: 43 eleitores.\n\nOs votos distribuídos foram:\n\n- **Governador**:\n  - Branco: 14 votos.\n  - Nominal: 411 votos.\n  - Nulo: 10 votos.\n\n- **Presidente**:\n  - Branco: 5 votos.\n  - Nominal: 423 votos.\n  - Nulo: 7 votos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

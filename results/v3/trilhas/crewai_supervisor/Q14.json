@@ -1,0 +1,100 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q14",
+ "pergunta": "Quantos eleitores sem biometria válida existem no total do arquivo?",
+ "resposta": "O total de eleitores sem biometria válida no arquivo é de **180.838**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram obtidos considerando todas as seções, que totalizam **8.115**.",
+ "trilha": [
+  {
+   "t": 17.551,
+   "dur": 17.551,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_7l0v0w06', 'function': {'arguments': '{\"coworker\":\"buscador\",\"task\":\"Calcular o total de eleitores sem biometria válida no arquivo usando a função total_sem_biometria.\",\"context\":\"Preciso saber o total de eleitores sem biometria válida no arquivo. Isso pode ser encontrado usando a função total_sem_biometria do buscador.\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 17.555,
+   "dur": 0.004,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "coworker": "buscador",
+    "task": "Calcular o total de eleitores sem biometria válida no arquivo usando a função total_sem_biometria.",
+    "context": "Preciso saber o total de eleitores sem biometria válida no arquivo. Isso pode ser encontrado usando a função total_sem_biometria do buscador."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 23.341,
+   "dur": 5.786,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_4wendh6w', 'function': {'arguments': '{}', 'name': 'total_sem_biometria'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 23.371,
+   "dur": 0.03,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "total_sem_biometria",
+   "entrada": {},
+   "saida": "{\"total_sem_biometria\":180838,\"total_aptos\":2659148,\"percentual\":6.8,\"secoes\":8115,\"filtros\":{\"zona\":null,\"municipio\":null}}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 39.703,
+   "dur": 16.332,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de eleitores sem biometria válida no arquivo é de **180.838**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram obtidos considerando todas as seções, que totalizam **8.115**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 39.708,
+   "dur": 0.005,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "coworker": "buscador",
+    "task": "Calcular o total de eleitores sem biometria válida no arquivo usando a função total_sem_biometria.",
+    "context": "Preciso saber o total de eleitores sem biometria válida no arquivo. Isso pode ser encontrado usando a função total_sem_biometria do buscador."
+   },
+   "saida": "O total de eleitores sem biometria válida no arquivo é de **180.838**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram obtidos considerando todas as seções, que totalizam **8.115**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 56.844,
+   "dur": 17.136,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de eleitores sem biometria válida no arquivo é de **180.838**, representando **6,8%** do total de eleitores aptos, que é de **2.659.148**. Esses dados foram obtidos considerando todas as seções, que totalizam **8.115**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

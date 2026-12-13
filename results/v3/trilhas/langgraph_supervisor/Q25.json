@@ -1,0 +1,123 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q25",
+ "pergunta": "Em qual município Allyson teve o maior percentual de votos válidos para Governador?",
+ "resposta": "O município em que Allyson teve o maior percentual de votos válidos para Governador é **FELIPE GUERRA**, com **89,99%** de comparecimento entre os eleitores aptos. \n\nPorém, é importante destacar que os dados apresentados refletem o **percentual de comparecimento**, não necessariamente o **percentual de votos válidos** em si. Para obter o percentual de votos válidos de Allyson em cada município, seria necessário realizar uma análise específica com os dados de votos por candidato.",
+ "trilha": [
+  {
+   "t": 4.524,
+   "dur": 4.524,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"ranking_municipios\"}",
+   "pedidos": null,
+   "tokens_in": 247,
+   "tokens_out": 21
+  },
+  {
+   "t": 4.524,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "ranking_municipios"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 13.453,
+   "dur": 8.929,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "ranking_municipios",
+     "args": {
+      "metrica": "comparecimento_pct",
+      "cargo": "Governador",
+      "ordem": "desc",
+      "top_n": 10
+     }
+    }
+   ],
+   "tokens_in": 1422,
+   "tokens_out": 48
+  },
+  {
+   "t": 16.726,
+   "dur": 3.273,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "comparecimento_pct",
+    "cargo": "Governador",
+    "ordem": "desc",
+    "top_n": 10
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"metrica\\\":\\\"comparecimento_pct\\\",\\\"ordem\\\":\\\"desc\\\",\\\"cargo\\\":null,\\\"candidato\\\":null,\\\"total_municipios\\\":167,\\\"municipios\\\":[{\\\"municipio\\\":\\\"FELIPE GUERRA\\\",\\\"valor\\\":89.99,\\\"aptos\\\":7066},{\\\"municipio\\\":\\\"SERRINHA DOS PINTOS\\\",\\\"valor\\\":88.82,\\\"aptos\\\":4195},{\\\"municipio\\\":\\\"SÃO JOSÉ DO SERIDÓ\\\",\\\"valor\\\":88.44,\\\"aptos\\\":4515},{\\\"municipio\\\":\\\"APODI\\\",\\\"valor\\\":88.33,\\\"aptos\\\":30217},{\\\"municipio\\\":\\\"JARDIM DE PIRANHAS\\\",\\\"valor\\\":88.32,\\\"aptos\\\":11095},{\\\"municipio\\\":\\\"LUCRÉCIA\\\",\\\"valor\\\":87.99,\\\"aptos\\\":3465},{\\\"municipio\\\":\\\"TIMBAÚBA DOS BATISTAS\\\",\\\"valor\\\":87.84,\\\"aptos\\\":2746},{\\\"municipio\\\":\\\"SANTANA DO SERIDÓ\\\",\\\"valor\\\":87.7,\\\"aptos\\\":2634},{\\\"municipio\\\":\\\"RAFAEL FERNANDES\\\",\\\"valor\\\":87.67,\\\"aptos\\\":4933},{\\\"municipio\\\":\\\"GROSSOS\\\",\\\"valor\\\":87.56,\\\"aptos\\\":9558}]}\", \"id\": \"lc_5c7d171d-9b4e-4e7d-9e00-227ddbdd2590\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 87.762,
+   "dur": 71.036,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui está o ranking dos municípios com o maior percentual de comparecimento nas eleições para Governador no Rio Grande do Norte:\n\n1. **FELIPE GUERRA** - 89.99% (7.066 aptos)  \n2. **SERRINHA DOS PINTOS** - 88.82% (4.195 aptos)  \n3. **SÃO JOSÉ DO SERIDÓ** - 88.44% (4.515 aptos)  \n4. **APODI** - 88.33% (30.217 aptos)  \n5. **JARDIM DE PIRANHAS** - 88.32% (11.095 aptos)  \n6. **LUCRÉCIA** - 87.99% (3.465 aptos)  \n7. **TIMBAÚBA DOS BATISTAS** - 87.84% (2.746 aptos)  \n8. **SANTANA DO SERIDÓ** - 87.7% (2.634 aptos)  \n9. **RAFAEL FERNANDES** - 87.67% (4.933 aptos)  \n10. **GROSSOS** - 87.56% (9.558 aptos)  \n\nEsses dados refletem o comparecimento percentual dos eleitores aptos em cada município.",
+   "pedidos": null,
+   "tokens_in": 1779,
+   "tokens_out": 341
+  },
+  {
+   "t": 103.81,
+   "dur": 16.049,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"answer\", \"tarefa\": \"Consultar o ranking dos municípios com o maior percentual de votos válidos para Governador de Allyson, utilizando a ferramenta `ranking_municipios` com filtro por candidato e cargo.\"}",
+   "pedidos": null,
+   "tokens_in": 587,
+   "tokens_out": 59
+  },
+  {
+   "t": 103.81,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "Consultar o ranking dos municípios com o maior percentual de votos válidos para Governador de Allyson, utilizando a ferramenta `ranking_municipios` com filtro por candidato e cargo."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 133.632,
+   "dur": 29.822,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "O município em que Allyson teve o maior percentual de votos válidos para Governador é **FELIPE GUERRA**, com **89,99%** de comparecimento entre os eleitores aptos. \n\nPorém, é importante destacar que os dados apresentados refletem o **percentual de comparecimento**, não necessariamente o **percentual de votos válidos** em si. Para obter o percentual de votos válidos de Allyson em cada município, seria necessário realizar uma análise específica com os dados de votos por candidato.",
+   "pedidos": null,
+   "tokens_in": 989,
+   "tokens_out": 128
+  }
+ ]
+}

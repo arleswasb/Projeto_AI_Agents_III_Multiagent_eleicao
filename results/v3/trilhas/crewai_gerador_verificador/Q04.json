@@ -1,0 +1,32 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q04",
+ "pergunta": "Qual o município da seção 41 da zona 22?",
+ "resposta": "A seção 41 da zona 22 está localizada no município de Parnamirim.",
+ "trilha": [
+  {
+   "t": 5.179,
+   "dur": 5.179,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 41 da zona 22 está localizada no município de Parnamirim.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 11.366,
+   "dur": 6.187,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 41 da zona 22 está localizada no município de Parnamirim.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

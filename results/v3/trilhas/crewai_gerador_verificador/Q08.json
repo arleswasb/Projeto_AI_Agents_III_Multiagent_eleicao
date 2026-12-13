@@ -1,0 +1,61 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q08",
+ "pergunta": "Na zona 3, qual seção tem mais votos nulos?",
+ "resposta": "A seção com mais votos nulos na zona 3 é a seção 196, com 34 votos nulos.",
+ "trilha": [
+  {
+   "t": 10.697,
+   "dur": 10.697,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_7czwt6hb', 'function': {'arguments': '{\"tipo_voto\":\"Nulo\",\"zona\":\"3\",\"ordenar_por\":\"votos\",\"ordem\":\"desc\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 10.741,
+   "dur": 0.044,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "search_secoes",
+   "entrada": {
+    "tipo_voto": "Nulo",
+    "zona": "3",
+    "ordenar_por": "votos",
+    "ordem": "desc"
+   },
+   "saida": "{\"total_found\":312,\"resumo\":\"312 seções atendem ao filtro. Abaixo, as 5 com mais votos.\",\"filtros_aplicados\":{\"tipo_voto\":\"Nulo\",\"zona\":\"3\",\"municipio\":null,\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"votos\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":3,\"SECAO_N\":196,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":34},{\"ZONA_N\":3,\"SECAO_N\":365,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":32},{\"ZONA_N\":3,\"SECAO_N\":465,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":31},{\"ZONA_N\":3,\"SECAO_N\":306,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":31},{\"ZONA_N\":3,\"SECAO_N\":305,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":31}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 23.338,
+   "dur": 12.597,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "Na zona 3, a seção com mais votos nulos é a seção 196, com 34 votos nulos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 32.399,
+   "dur": 9.061,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção com mais votos nulos na zona 3 é a seção 196, com 34 votos nulos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

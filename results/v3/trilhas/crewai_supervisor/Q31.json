@@ -1,0 +1,104 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q31",
+ "pergunta": "Qual seção da zona 3 teve o menor comparecimento?",
+ "resposta": "A seção da zona 3 que teve o menor comparecimento foi a **Seção 399**, com **245** eleitores.",
+ "trilha": [
+  {
+   "t": 17.463,
+   "dur": 17.463,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_u0q4azfe', 'function': {'arguments': '{\"context\":\"Preciso saber qual seção da zona 3 teve o menor comparecimento. Para isso, preciso que o buscador me forneça os dados de comparecimento por seção na zona 3.\",\"coworker\":\"buscador\",\"task\":\"Buscar os dados de comparecimento por seção na zona 3.\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 17.464,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "context": "Preciso saber qual seção da zona 3 teve o menor comparecimento. Para isso, preciso que o buscador me forneça os dados de comparecimento por seção na zona 3.",
+    "coworker": "buscador",
+    "task": "Buscar os dados de comparecimento por seção na zona 3."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 26.644,
+   "dur": 9.179,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_kv9w2xot', 'function': {'arguments': '{\"zona\":\"3\",\"ordenar_por\":\"comparecimento\",\"ordem\":\"asc\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 26.668,
+   "dur": 0.025,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "search_secoes",
+   "entrada": {
+    "zona": "3",
+    "ordenar_por": "comparecimento",
+    "ordem": "asc"
+   },
+   "saida": "{\"total_found\":312,\"resumo\":\"312 seções atendem ao filtro. Abaixo, as 5 primeiras ordenadas por comparecimento (asc).\",\"filtros_aplicados\":{\"tipo_voto\":null,\"zona\":\"3\",\"municipio\":null,\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"comparecimento\",\"ordem\":\"asc\"},\"secoes\":[{\"ZONA_N\":3,\"SECAO_N\":399,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":490,\"COMPARECIMENTO\":245},{\"ZONA_N\":3,\"SECAO_N\":400,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":496,\"COMPARECIMENTO\":248},{\"ZONA_N\":3,\"SECAO_N\":401,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":502,\"COMPARECIMENTO\":251},{\"ZONA_N\":3,\"SECAO_N\":398,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":510,\"COMPARECIMENTO\":255},{\"ZONA_N\":3,\"SECAO_N\":145,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":526,\"COMPARECIMENTO\":263}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 58.725,
+   "dur": 32.056,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui estão os dados de comparecimento por seção na zona 3, ordenados pelo menor comparecimento:\n\n1. **Seção 399**: Comparecimento = 245\n2. **Seção 400**: Comparecimento = 248\n3. **Seção 401**: Comparecimento = 251\n4. **Seção 398**: Comparecimento = 255\n5. **Seção 145**: Comparecimento = 263\n\nSe você precisar de mais detalhes ou de outras seções, é só pedir!",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 58.73,
+   "dur": 0.005,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "context": "Preciso saber qual seção da zona 3 teve o menor comparecimento. Para isso, preciso que o buscador me forneça os dados de comparecimento por seção na zona 3.",
+    "coworker": "buscador",
+    "task": "Buscar os dados de comparecimento por seção na zona 3."
+   },
+   "saida": "Aqui estão os dados de comparecimento por seção na zona 3, ordenados pelo menor comparecimento:\n\n1. **Seção 399**: Comparecimento = 245\n2. **Seção 400**: Comparecimento = 248\n3. **Seção 401**: Comparecimento = 251\n4. **Seção 398**: Comparecimento = 255\n5. **Seção 145**: Comparecimento = 263\n\nSe você precisar de mais detalhes ou de outras seções, é só pedir!",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 69.091,
+   "dur": 10.361,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção da zona 3 que teve o menor comparecimento foi a **Seção 399**, com **245** eleitores.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

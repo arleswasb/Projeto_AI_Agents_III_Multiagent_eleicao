@@ -1,0 +1,111 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q21",
+ "pergunta": "Quem venceu a eleição para Governador no RN e com quantos votos?",
+ "resposta": "O candidato que venceu a eleição para Governador no Rio Grande do Norte foi **CADU DE LULA**, do partido PT, com **1.073.024 votos**. O segundo colocado foi **ALLYSON**, do partido UNIÃO, com **1.040.399 votos**. A diferença entre os dois foi de **32.625 votos**.",
+ "trilha": [
+  {
+   "t": 6.184,
+   "dur": 6.184,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_z54x6hg8', 'function': {'arguments': '{\"cargo\":\"Governador\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.255,
+   "dur": 0.071,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador"
+   },
+   "saida": "{\"cargo\":\"Governador\",\"filtros\":{\"municipio\":null,\"zona\":null},\"candidatos\":[{\"candidato\":\"CADU DE LULA\",\"partido\":\"PT\",\"votos\":1073024,\"percentual_validos\":50.77},{\"candidato\":\"ALLYSON\",\"partido\":\"UNIÃO\",\"votos\":1040399,\"percentual_validos\":49.23}],\"votos_validos\":2113423,\"brancos\":35873,\"nulos\":80214,\"vencedor\":\"CADU DE LULA\",\"diferenca_votos\":32625}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 26.988,
+   "dur": 20.733,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "O candidato que venceu a eleição para Governador no RN foi **CADU DE LULA**, do partido PT, com **1.073.024 votos**. O segundo colocado foi **ALLYSON**, do partido UNIÃO, com **1.040.399 votos**. A diferença entre os dois foi de **32.625 votos**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 36.871,
+   "dur": 9.883,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_b5mycdav', 'function': {'arguments': '{\"cargo\":\"Governador\",\"municipio\":\"RN\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 36.913,
+   "dur": 0.042,
+   "tipo": "ferramenta",
+   "agente": "Verificador factual eleitoral",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador",
+    "municipio": "RN"
+   },
+   "saida": "{\"error\":\"município 'RN' não encontrado no arquivo\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 42.866,
+   "dur": 5.954,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_ymj0asqd', 'function': {'arguments': '{\"cargo\":\"Governador\"}', 'name': 'resultado_candidatos'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 42.93,
+   "dur": 0.064,
+   "tipo": "ferramenta",
+   "agente": "Verificador factual eleitoral",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador"
+   },
+   "saida": "{\"cargo\":\"Governador\",\"filtros\":{\"municipio\":null,\"zona\":null},\"candidatos\":[{\"candidato\":\"CADU DE LULA\",\"partido\":\"PT\",\"votos\":1073024,\"percentual_validos\":50.77},{\"candidato\":\"ALLYSON\",\"partido\":\"UNIÃO\",\"votos\":1040399,\"percentual_validos\":49.23}],\"votos_validos\":2113423,\"brancos\":35873,\"nulos\":80214,\"vencedor\":\"CADU DE LULA\",\"diferenca_votos\":32625}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 64.647,
+   "dur": 21.717,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "O candidato que venceu a eleição para Governador no Rio Grande do Norte foi **CADU DE LULA**, do partido PT, com **1.073.024 votos**. O segundo colocado foi **ALLYSON**, do partido UNIÃO, com **1.040.399 votos**. A diferença entre os dois foi de **32.625 votos**.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

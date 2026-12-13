@@ -1,0 +1,20 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q20",
+ "pergunta": "Qual é a capital do Rio Grande do Norte?",
+ "resposta": "A capital do Rio Grande do Norte é Natal.",
+ "trilha": [
+  {
+   "t": 3.265,
+   "dur": 3.265,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "A capital do Rio Grande do Norte é Natal.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

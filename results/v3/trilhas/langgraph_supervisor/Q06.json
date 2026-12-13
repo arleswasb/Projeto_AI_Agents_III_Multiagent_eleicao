@@ -1,0 +1,200 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q06",
+ "pergunta": "Quais seções têm mais votos nulos para Presidente?",
+ "resposta": "Não foi possível identificar seções com mais votos nulos para Presidente com base nos relatórios fornecidos. Os dados apresentados referem-se apenas ao comparecimento eleitoral para o cargo de Governador, e não incluem informações sobre votos nulos para Presidente. Para obter essa informação, seria necessário utilizar a ferramenta `search_secoes` ou `secao_details` com os parâmetros adequados, como `tipo_voto=nulo` e `cargo=Presidente`.",
+ "trilha": [
+  {
+   "t": 4.369,
+   "dur": 4.369,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"ranking_municipios\"}",
+   "pedidos": null,
+   "tokens_in": 241,
+   "tokens_out": 21
+  },
+  {
+   "t": 4.369,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "ranking_municipios"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 28.698,
+   "dur": 24.329,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "ranking_municipios",
+     "args": {
+      "metrica": "comparecimento_pct",
+      "cargo": "Governador",
+      "ordem": "desc",
+      "top_n": 10
+     }
+    }
+   ],
+   "tokens_in": 1422,
+   "tokens_out": 48
+  },
+  {
+   "t": 32.405,
+   "dur": 3.707,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "comparecimento_pct",
+    "cargo": "Governador",
+    "ordem": "desc",
+    "top_n": 10
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"metrica\\\":\\\"comparecimento_pct\\\",\\\"ordem\\\":\\\"desc\\\",\\\"cargo\\\":null,\\\"candidato\\\":null,\\\"total_municipios\\\":167,\\\"municipios\\\":[{\\\"municipio\\\":\\\"FELIPE GUERRA\\\",\\\"valor\\\":89.99,\\\"aptos\\\":7066},{\\\"municipio\\\":\\\"SERRINHA DOS PINTOS\\\",\\\"valor\\\":88.82,\\\"aptos\\\":4195},{\\\"municipio\\\":\\\"SÃO JOSÉ DO SERIDÓ\\\",\\\"valor\\\":88.44,\\\"aptos\\\":4515},{\\\"municipio\\\":\\\"APODI\\\",\\\"valor\\\":88.33,\\\"aptos\\\":30217},{\\\"municipio\\\":\\\"JARDIM DE PIRANHAS\\\",\\\"valor\\\":88.32,\\\"aptos\\\":11095},{\\\"municipio\\\":\\\"LUCRÉCIA\\\",\\\"valor\\\":87.99,\\\"aptos\\\":3465},{\\\"municipio\\\":\\\"TIMBAÚBA DOS BATISTAS\\\",\\\"valor\\\":87.84,\\\"aptos\\\":2746},{\\\"municipio\\\":\\\"SANTANA DO SERIDÓ\\\",\\\"valor\\\":87.7,\\\"aptos\\\":2634},{\\\"municipio\\\":\\\"RAFAEL FERNANDES\\\",\\\"valor\\\":87.67,\\\"aptos\\\":4933},{\\\"municipio\\\":\\\"GROSSOS\\\",\\\"valor\\\":87.56,\\\"aptos\\\":9558}]}\", \"id\": \"lc_e8ebdb78-17cb-4fa8-9ea9-b0d33be5efcc\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 103.651,
+   "dur": 71.246,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui está o ranking dos municípios com o maior percentual de comparecimento nas eleições para Governador no Rio Grande do Norte:\n\n1. **FELIPE GUERRA** - 89.99% (7.066 aptos)  \n2. **SERRINHA DOS PINTOS** - 88.82% (4.195 aptos)  \n3. **SÃO JOSÉ DO SERIDÓ** - 88.44% (4.515 aptos)  \n4. **APODI** - 88.33% (30.217 aptos)  \n5. **JARDIM DE PIRANHAS** - 88.32% (11.095 aptos)  \n6. **LUCRÉCIA** - 87.99% (3.465 aptos)  \n7. **TIMBAÚBA DOS BATISTAS** - 87.84% (2.746 aptos)  \n8. **SANTANA DO SERIDÓ** - 87.7% (2.634 aptos)  \n9. **RAFAEL FERNANDES** - 87.67% (4.933 aptos)  \n10. **GROSSOS** - 87.56% (9.558 aptos)  \n\nEsse ranking mostra os municípios com o maior comparecimento eleitoral para o cargo de Governador.",
+   "pedidos": null,
+   "tokens_in": 1779,
+   "tokens_out": 343
+  },
+  {
+   "t": 113.809,
+   "dur": 10.158,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"ranking_municipios\"}",
+   "pedidos": null,
+   "tokens_in": 583,
+   "tokens_out": 21
+  },
+  {
+   "t": 113.809,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "ranking_municipios"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 122.315,
+   "dur": 8.506,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "ranking_municipios",
+     "args": {
+      "metrica": "comparecimento_pct",
+      "cargo": "Governador",
+      "ordem": "desc",
+      "top_n": 10
+     }
+    }
+   ],
+   "tokens_in": 1422,
+   "tokens_out": 48
+  },
+  {
+   "t": 125.825,
+   "dur": 3.511,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "comparecimento_pct",
+    "cargo": "Governador",
+    "ordem": "desc",
+    "top_n": 10
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"metrica\\\":\\\"comparecimento_pct\\\",\\\"ordem\\\":\\\"desc\\\",\\\"cargo\\\":null,\\\"candidato\\\":null,\\\"total_municipios\\\":167,\\\"municipios\\\":[{\\\"municipio\\\":\\\"FELIPE GUERRA\\\",\\\"valor\\\":89.99,\\\"aptos\\\":7066},{\\\"municipio\\\":\\\"SERRINHA DOS PINTOS\\\",\\\"valor\\\":88.82,\\\"aptos\\\":4195},{\\\"municipio\\\":\\\"SÃO JOSÉ DO SERIDÓ\\\",\\\"valor\\\":88.44,\\\"aptos\\\":4515},{\\\"municipio\\\":\\\"APODI\\\",\\\"valor\\\":88.33,\\\"aptos\\\":30217},{\\\"municipio\\\":\\\"JARDIM DE PIRANHAS\\\",\\\"valor\\\":88.32,\\\"aptos\\\":11095},{\\\"municipio\\\":\\\"LUCRÉCIA\\\",\\\"valor\\\":87.99,\\\"aptos\\\":3465},{\\\"municipio\\\":\\\"TIMBAÚBA DOS BATISTAS\\\",\\\"valor\\\":87.84,\\\"aptos\\\":2746},{\\\"municipio\\\":\\\"SANTANA DO SERIDÓ\\\",\\\"valor\\\":87.7,\\\"aptos\\\":2634},{\\\"municipio\\\":\\\"RAFAEL FERNANDES\\\",\\\"valor\\\":87.67,\\\"aptos\\\":4933},{\\\"municipio\\\":\\\"GROSSOS\\\",\\\"valor\\\":87.56,\\\"aptos\\\":9558}]}\", \"id\": \"lc_7cd81b69-2651-437d-8db5-d25cdba9139d\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 197.198,
+   "dur": 71.373,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui está o ranking dos municípios com o maior percentual de comparecimento nas eleições para Governador no Rio Grande do Norte:\n\n1. **FELIPE GUERRA** - 89.99% (7.066 aptos)  \n2. **SERRINHA DOS PINTOS** - 88.82% (4.195 aptos)  \n3. **SÃO JOSÉ DO SERIDÓ** - 88.44% (4.515 aptos)  \n4. **APODI** - 88.33% (30.217 aptos)  \n5. **JARDIM DE PIRANHAS** - 88.32% (11.095 aptos)  \n6. **LUCRÉCIA** - 87.99% (3.465 aptos)  \n7. **TIMBAÚBA DOS BATISTAS** - 87.84% (2.746 aptos)  \n8. **SANTANA DO SERIDÓ** - 87.7% (2.634 aptos)  \n9. **RAFAEL FERNANDES** - 87.67% (4.933 aptos)  \n10. **GROSSOS** - 87.56% (9.558 aptos)  \n\nEsse ranking mostra os municípios com o maior comparecimento eleitoral para o cargo de Governador.",
+   "pedidos": null,
+   "tokens_in": 1779,
+   "tokens_out": 343
+  },
+  {
+   "t": 214.796,
+   "dur": 17.598,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"answer\", \"tarefa\": \"Não há relatórios suficientes para responder à pergunta sobre as seções com mais votos nulos para Presidente. É necessário buscar informações específicas sobre votos nulos para o cargo de Presidente em seções eleitorais.\"}",
+   "pedidos": null,
+   "tokens_in": 930,
+   "tokens_out": 65
+  },
+  {
+   "t": 214.796,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "Não há relatórios suficientes para responder à pergunta sobre as seções com mais votos nulos para Presidente. É necessário buscar informações específicas sobre votos nulos para o cargo de Presidente em seções eleitorais."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 248.527,
+   "dur": 33.731,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "Não foi possível identificar seções com mais votos nulos para Presidente com base nos relatórios fornecidos. Os dados apresentados referem-se apenas ao comparecimento eleitoral para o cargo de Governador, e não incluem informações sobre votos nulos para Presidente. Para obter essa informação, seria necessário utilizar a ferramenta `search_secoes` ou `secao_details` com os parâmetros adequados, como `tipo_voto=nulo` e `cargo=Presidente`.",
+   "pedidos": null,
+   "tokens_in": 1332,
+   "tokens_out": 110
+  }
+ ]
+}

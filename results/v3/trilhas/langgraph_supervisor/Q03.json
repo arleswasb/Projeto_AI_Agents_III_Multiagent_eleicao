@@ -1,0 +1,119 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q03",
+ "pergunta": "Me dá os detalhes da seção 196 da zona 3.",
+ "resposta": "A seção 196, localizada na zona 3, no município de Natal, apresenta os seguintes detalhes eleitorais:\n\n- **Aptos**: 440 eleitores  \n- **Comparecimento**: 381 eleitores  \n- **Abstenções**: 59 eleitores  \n- **Sem biometria válida**: 43 eleitores  \n\n### Votos por cargo e tipo:\n\n#### **Governador**\n- **Branco**: 13 votos  \n- **Nominal**: 344 votos  \n- **Nulo**: 24 votos  \n\n#### **Presidente**\n- **Branco**: 3 votos  \n- **Nominal**: 368 votos  \n- **Nulo**: 10 votos  \n\nEsses dados refletem o total de votos registrados na seção.",
+ "trilha": [
+  {
+   "t": 5.721,
+   "dur": 5.721,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"comparador\", \"tarefa\": \"secao_details(196, 3)\"}",
+   "pedidos": null,
+   "tokens_in": 244,
+   "tokens_out": 28
+  },
+  {
+   "t": 5.721,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "comparador",
+   "entrada": {
+    "tarefa": "secao_details(196, 3)"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 17.653,
+   "dur": 11.932,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "zona": 3,
+      "secao": 196
+     }
+    }
+   ],
+   "tokens_in": 927,
+   "tokens_out": 31
+  },
+  {
+   "t": 20.889,
+   "dur": 3.235,
+   "tipo": "ferramenta",
+   "agente": "comparador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 196
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":3,\\\"secao\\\":196,\\\"municipio\\\":\\\"NATAL\\\",\\\"aptos\\\":440,\\\"comparecimento\\\":381,\\\"abstencoes\\\":59,\\\"sem_biometria\\\":43,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":13},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":344},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":24},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":3},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":368},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":10}]}\", \"id\": \"lc_aff5449b-bb33-45e1-8b9e-6b82a0f844e2\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 59.368,
+   "dur": 38.479,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 196, localizada na zona 3, no município de Natal, possui os seguintes dados eleitorais:\n\n- **Aptos**: 440 eleitores\n- **Comparecimento**: 381 eleitores\n- **Abstenções**: 59 eleitores\n- **Sem biometria válida**: 43 eleitores\n\n### Votos por cargo e tipo:\n#### **Governador**\n- **Branco**: 13 votos\n- **Nominal**: 344 votos\n- **Nulo**: 24 votos\n\n#### **Presidente**\n- **Branco**: 3 votos\n- **Nominal**: 368 votos\n- **Nulo**: 10 votos\n\nEsses dados refletem o total de votos registrados na seção.",
+   "pedidos": null,
+   "tokens_in": 1204,
+   "tokens_out": 191
+  },
+  {
+   "t": 70.672,
+   "dur": 11.304,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n  \"proximo\": \"answer\",\n  \"tarefa\": \"Detalhes da seção 196 da zona 3 foram fornecidos. Resposta final será enviada ao usuário.\"\n}",
+   "pedidos": null,
+   "tokens_in": 434,
+   "tokens_out": 46
+  },
+  {
+   "t": 70.672,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "Detalhes da seção 196 da zona 3 foram fornecidos. Resposta final será enviada ao usuário."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 108.265,
+   "dur": 37.593,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 196, localizada na zona 3, no município de Natal, apresenta os seguintes detalhes eleitorais:\n\n- **Aptos**: 440 eleitores  \n- **Comparecimento**: 381 eleitores  \n- **Abstenções**: 59 eleitores  \n- **Sem biometria válida**: 43 eleitores  \n\n### Votos por cargo e tipo:\n\n#### **Governador**\n- **Branco**: 13 votos  \n- **Nominal**: 344 votos  \n- **Nulo**: 24 votos  \n\n#### **Presidente**\n- **Branco**: 3 votos  \n- **Nominal**: 368 votos  \n- **Nulo**: 10 votos  \n\nEsses dados refletem o total de votos registrados na seção.",
+   "pedidos": null,
+   "tokens_in": 836,
+   "tokens_out": 193
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q17",
+ "pergunta": "Qual é a cor da seção 999 da zona 3?",
+ "resposta": "A cor da seção 999 da zona 3 não está disponível nos relatórios fornecidos.",
+ "trilha": [
+  {
+   "t": 5.739,
+   "dur": 5.739,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "A cor da seção 999 da zona 3 não está disponível nos relatórios fornecidos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q30",
+ "pergunta": "Quais são as 3 seções de Natal com mais abstenções em número absoluto?",
+ "resposta": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 4, Seção 443** - 127 abstenções.\n2. **Zona 3, Seção 312** - 114 abstenções.\n3. **Zona 3, Seção 379** - 114 abstenções.",
+ "trilha": [
+  {
+   "t": 12.672,
+   "dur": 12.672,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_dzvrcnqz', 'function': {'arguments': '{\"municipio\":\"Natal\",\"ordenar_por\":\"abstencoes\",\"ordem\":\"desc\",\"top_n\":\"3\",\"tipo_voto\":\"Branco\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 12.714,
+   "dur": 0.043,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "search_secoes",
+   "entrada": {
+    "municipio": "Natal",
+    "ordenar_por": "abstencoes",
+    "ordem": "desc",
+    "top_n": "3",
+    "tipo_voto": "Branco"
+   },
+   "saida": "{\"total_found\":1473,\"resumo\":\"1473 seções atendem ao filtro. Abaixo, as 3 primeiras ordenadas por abstencoes (desc).\",\"filtros_aplicados\":{\"tipo_voto\":\"Branco\",\"zona\":null,\"municipio\":\"Natal\",\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"abstencoes\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":4,\"SECAO_N\":443,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":10,\"ABSTENCOES\":127},{\"ZONA_N\":3,\"SECAO_N\":312,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":8,\"ABSTENCOES\":114},{\"ZONA_N\":3,\"SECAO_N\":379,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":6,\"ABSTENCOES\":114}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 35.76,
+   "dur": 23.045,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 4, Seção 443** - 127 abstenciones.\n2. **Zona 3, Seção 312** - 114 abstenciones.\n3. **Zona 3, Seção 379** - 114 abstenciones.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 50.814,
+   "dur": 15.055,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_u0wb136j', 'function': {'arguments': '{\"ordenar_por\":\"abstencoes\",\"ordem\":\"desc\",\"top_n\":\"3\",\"tipo_voto\":\"Branco\",\"municipio\":\"Natal\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 50.848,
+   "dur": 0.033,
+   "tipo": "ferramenta",
+   "agente": "Verificador factual eleitoral",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordenar_por": "abstencoes",
+    "ordem": "desc",
+    "top_n": "3",
+    "tipo_voto": "Branco",
+    "municipio": "Natal"
+   },
+   "saida": "{\"total_found\":1473,\"resumo\":\"1473 seções atendem ao filtro. Abaixo, as 3 primeiras ordenadas por abstencoes (desc).\",\"filtros_aplicados\":{\"tipo_voto\":\"Branco\",\"zona\":null,\"municipio\":\"Natal\",\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"abstencoes\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":4,\"SECAO_N\":443,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":10,\"ABSTENCOES\":127},{\"ZONA_N\":3,\"SECAO_N\":312,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":8,\"ABSTENCOES\":114},{\"ZONA_N\":3,\"SECAO_N\":379,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":6,\"ABSTENCOES\":114}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 74.467,
+   "dur": 23.619,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 4, Seção 443** - 127 abstenções.\n2. **Zona 3, Seção 312** - 114 abstenções.\n3. **Zona 3, Seção 379** - 114 abstenções.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

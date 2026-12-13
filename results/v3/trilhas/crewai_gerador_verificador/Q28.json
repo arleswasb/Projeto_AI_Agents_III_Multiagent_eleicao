@@ -1,0 +1,90 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q28",
+ "pergunta": "Qual seção teve a maior taxa de abstenção do estado?",
+ "resposta": "A seção com a maior taxa de abstenção do estado foi a seção 443, localizada na zona 4, no município de Natal. Nessa seção, houve 127 abstencionistas.",
+ "trilha": [
+  {
+   "t": 11.002,
+   "dur": 11.002,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_jgemutsj', 'function': {'arguments': '{\"tipo_voto\":\"Branco\",\"ordenar_por\":\"abstencoes\",\"ordem\":\"desc\",\"top_n\":\"1\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 11.035,
+   "dur": 0.033,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "search_secoes",
+   "entrada": {
+    "tipo_voto": "Branco",
+    "ordenar_por": "abstencoes",
+    "ordem": "desc",
+    "top_n": "1"
+   },
+   "saida": "{\"total_found\":8011,\"resumo\":\"8011 seções atendem ao filtro. Abaixo, as 1 primeiras ordenadas por abstencoes (desc).\",\"filtros_aplicados\":{\"tipo_voto\":\"Branco\",\"zona\":null,\"municipio\":null,\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"abstencoes\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":4,\"SECAO_N\":443,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":10,\"ABSTENCOES\":127}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 24.529,
+   "dur": 13.494,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção com a maior taxa de abstenção do estado foi a seção 443, localizada na zona 4, no município de Natal. Nessa seção, houve 127 abstencionistas.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 37.066,
+   "dur": 12.537,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_pocgshyp', 'function': {'arguments': '{\"top_n\":\"1\",\"tipo_voto\":\"Branco\",\"ordenar_por\":\"abstencoes\",\"ordem\":\"desc\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 37.096,
+   "dur": 0.03,
+   "tipo": "ferramenta",
+   "agente": "Verificador factual eleitoral",
+   "nome": "search_secoes",
+   "entrada": {
+    "top_n": "1",
+    "tipo_voto": "Branco",
+    "ordenar_por": "abstencoes",
+    "ordem": "desc"
+   },
+   "saida": "{\"total_found\":8011,\"resumo\":\"8011 seções atendem ao filtro. Abaixo, as 1 primeiras ordenadas por abstencoes (desc).\",\"filtros_aplicados\":{\"tipo_voto\":\"Branco\",\"zona\":null,\"municipio\":null,\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"abstencoes\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":4,\"SECAO_N\":443,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":10,\"ABSTENCOES\":127}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 50.772,
+   "dur": 13.676,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção com a maior taxa de abstenção do estado foi a seção 443, localizada na zona 4, no município de Natal. Nessa seção, houve 127 abstencionistas.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q24",
+ "pergunta": "Quais são os 3 municípios com a maior taxa de abstenção?",
+ "resposta": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",
+ "trilha": [
+  {
+   "t": 9.445,
+   "dur": 9.445,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_sv88w4hc', 'function': {'arguments': '{\"metrica\":\"abstencao_pct\",\"ordem\":\"desc\",\"top_n\":\"3\"}', 'name': 'ranking_municipios'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 9.456,
+   "dur": 0.012,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "abstencao_pct",
+    "ordem": "desc",
+    "top_n": "3"
+   },
+   "saida": "{\"metrica\":\"abstencao_pct\",\"ordem\":\"desc\",\"cargo\":null,\"candidato\":null,\"total_municipios\":167,\"municipios\":[{\"municipio\":\"PEDRO AVELINO\",\"valor\":27.68,\"aptos\":6558},{\"municipio\":\"JOÃO DIAS\",\"valor\":25.7,\"aptos\":3074},{\"municipio\":\"GALINHOS\",\"valor\":24.28,\"aptos\":2858}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 35.437,
+   "dur": 25.981,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 46.555,
+   "dur": 11.118,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_x368trbt', 'function': {'arguments': '{\"metrica\":\"abstencao_pct\",\"top_n\":\"3\"}', 'name': 'ranking_municipios'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 46.564,
+   "dur": 0.008,
+   "tipo": "ferramenta",
+   "agente": "Verificador factual eleitoral",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "abstencao_pct",
+    "top_n": "3"
+   },
+   "saida": "{\"metrica\":\"abstencao_pct\",\"ordem\":\"desc\",\"cargo\":null,\"candidato\":null,\"total_municipios\":167,\"municipios\":[{\"municipio\":\"PEDRO AVELINO\",\"valor\":27.68,\"aptos\":6558},{\"municipio\":\"JOÃO DIAS\",\"valor\":25.7,\"aptos\":3074},{\"municipio\":\"GALINHOS\",\"valor\":24.28,\"aptos\":2858}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 73.145,
+   "dur": 26.582,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27,68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25,7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24,28% (Aptos: 2.858)",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

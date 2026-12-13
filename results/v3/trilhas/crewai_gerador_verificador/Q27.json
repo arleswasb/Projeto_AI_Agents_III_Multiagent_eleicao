@@ -1,0 +1,139 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q27",
+ "pergunta": "Entre as seções com voto cruzado no estado, qual a combinação de mais votado para Presidente e para Governador mais comum?",
+ "resposta": "A combinação de mais votado para Presidente e para Governador mais comum no estado é **LULA + ALLYSON**, com 3.270 seções. Essa combinação representa 47,52% do total de seções analisadas. Uma das seções que apresenta essa combinação é a seção 228 da zona 34, localizada em Mossoró.",
+ "trilha": [
+  {
+   "t": 7.989,
+   "dur": 7.989,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_09vwhqy3', 'function': {'arguments': '{\"municipio\":\"estado\",\"top_n\":\"1\"}', 'name': 'voto_cruzado'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 7.996,
+   "dur": 0.007,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "municipio": "estado",
+    "top_n": "1"
+   },
+   "saida": "{\"error\":\"município 'estado' não encontrado no arquivo\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 15.108,
+   "dur": 7.112,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_3d34rpcu', 'function': {'arguments': '{\"top_n\":\"1\",\"municipio\":null}', 'name': 'voto_cruzado'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 15.149,
+   "dur": 0.042,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "top_n": "1",
+    "municipio": null
+   },
+   "saida": "{\"filtros\":{\"municipio\":null,\"zona\":null},\"secoes_analisadas\":8060,\"secoes_cruzadas\":3830,\"percentual\":47.52,\"combinacoes\":{\"LULA + ALLYSON\":3270,\"FLAVIO BOLSONARO + ALLYSON\":558,\"FLAVIO BOLSONARO + CADU DE LULA\":2},\"secoes\":[{\"zona\":34,\"secao\":228,\"municipio\":\"MOSSORÓ\",\"presidente\":\"LULA\",\"margem_presidente_pp\":64.0,\"governador\":\"ALLYSON\",\"margem_governador_pp\":54.96}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 37.207,
+   "dur": 22.057,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A combinação de mais votado para Presidente e para Governador mais comum no estado é **LULA + ALLYSON**, com 3.270 seções. Essa combinação representa 47,52% do total de seções analisadas. Uma das seções que apresenta essa combinação é a seção 228 da zona 34, localizada em Mossoró.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 47.783,
+   "dur": 10.576,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_vfai8djb', 'function': {'arguments': '{\"municipio\":\"estado\",\"top_n\":\"1\"}', 'name': 'voto_cruzado'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 47.815,
+   "dur": 0.032,
+   "tipo": "ferramenta",
+   "agente": "Verificador factual eleitoral",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "municipio": "estado",
+    "top_n": "1"
+   },
+   "saida": "{\"error\":\"município 'estado' não encontrado no arquivo\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 54.02,
+   "dur": 6.205,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_f9ip8jqa', 'function': {'arguments': '{\"top_n\":\"1\"}', 'name': 'voto_cruzado'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 54.038,
+   "dur": 0.018,
+   "tipo": "ferramenta",
+   "agente": "Verificador factual eleitoral",
+   "nome": "voto_cruzado",
+   "entrada": {
+    "top_n": "1"
+   },
+   "saida": "{\"filtros\":{\"municipio\":null,\"zona\":null},\"secoes_analisadas\":8060,\"secoes_cruzadas\":3830,\"percentual\":47.52,\"combinacoes\":{\"LULA + ALLYSON\":3270,\"FLAVIO BOLSONARO + ALLYSON\":558,\"FLAVIO BOLSONARO + CADU DE LULA\":2},\"secoes\":[{\"zona\":34,\"secao\":228,\"municipio\":\"MOSSORÓ\",\"presidente\":\"LULA\",\"margem_presidente_pp\":64.0,\"governador\":\"ALLYSON\",\"margem_governador_pp\":54.96}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 76.575,
+   "dur": 22.537,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A combinação de mais votado para Presidente e para Governador mais comum no estado é **LULA + ALLYSON**, com 3.270 seções. Essa combinação representa 47,52% do total de seções analisadas. Uma das seções que apresenta essa combinação é a seção 228 da zona 34, localizada em Mossoró.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

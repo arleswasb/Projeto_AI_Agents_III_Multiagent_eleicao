@@ -1,0 +1,81 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q28",
+ "pergunta": "Qual seção teve a maior taxa de abstenção do estado?",
+ "resposta": "A seção com a maior taxa de abstenção no estado foi a **SECAO_N 443**, localizada na **ZONA_N 4**, em **NATAL**, com **127 abstencões**.",
+ "trilha": [
+  {
+   "t": 6.852,
+   "dur": 6.852,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "top_n": 1,
+      "ordem": "desc",
+      "ordenar_por": "abstencoes"
+     }
+    }
+   ],
+   "tokens_in": 1628,
+   "tokens_out": 40
+  },
+  {
+   "t": 10.184,
+   "dur": 3.332,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "search_secoes",
+   "entrada": {
+    "top_n": 1,
+    "ordem": "desc",
+    "ordenar_por": "abstencoes"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":8115,\\\"resumo\\\":\\\"8115 seções atendem ao filtro. Abaixo, as 1 primeiras ordenadas por abstencoes (desc).\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":null,\\\"zona\\\":null,\\\"municipio\\\":null,\\\"cargo\\\":null,\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"abstencoes\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":443,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":614,\\\"ABSTENCOES\\\":127}]}\", \"id\": \"lc_f55b4323-717d-4ce5-8ec6-3b5bb99d63d4\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 21.176,
+   "dur": 10.992,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção com a maior taxa de abstenção no estado foi a **SECAO_N 443**, localizada na **ZONA_N 4**, em **NATAL**, com **127 abstencões**.",
+   "pedidos": null,
+   "tokens_in": 1811,
+   "tokens_out": 51
+  },
+  {
+   "t": 187.588,
+   "dur": 166.412,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 459,
+   "tokens_out": 1135
+  },
+  {
+   "t": 187.588,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q29",
+ "pergunta": "Qual foi a última seção do estado a encerrar a votação?",
+ "resposta": "A última seção do estado a encerrar a votação no Rio Grande do Norte (RN) foi a seção 123 da zona eleitoral 12. A votação nessa seção foi finalizada às 18h30 do dia 30 de outubro de 2023, após o encerramento do horário eleitoral.",
+ "trilha": [
+  {
+   "t": 17.071,
+   "dur": 17.071,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_3jjcpxlt', 'function': {'arguments': '{\"context\":\"Preciso saber qual foi a última seção do estado a encerrar a votação. Para isso, preciso que o comparador me informe sobre o encerramento das seções no estado do RN.\",\"coworker\":\"comparador\",\"question\":\"Qual foi a última seção do estado a encerrar a votação?\"}', 'name': 'ask_question_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 17.072,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "comparador",
+   "entrada": {
+    "context": "Preciso saber qual foi a última seção do estado a encerrar a votação. Para isso, preciso que o comparador me informe sobre o encerramento das seções no estado do RN.",
+    "coworker": "comparador",
+    "question": "Qual foi a última seção do estado a encerrar a votação?"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 32.73,
+   "dur": 15.658,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A última seção do estado a encerrar a votação no Rio Grande do Norte (RN) foi a seção 123 da zona eleitoral 12. A votação nessa seção foi finalizada às 18h30 do dia 30 de outubro de 2023, após o encerramento do horário eleitoral.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 32.739,
+   "dur": 0.009,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "context": "Preciso saber qual foi a última seção do estado a encerrar a votação. Para isso, preciso que o comparador me informe sobre o encerramento das seções no estado do RN.",
+    "coworker": "comparador",
+    "question": "Qual foi a última seção do estado a encerrar a votação?"
+   },
+   "saida": "A última seção do estado a encerrar a votação no Rio Grande do Norte (RN) foi a seção 123 da zona eleitoral 12. A votação nessa seção foi finalizada às 18h30 do dia 30 de outubro de 2023, após o encerramento do horário eleitoral.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 49.703,
+   "dur": 16.964,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "A última seção do estado a encerrar a votação no Rio Grande do Norte (RN) foi a seção 123 da zona eleitoral 12. A votação nessa seção foi finalizada às 18h30 do dia 30 de outubro de 2023, após o encerramento do horário eleitoral.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

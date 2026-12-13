@@ -1,0 +1,238 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q30",
+ "pergunta": "Quais são as 3 seções de Natal com mais abstenções em número absoluto?",
+ "resposta": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 3, Seção 312** - Abstenção: 114 votos.  \n2. **Zona 3, Seção 379** - Abstenção: 114 votos.  \n3. **Zona 4, Seção 443** - Abstenção: 127 votos.  \n\nEsses dados refletem a abstenção absoluta, ou seja, o número total de eleitores que não votaram nas seções mencionadas.",
+ "trilha": [
+  {
+   "t": 3.717,
+   "dur": 3.717,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"ranking_municipios\"}",
+   "pedidos": null,
+   "tokens_in": 247,
+   "tokens_out": 21
+  },
+  {
+   "t": 3.717,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "ranking_municipios"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 10.549,
+   "dur": 6.832,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "ranking_municipios",
+     "args": {
+      "metrica": "comparecimento_pct",
+      "cargo": "Governador",
+      "ordem": "desc",
+      "top_n": 10
+     }
+    }
+   ],
+   "tokens_in": 1422,
+   "tokens_out": 48
+  },
+  {
+   "t": 13.348,
+   "dur": 2.799,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "metrica": "comparecimento_pct",
+    "cargo": "Governador",
+    "ordem": "desc",
+    "top_n": 10
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"metrica\\\":\\\"comparecimento_pct\\\",\\\"ordem\\\":\\\"desc\\\",\\\"cargo\\\":null,\\\"candidato\\\":null,\\\"total_municipios\\\":167,\\\"municipios\\\":[{\\\"municipio\\\":\\\"FELIPE GUERRA\\\",\\\"valor\\\":89.99,\\\"aptos\\\":7066},{\\\"municipio\\\":\\\"SERRINHA DOS PINTOS\\\",\\\"valor\\\":88.82,\\\"aptos\\\":4195},{\\\"municipio\\\":\\\"SÃO JOSÉ DO SERIDÓ\\\",\\\"valor\\\":88.44,\\\"aptos\\\":4515},{\\\"municipio\\\":\\\"APODI\\\",\\\"valor\\\":88.33,\\\"aptos\\\":30217},{\\\"municipio\\\":\\\"JARDIM DE PIRANHAS\\\",\\\"valor\\\":88.32,\\\"aptos\\\":11095},{\\\"municipio\\\":\\\"LUCRÉCIA\\\",\\\"valor\\\":87.99,\\\"aptos\\\":3465},{\\\"municipio\\\":\\\"TIMBAÚBA DOS BATISTAS\\\",\\\"valor\\\":87.84,\\\"aptos\\\":2746},{\\\"municipio\\\":\\\"SANTANA DO SERIDÓ\\\",\\\"valor\\\":87.7,\\\"aptos\\\":2634},{\\\"municipio\\\":\\\"RAFAEL FERNANDES\\\",\\\"valor\\\":87.67,\\\"aptos\\\":4933},{\\\"municipio\\\":\\\"GROSSOS\\\",\\\"valor\\\":87.56,\\\"aptos\\\":9558}]}\", \"id\": \"lc_38ff9724-9b15-4f42-a6a9-d52055038833\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 70.861,
+   "dur": 57.513,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Aqui está o ranking dos municípios com o maior percentual de comparecimento nas eleições para Governador no Rio Grande do Norte:\n\n1. **FELIPE GUERRA** - 89.99% (7.066 aptos)  \n2. **SERRINHA DOS PINTOS** - 88.82% (4.195 aptos)  \n3. **SÃO JOSÉ DO SERIDÓ** - 88.44% (4.515 aptos)  \n4. **APODI** - 88.33% (30.217 aptos)  \n5. **JARDIM DE PIRANHAS** - 88.32% (11.095 aptos)  \n6. **LUCRÉCIA** - 87.99% (3.465 aptos)  \n7. **TIMBAÚBA DOS BATISTAS** - 87.84% (2.746 aptos)  \n8. **SANTANA DO SERIDÓ** - 87.7% (2.634 aptos)  \n9. **RAFAEL FERNANDES** - 87.67% (4.933 aptos)  \n10. **GROSSOS** - 87.56% (9.558 aptos)  \n\nEsses dados refletem o comparecimento percentual dos eleitores aptos em cada município.",
+   "pedidos": null,
+   "tokens_in": 1779,
+   "tokens_out": 341
+  },
+  {
+   "t": 79.338,
+   "dur": 8.477,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"comparador\", \"tarefa\": \"compare_secoes\"}",
+   "pedidos": null,
+   "tokens_in": 587,
+   "tokens_out": 20
+  },
+  {
+   "t": 79.338,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "comparador",
+   "entrada": {
+    "tarefa": "compare_secoes"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 86.542,
+   "dur": 7.204,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Para comparar seções, por favor forneça as zonas e seções que deseja comparar, além do tipo de voto (se desejar filtrar por \"Nulo\", \"Branco\" ou \"Nominal\").",
+   "pedidos": null,
+   "tokens_in": 919,
+   "tokens_out": 51
+  },
+  {
+   "t": 95.121,
+   "dur": 8.579,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"Obtenha os dados de abstenção absoluta para as seções de Natal, filtrando por município e ordenando as 3 seções com maior abstenção absoluta.\"}",
+   "pedidos": null,
+   "tokens_in": 642,
+   "tokens_out": 55
+  },
+  {
+   "t": 95.121,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "Obtenha os dados de abstenção absoluta para as seções de Natal, filtrando por município e ordenando as 3 seções com maior abstenção absoluta."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 103.239,
+   "dur": 8.118,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "search_secoes",
+     "args": {
+      "municipio": "Natal",
+      "ordenar_por": "abstencoes",
+      "top_n": 3,
+      "ordem": "desc"
+     }
+    }
+   ],
+   "tokens_in": 1456,
+   "tokens_out": 48
+  },
+  {
+   "t": 106.575,
+   "dur": 3.335,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "search_secoes",
+   "entrada": {
+    "municipio": "Natal",
+    "ordenar_por": "abstencoes",
+    "top_n": 3,
+    "ordem": "desc"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_found\\\":1477,\\\"resumo\\\":\\\"1477 seções atendem ao filtro. Abaixo, as 3 primeiras ordenadas por abstencoes (desc).\\\",\\\"filtros_aplicados\\\":{\\\"tipo_voto\\\":null,\\\"zona\\\":null,\\\"municipio\\\":\\\"Natal\\\",\\\"cargo\\\":null,\\\"min_votos\\\":null,\\\"ordenar_por\\\":\\\"abstencoes\\\",\\\"ordem\\\":\\\"desc\\\"},\\\"secoes\\\":[{\\\"ZONA_N\\\":4,\\\"SECAO_N\\\":443,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":614,\\\"ABSTENCOES\\\":127},{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":312,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":680,\\\"ABSTENCOES\\\":114},{\\\"ZONA_N\\\":3,\\\"SECAO_N\\\":379,\\\"NM_MUNICIPIO\\\":\\\"NATAL\\\",\\\"QT_VOTOS_N\\\":594,\\\"ABSTENCOES\\\":114}]}\", \"id\": \"lc_602831ce-50bf-4a77-b8e5-16dd3cdd1d3c\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 131.202,
+   "dur": 24.627,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 3 seções de Natal com maior abstenção absoluta são:\n\n1. **Zona 3, Seção 312** - Abstenção: 114 votos.\n2. **Zona 3, Seção 379** - Abstenção: 114 votos.\n3. **Zona 4, Seção 443** - Abstenção: 127 votos.\n\nEsses dados refletem a abstenção absoluta, ou seja, o número total de eleitores que não votaram nas seções mencionadas.",
+   "pedidos": null,
+   "tokens_in": 1732,
+   "tokens_out": 132
+  },
+  {
+   "t": 148.777,
+   "dur": 17.575,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"answer\", \"tarefa\": \"As 3 seções de Natal com mais abstenções em número absoluto são: 1. Zona 3, Seção 312 - Abstenção: 114 votos. 2. Zona 3, Seção 379 - Abstenção: 114 votos. 3. Zona 4, Seção 443 - Abstenção: 127 votos.\"}",
+   "pedidos": null,
+   "tokens_in": 778,
+   "tokens_out": 111
+  },
+  {
+   "t": 148.777,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "As 3 seções de Natal com mais abstenções em número absoluto são: 1. Zona 3, Seção 312 - Abstenção: 114 votos. 2. Zona 3, Seção 379 - Abstenção: 114 votos. 3. Zona 4, Seção 443 - Abstenção: 127 votos."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 177.423,
+   "dur": 28.646,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "As 3 seções de Natal com mais abstenções em número absoluto são:\n\n1. **Zona 3, Seção 312** - Abstenção: 114 votos.  \n2. **Zona 3, Seção 379** - Abstenção: 114 votos.  \n3. **Zona 4, Seção 443** - Abstenção: 127 votos.  \n\nEsses dados refletem a abstenção absoluta, ou seja, o número total de eleitores que não votaram nas seções mencionadas.",
+   "pedidos": null,
+   "tokens_in": 1180,
+   "tokens_out": 137
+  }
+ ]
+}

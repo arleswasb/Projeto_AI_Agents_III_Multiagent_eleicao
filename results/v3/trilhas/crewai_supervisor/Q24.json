@@ -1,0 +1,104 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q24",
+ "pergunta": "Quais são os 3 municípios com a maior taxa de abstenção?",
+ "resposta": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27.68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25.7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24.28% (Aptos: 2.858)",
+ "trilha": [
+  {
+   "t": 16.252,
+   "dur": 16.252,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_ubtwaw8b', 'function': {'arguments': '{\"context\":\"Preciso identificar os 3 municípios com a maior taxa de abstenção. Para isso, preciso dos dados de abstenção por município, que podem ser obtidos através da função ranking_municipios do buscador.\",\"coworker\":\"buscador\",\"task\":\"ranking_municipios\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 16.255,
+   "dur": 0.002,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "context": "Preciso identificar os 3 municípios com a maior taxa de abstenção. Para isso, preciso dos dados de abstenção por município, que podem ser obtidos através da função ranking_municipios do buscador.",
+    "coworker": "buscador",
+    "task": "ranking_municipios"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 25.622,
+   "dur": 9.367,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_n4hxfyl3', 'function': {'arguments': '{\"top_n\":\"3\",\"metrica\":\"abstencao_pct\",\"ordem\":\"desc\"}', 'name': 'ranking_municipios'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 25.641,
+   "dur": 0.019,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "ranking_municipios",
+   "entrada": {
+    "top_n": "3",
+    "metrica": "abstencao_pct",
+    "ordem": "desc"
+   },
+   "saida": "{\"metrica\":\"abstencao_pct\",\"ordem\":\"desc\",\"cargo\":null,\"candidato\":null,\"total_municipios\":167,\"municipios\":[{\"municipio\":\"PEDRO AVELINO\",\"valor\":27.68,\"aptos\":6558},{\"municipio\":\"JOÃO DIAS\",\"valor\":25.7,\"aptos\":3074},{\"municipio\":\"GALINHOS\",\"valor\":24.28,\"aptos\":2858}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 50.594,
+   "dur": 24.953,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27.68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25.7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24.28% (Aptos: 2.858)",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 50.601,
+   "dur": 0.007,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "context": "Preciso identificar os 3 municípios com a maior taxa de abstenção. Para isso, preciso dos dados de abstenção por município, que podem ser obtidos através da função ranking_municipios do buscador.",
+    "coworker": "buscador",
+    "task": "ranking_municipios"
+   },
+   "saida": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27.68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25.7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24.28% (Aptos: 2.858)",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 74.895,
+   "dur": 24.293,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "Os 3 municípios com a maior taxa de abstenção são:\n\n1. **PEDRO AVELINO** - Taxa de abstenção: 27.68% (Aptos: 6.558)\n2. **JOÃO DIAS** - Taxa de abstenção: 25.7% (Aptos: 3.074)\n3. **GALINHOS** - Taxa de abstenção: 24.28% (Aptos: 2.858)",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

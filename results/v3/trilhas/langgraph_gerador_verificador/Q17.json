@@ -1,0 +1,117 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q17",
+ "pergunta": "Qual é a cor da seção 999 da zona 3?",
+ "resposta": "A seção 3/999 não foi encontrada nos dados eleitorais. Isso pode indicar que a seção não existe ou que houve um erro na consulta. Para obter informações precisas sobre seções, é necessário informar uma seção e uma zona válidas. Se você tiver mais detalhes ou deseja buscar outra seção, por favor, informe.",
+ "trilha": [
+  {
+   "t": 10.42,
+   "dur": 10.42,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A cor da seção 999 da zona 3 não está disponível nos dados eleitorais fornecidos. A informação sobre a cor das seções não é parte dos Boletins de Urna (BUWeb) e, portanto, não pode ser obtida com as ferramentas disponíveis.",
+   "pedidos": null,
+   "tokens_in": 1629,
+   "tokens_out": 65
+  },
+  {
+   "t": 13.26,
+   "dur": 2.84,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 999
+   },
+   "saida": "{\"error\":\"seção 3/999 não encontrada\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 38.736,
+   "dur": 25.476,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 340,
+   "tokens_out": 179
+  },
+  {
+   "t": 38.736,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "devolvido",
+   "entrada": {
+    "problemas": [
+     {
+      "afirmacao": "Menção à seção 3/999 na resposta",
+      "evidencia": "Erro retornado pelo servidor: seção 3/999 não encontrada"
+     }
+    ]
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 53.993,
+   "dur": 15.257,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 3/999 não foi encontrada nos dados eleitorais. Isso pode indicar que a seção não existe ou que houve um erro na consulta. Para obter informações precisas sobre seções, é necessário informar uma seção e uma zona válidas. Se você tiver mais detalhes ou deseja buscar outra seção, por favor, informe.",
+   "pedidos": null,
+   "tokens_in": 1762,
+   "tokens_out": 84
+  },
+  {
+   "t": 56.845,
+   "dur": 2.852,
+   "tipo": "ferramenta",
+   "agente": "verificador",
+   "nome": "secao_details",
+   "entrada": {
+    "zona": 3,
+    "secao": 999
+   },
+   "saida": "{\"error\":\"seção 3/999 não encontrada\"}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 79.661,
+   "dur": 22.816,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 359,
+   "tokens_out": 163
+  },
+  {
+   "t": 79.661,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

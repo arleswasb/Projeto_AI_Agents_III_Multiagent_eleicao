@@ -1,0 +1,119 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q01",
+ "pergunta": "Me dá os detalhes da seção 505 da zona 3.",
+ "resposta": "A seção 505, localizada na zona 3, no município de Natal, apresenta os seguintes detalhes eleitorais no 2º turno de 2026:\n\n- **Aptos**: 460 eleitores  \n- **Comparecimento**: 432 eleitores  \n- **Abstenções**: 28 eleitores  \n- **Eleitores sem biometria válida**: 39  \n\n### Votos por cargo e tipo:\n\n1. **Governador**:\n   - **Branco**: 9 votos  \n   - **Nominal**: 414 votos  \n   - **Nulo**: 9 votos  \n\n2. **Presidente**:\n   - **Branco**: 3 votos  \n   - **Nominal**: 424 votos  \n   - **Nulo**: 5 votos  \n\nEsses dados refletem o comportamento eleitoral na seção 505 durante o 2º turno de 2026.",
+ "trilha": [
+  {
+   "t": 9.218,
+   "dur": 9.218,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"comparador\", \"tarefa\": \"secao_details(505, 3)\"}",
+   "pedidos": null,
+   "tokens_in": 244,
+   "tokens_out": 28
+  },
+  {
+   "t": 9.219,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "comparador",
+   "entrada": {
+    "tarefa": "secao_details(505, 3)"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 21.013,
+   "dur": 11.795,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "secao_details",
+     "args": {
+      "secao": 505,
+      "zona": 3
+     }
+    }
+   ],
+   "tokens_in": 927,
+   "tokens_out": 31
+  },
+  {
+   "t": 24.258,
+   "dur": 3.245,
+   "tipo": "ferramenta",
+   "agente": "comparador",
+   "nome": "secao_details",
+   "entrada": {
+    "secao": 505,
+    "zona": 3
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"zona\\\":3,\\\"secao\\\":505,\\\"municipio\\\":\\\"NATAL\\\",\\\"aptos\\\":460,\\\"comparecimento\\\":432,\\\"abstencoes\\\":28,\\\"sem_biometria\\\":39,\\\"votos\\\":[{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":9},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":414},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Governador\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":9},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Branco\\\",\\\"QT_VOTOS\\\":3},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nominal\\\",\\\"QT_VOTOS\\\":424},{\\\"DS_CARGO_PERGUNTA\\\":\\\"Presidente\\\",\\\"DS_TIPO_VOTAVEL\\\":\\\"Nulo\\\",\\\"QT_VOTOS\\\":5}]}\", \"id\": \"lc_14a85d46-1e22-4b77-a7f4-10744b2cd8d1\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 66.853,
+   "dur": 42.595,
+   "tipo": "modelo",
+   "agente": "comparador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 505, localizada na zona 3, no município de Natal, possui os seguintes dados eleitorais:\n\n- **Aptos**: 460 eleitores\n- **Comparecimento**: 432 eleitores\n- **Abstenções**: 28 eleitores\n- **Eleitores sem biometria válida**: 39\n\n### Votos por cargo e tipo:\n1. **Governador**:\n   - **Branco**: 9 votos\n   - **Nominal**: 414 votos\n   - **Nulo**: 9 votos\n\n2. **Presidente**:\n   - **Branco**: 3 votos\n   - **Nominal**: 424 votos\n   - **Nulo**: 5 votos\n\nEsses dados refletem o comportamento eleitoral na seção 505 durante o 2º turno de 2026.",
+   "pedidos": null,
+   "tokens_in": 1201,
+   "tokens_out": 213
+  },
+  {
+   "t": 77.958,
+   "dur": 11.105,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n  \"proximo\": \"answer\",\n  \"tarefa\": \"Retornar os detalhes da seção 505 da zona 3 conforme relatório do comparador.\"\n}",
+   "pedidos": null,
+   "tokens_in": 456,
+   "tokens_out": 42
+  },
+  {
+   "t": 77.958,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "Retornar os detalhes da seção 505 da zona 3 conforme relatório do comparador."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 121.847,
+   "dur": 43.89,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "A seção 505, localizada na zona 3, no município de Natal, apresenta os seguintes detalhes eleitorais no 2º turno de 2026:\n\n- **Aptos**: 460 eleitores  \n- **Comparecimento**: 432 eleitores  \n- **Abstenções**: 28 eleitores  \n- **Eleitores sem biometria válida**: 39  \n\n### Votos por cargo e tipo:\n\n1. **Governador**:\n   - **Branco**: 9 votos  \n   - **Nominal**: 414 votos  \n   - **Nulo**: 9 votos  \n\n2. **Presidente**:\n   - **Branco**: 3 votos  \n   - **Nominal**: 424 votos  \n   - **Nulo**: 5 votos  \n\nEsses dados refletem o comportamento eleitoral na seção 505 durante o 2º turno de 2026.",
+   "pedidos": null,
+   "tokens_in": 858,
+   "tokens_out": 226
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q16",
+ "pergunta": "Quantos votos brancos existem no total?",
+ "resposta": "O total de votos brancos é de **55.812**, distribuídos em **15.038** seções eleitorais.",
+ "trilha": [
+  {
+   "t": 6.403,
+   "dur": 6.403,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_3iyw87un', 'function': {'arguments': '{\"tipo_voto\":\"Branco\"}', 'name': 'total_por_tipo'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 6.429,
+   "dur": 0.026,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "total_por_tipo",
+   "entrada": {
+    "tipo_voto": "Branco"
+   },
+   "saida": "{\"total_votos\":55812,\"tipo_voto\":\"Branco\",\"cargo\":null,\"linhas\":15038}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 14.82,
+   "dur": 8.391,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos brancos é de **55.812**, distribuídos em **15.038** seções eleitorais.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 24.847,
+   "dur": 10.026,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "O total de votos brancos é de **55.812**, distribuídos em **15.038** seções eleitorais.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

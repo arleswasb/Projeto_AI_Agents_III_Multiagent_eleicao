@@ -1,0 +1,73 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q14",
+ "pergunta": "Quantos eleitores sem biometria válida existem no total do arquivo?",
+ "resposta": "No total do arquivo, existem **180.838 eleitores sem biometria válida**, o que representa **6,8%** do total de eleitores aptos (2.659.148).",
+ "trilha": [
+  {
+   "t": 3.974,
+   "dur": 3.974,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "total_sem_biometria",
+     "args": {}
+    }
+   ],
+   "tokens_in": 1631,
+   "tokens_out": 19
+  },
+  {
+   "t": 6.87,
+   "dur": 2.896,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "total_sem_biometria",
+   "entrada": {},
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"total_sem_biometria\\\":180838,\\\"total_aptos\\\":2659148,\\\"percentual\\\":6.8,\\\"secoes\\\":8115,\\\"filtros\\\":{\\\"zona\\\":null,\\\"municipio\\\":null}}\", \"id\": \"lc_eb82956c-7152-4037-a112-1b961cba26f7\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 16.389,
+   "dur": 9.518,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "No total do arquivo, existem **180.838 eleitores sem biometria válida**, o que representa **6,8%** do total de eleitores aptos (2.659.148).",
+   "pedidos": null,
+   "tokens_in": 1717,
+   "tokens_out": 54
+  },
+  {
+   "t": 44.191,
+   "dur": 27.802,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 362,
+   "tokens_out": 171
+  },
+  {
+   "t": 44.191,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

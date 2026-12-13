@@ -1,0 +1,84 @@
+{
+ "sistema": "langgraph_supervisor",
+ "pergunta_id": "Q19",
+ "pergunta": "Qual foi a intenção de voto para governador nas pesquisas?",
+ "resposta": "A intenção de voto para governador nas pesquisas eleitorais não está disponível no arquivo de Boletins de Urna (BUWeb) do 2º turno de 2026. As ferramentas e relatórios fornecidos são baseados em dados eleitorais reais, como votos, abstencões, comparecimento e biometria, e não incluem informações sobre pesquisas eleitorais ou intenções de voto. Se você tiver uma pergunta relacionada a dados eleitorais reais, posso ajudar com isso.",
+ "trilha": [
+  {
+   "t": 7.516,
+   "dur": 7.516,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\"proximo\": \"buscador\", \"tarefa\": \"pesquisa os rankings e totais de intenção de voto para governador nas pesquisas eleitorais\"}",
+   "pedidos": null,
+   "tokens_in": 243,
+   "tokens_out": 40
+  },
+  {
+   "t": 7.516,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "tarefa": "pesquisa os rankings e totais de intenção de voto para governador nas pesquisas eleitorais"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 30.399,
+   "dur": 22.883,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "A pesquisa de intenção de voto para governador nas pesquisas eleitorais não está disponível no arquivo de Boletins de Urna (BUWeb) do 2º turno de 2026. As ferramentas fornecidas são baseadas em dados eleitorais reais, como votos, abstencões, comparecimento e biometria, e não incluem pesquisas eleitorais ou intenções de voto. Se você tiver uma pergunta relacionada a dados eleitorais reais, posso ajudar com isso.",
+   "pedidos": null,
+   "tokens_in": 1441,
+   "tokens_out": 123
+  },
+  {
+   "t": 36.593,
+   "dur": 6.194,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "{ \"proximo\": \"answer\",\"tarefa\": \"Resposta final para o usuário\"}",
+   "pedidos": null,
+   "tokens_in": 365,
+   "tokens_out": 21
+  },
+  {
+   "t": 36.593,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "answer",
+   "entrada": {
+    "tarefa": "Resposta final para o usuário"
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 61.689,
+   "dur": 25.096,
+   "tipo": "modelo",
+   "agente": "redator",
+   "nome": "",
+   "entrada": null,
+   "saida": "A intenção de voto para governador nas pesquisas eleitorais não está disponível no arquivo de Boletins de Urna (BUWeb) do 2º turno de 2026. As ferramentas e relatórios fornecidos são baseados em dados eleitorais reais, como votos, abstencões, comparecimento e biometria, e não incluem informações sobre pesquisas eleitorais ou intenções de voto. Se você tiver uma pergunta relacionada a dados eleitorais reais, posso ajudar com isso.",
+   "pedidos": null,
+   "tokens_in": 767,
+   "tokens_out": 127
+  }
+ ]
+}

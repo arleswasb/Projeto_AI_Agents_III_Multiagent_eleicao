@@ -1,0 +1,32 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q20",
+ "pergunta": "Qual é a capital do Rio Grande do Norte?",
+ "resposta": "A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados do BUWeb, que abrange informações eleitorais. Portanto, não há zona ou seção eleitoral associadas a essa pergunta.",
+ "trilha": [
+  {
+   "t": 11.418,
+   "dur": 11.418,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados do BUWeb, que abrange informações eleitorais. Portanto, não há zona ou seção eleitoral associadas a essa pergunta.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 24.604,
+   "dur": 13.186,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "A capital do Rio Grande do Norte é Natal. Essa informação não está diretamente relacionada aos dados do BUWeb, que abrange informações eleitorais. Portanto, não há zona ou seção eleitoral associadas a essa pergunta.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

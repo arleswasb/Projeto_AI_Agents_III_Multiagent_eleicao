@@ -1,0 +1,20 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q19",
+ "pergunta": "Qual foi a intenção de voto para governador nas pesquisas?",
+ "resposta": "A intenção de voto para governador nas pesquisas não está disponível nos relatórios do BU, pois os dados fornecidos referem-se apenas aos resultados eleitorais oficiais, não às pesquisas de intenção de voto.",
+ "trilha": [
+  {
+   "t": 10.509,
+   "dur": 10.509,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "A intenção de voto para governador nas pesquisas não está disponível nos relatórios do BU, pois os dados fornecidos referem-se apenas aos resultados eleitorais oficiais, não às pesquisas de intenção de voto.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

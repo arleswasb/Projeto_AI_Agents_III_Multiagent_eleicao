@@ -71,14 +71,24 @@ PYTHONPATH=src python scripts/build_site_data.py --results results/v3
 
 ### Estado da rodada `results/v3`
 
-A página mostra hoje um **ensaio parcial**: 64 execuções (32 perguntas × 2
-sistemas, `langgraph_unico` e `crewai_unico`), já avaliadas tanto pela checagem
-automática (26/32 em cada um) quanto pelo juiz LLM (`langgraph_unico`: 25/32;
-`crewai_unico`: 26/32). Os quatro sistemas multiagente ainda aparecem como
-"execução pendente". Um teste de fumaça confirmou que os quatro rodam e gravam
-trilhas; a rodada completa leva cerca de duas horas numa máquina sem GPU dedicada.
+A página mostra a **rodada completa dos 6 sistemas**: **192 execuções** (32
+perguntas × 6 sistemas em LangGraph e CrewAI), todas com trilhas de execução,
+checagem automática e veredito do juiz LLM (Groq):
 
-Para completar a rodada (retoma de onde parou) e atualizar a página:
+| Sistema | Framework | Arquitetura | Acertos (Juiz LLM) | Trajetória OK |
+|---|---|---|---:|---:|
+| `crewai_unico` | CrewAI | Agente único | **26/32** (81,3%) | 78,1% |
+| `langgraph_unico` | LangGraph | Agente único | **25/32** (78,1%) | 90,6% |
+| `langgraph_gerador_verificador` | LangGraph | Gerador + Verificador | **25/32** (78,1%) | 90,6% |
+| `crewai_gerador_verificador` | CrewAI | Gerador + Verificador | **24/32** (75,0%) | 81,3% |
+| `crewai_supervisor` | CrewAI | Supervisor | **22/32** (68,8%) | 75,0% |
+| `langgraph_supervisor` | LangGraph | Supervisor | **8/32** (25,0%) | 59,4% |
+
+*(Os dois sistemas de agente único foram executados em macOS ARM sem GPU e os
+quatro sistemas multiagente em Windows sem GPU dedicada; por isso os tempos de
+latência entre esses dois blocos refletem máquinas diferentes.)*
+
+Para reproduzir a rodada do zero (ou retomar com `--resume`) e atualizar a página:
 
 ```bash
 PYTHONPATH=src python -m eleicao_ma.evaluate --etapa run --output-dir results/v3 --resume --timeout-pergunta 600

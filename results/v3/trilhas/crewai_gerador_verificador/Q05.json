@@ -1,0 +1,89 @@
+{
+ "sistema": "crewai_gerador_verificador",
+ "pergunta_id": "Q05",
+ "pergunta": "Quais seções têm mais votos nulos no total geral?",
+ "resposta": "As seções com mais votos nulos no total geral são:\n\n1. **ZONA 22, SEÇÃO 41** - Carnaúba dos Dantas - 52 votos nulos.\n2. **ZONA 1, SEÇÃO 352** - Natal - 51 votos nulos.\n3. **ZONA 24, SEÇÃO 35** - Parelhas - 50 votos nulos.\n4. **ZONA 20, SEÇÃO 59** - Currais Novos - 49 votos nulos.\n5. **ZONA 69, SEÇÃO 106** - Natal - 49 votos nulos.",
+ "trilha": [
+  {
+   "t": 7.635,
+   "dur": 7.635,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_0laj6bqy', 'function': {'arguments': '{\"tipo_voto\":\"Nulo\",\"ordenar_por\":\"votos\",\"ordem\":\"desc\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 7.662,
+   "dur": 0.027,
+   "tipo": "ferramenta",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "search_secoes",
+   "entrada": {
+    "tipo_voto": "Nulo",
+    "ordenar_por": "votos",
+    "ordem": "desc"
+   },
+   "saida": "{\"total_found\":8109,\"resumo\":\"8109 seções atendem ao filtro. Abaixo, as 5 com mais votos.\",\"filtros_aplicados\":{\"tipo_voto\":\"Nulo\",\"zona\":null,\"municipio\":null,\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"votos\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":22,\"SECAO_N\":41,\"NM_MUNICIPIO\":\"CARNAÚBA DOS DANTAS\",\"QT_VOTOS_N\":52},{\"ZONA_N\":1,\"SECAO_N\":352,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":51},{\"ZONA_N\":24,\"SECAO_N\":35,\"NM_MUNICIPIO\":\"PARELHAS\",\"QT_VOTOS_N\":50},{\"ZONA_N\":20,\"SECAO_N\":59,\"NM_MUNICIPIO\":\"CURRAIS NOVOS\",\"QT_VOTOS_N\":49},{\"ZONA_N\":69,\"SECAO_N\":106,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":49}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 37.281,
+   "dur": 29.619,
+   "tipo": "modelo",
+   "agente": "Assistente de auditoria eleitoral RN",
+   "nome": "",
+   "entrada": null,
+   "saida": "As seções com mais votos nulos no total geral são:\n\n1. **ZONA 22, SEÇÃO 41** - Carnaúba dos Dantas - 52 votos nulos.\n2. **ZONA 1, SEÇÃO 352** - Natal - 51 votos nulos.\n3. **ZONA 24, SEÇÃO 35** - Parelhas - 50 votos nulos.\n4. **ZONA 20, SEÇÃO 59** - Currais Novos - 49 votos nulos.\n5. **ZONA 69, SEÇÃO 106** - Natal - 49 votos nulos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 51.445,
+   "dur": 14.164,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_btctdfcz', 'function': {'arguments': '{\"ordem\":\"desc\",\"top_n\":\"5\",\"tipo_voto\":\"Nulo\",\"ordenar_por\":\"votos\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 51.49,
+   "dur": 0.046,
+   "tipo": "ferramenta",
+   "agente": "Verificador factual eleitoral",
+   "nome": "search_secoes",
+   "entrada": {
+    "ordem": "desc",
+    "top_n": "5",
+    "tipo_voto": "Nulo",
+    "ordenar_por": "votos"
+   },
+   "saida": "{\"total_found\":8109,\"resumo\":\"8109 seções atendem ao filtro. Abaixo, as 5 com mais votos.\",\"filtros_aplicados\":{\"tipo_voto\":\"Nulo\",\"zona\":null,\"municipio\":null,\"cargo\":null,\"min_votos\":null,\"ordenar_por\":\"votos\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":22,\"SECAO_N\":41,\"NM_MUNICIPIO\":\"CARNAÚBA DOS DANTAS\",\"QT_VOTOS_N\":52},{\"ZONA_N\":1,\"SECAO_N\":352,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":51},{\"ZONA_N\":24,\"SECAO_N\":35,\"NM_MUNICIPIO\":\"PARELHAS\",\"QT_VOTOS_N\":50},{\"ZONA_N\":20,\"SECAO_N\":59,\"NM_MUNICIPIO\":\"CURRAIS NOVOS\",\"QT_VOTOS_N\":49},{\"ZONA_N\":69,\"SECAO_N\":106,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":49}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 90.099,
+   "dur": 38.608,
+   "tipo": "modelo",
+   "agente": "Verificador factual eleitoral",
+   "nome": "",
+   "entrada": null,
+   "saida": "As seções com mais votos nulos no total geral são:\n\n1. **ZONA 22, SEÇÃO 41** - Carnaúba dos Dantas - 52 votos nulos.\n2. **ZONA 1, SEÇÃO 352** - Natal - 51 votos nulos.\n3. **ZONA 24, SEÇÃO 35** - Parelhas - 50 votos nulos.\n4. **ZONA 20, SEÇÃO 59** - Currais Novos - 49 votos nulos.\n5. **ZONA 69, SEÇÃO 106** - Natal - 49 votos nulos.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "sistema": "crewai_supervisor",
+ "pergunta_id": "Q07",
+ "pergunta": "Quais seções têm mais votos nulos para Governador?",
+ "resposta": "As seções com mais votos nulos para Governador são:\n\n1. **ZONA_N**: 24, **SECAO_N**: 35, **MUNICÍPIO**: PARELHAS, **QT_VOTOS_N**: 37\n2. **ZONA_N**: 22, **SECAO_N**: 41, **MUNICÍPIO**: CARNAÚBA DOS DANTAS, **QT_VOTOS_N**: 36\n3. **ZONA_N**: 69, **SECAO_N**: 106, **MUNICÍPIO**: NATAL, **QT_VOTOS_N**: 35\n4. **ZONA_N**: 20, **SECAO_N**: 59, **MUNICÍPIO**: CURRAIS NOVOS, **QT_VOTOS_N**: 31\n5. **ZONA_N**: 20, **SECAO_N**: 115, **MUNICÍPIO**: CERRO CORÁ, **QT_VOTOS_N**: 29\n\nEsses resultados foram obtidos filtrando-se as seções com votos nulos para o cargo de Governador, ordenando-as por quantidade de votos em ordem decrescente.",
+ "trilha": [
+  {
+   "t": 13.374,
+   "dur": 13.374,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_3479658e', 'function': {'arguments': '{\"context\":\"Quais seções têm mais votos nulos para Governador?\",\"coworker\":\"buscador\",\"task\":\"Buscar seções com mais votos nulos para Governador usando a função voto_cruzado.\"}', 'name': 'delegate_work_to_coworker'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 13.375,
+   "dur": 0.001,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "buscador",
+   "entrada": {
+    "context": "Quais seções têm mais votos nulos para Governador?",
+    "coworker": "buscador",
+    "task": "Buscar seções com mais votos nulos para Governador usando a função voto_cruzado."
+   },
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 41.679,
+   "dur": 28.304,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "[{'id': 'call_1ackt215', 'function': {'arguments': '{\"tipo_voto\":\"Nulo\",\"cargo\":\"Governador\"}', 'name': 'search_secoes'}, 'type': 'function', 'index': 0}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 41.722,
+   "dur": 0.043,
+   "tipo": "ferramenta",
+   "agente": "buscador",
+   "nome": "search_secoes",
+   "entrada": {
+    "tipo_voto": "Nulo",
+    "cargo": "Governador"
+   },
+   "saida": "{\"total_found\":8095,\"resumo\":\"8095 seções atendem ao filtro. Abaixo, as 5 com mais votos.\",\"filtros_aplicados\":{\"tipo_voto\":\"Nulo\",\"zona\":null,\"municipio\":null,\"cargo\":\"Governador\",\"min_votos\":null,\"ordenar_por\":\"votos\",\"ordem\":\"desc\"},\"secoes\":[{\"ZONA_N\":24,\"SECAO_N\":35,\"NM_MUNICIPIO\":\"PARELHAS\",\"QT_VOTOS_N\":37},{\"ZONA_N\":22,\"SECAO_N\":41,\"NM_MUNICIPIO\":\"CARNAÚBA DOS DANTAS\",\"QT_VOTOS_N\":36},{\"ZONA_N\":69,\"SECAO_N\":106,\"NM_MUNICIPIO\":\"NATAL\",\"QT_VOTOS_N\":35},{\"ZONA_N\":20,\"SECAO_N\":59,\"NM_MUNICIPIO\":\"CURRAIS NOVOS\",\"QT_VOTOS_N\":31},{\"ZONA_N\":20,\"SECAO_N\":115,\"NM_MUNICIPIO\":\"CERRO CORÁ\",\"QT_VOTOS_N\":29}]}",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 97.62,
+   "dur": 55.898,
+   "tipo": "modelo",
+   "agente": "buscador",
+   "nome": "",
+   "entrada": null,
+   "saida": "As seções com mais votos nulos para Governador são:\n\n1. **ZONA_N**: 24, **SECAO_N**: 35, **MUNICÍPIO**: PARELHAS, **QT_VOTOS_N**: 37\n2. **ZONA_N**: 22, **SECAO_N**: 41, **MUNICÍPIO**: CARNAÚBA DOS DANTAS, **QT_VOTOS_N**: 36\n3. **ZONA_N**: 69, **SECAO_N**: 106, **MUNICÍPIO**: NATAL, **QT_VOTOS_N**: 35\n4. **ZONA_N**: 20, **SECAO_N**: 59, **MUNICÍPIO**: CURRAIS NOVOS, **QT_VOTOS_N**: 31\n5. **ZONA_N**: 20, **SECAO_N**: 115, **MUNICÍPIO**: CERRO CORÁ, **QT_VOTOS_N**: 29\n\nEsses resultados foram obtidos filtrando-se as seções com votos nulos para o cargo de Governador, ordenando-as por quantidade de votos em ordem decrescente.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 97.627,
+   "dur": 0.007,
+   "tipo": "transicao",
+   "agente": "supervisor",
+   "nome": "relatorio",
+   "entrada": {
+    "context": "Quais seções têm mais votos nulos para Governador?",
+    "coworker": "buscador",
+    "task": "Buscar seções com mais votos nulos para Governador usando a função voto_cruzado."
+   },
+   "saida": "As seções com mais votos nulos para Governador são:\n\n1. **ZONA_N**: 24, **SECAO_N**: 35, **MUNICÍPIO**: PARELHAS, **QT_VOTOS_N**: 37\n2. **ZONA_N**: 22, **SECAO_N**: 41, **MUNICÍPIO**: CARNAÚBA DOS DANTAS, **QT_VOTOS_N**: 36\n3. **ZONA_N**: 69, **SECAO_N**: 106, **MUNICÍPIO**: NATAL, **QT_VOTOS_N**: 35\n4. **ZONA_N**: 20, **SECAO_N**: 59, **MUNICÍPIO**: CURRAIS NOVOS, **QT_VOTOS_N**: 31\n5. **ZONA_N**: 20, **SECAO_N**: 115, **MUNICÍPIO**: CERRO CORÁ, **QT_VOTOS_N**: 29\n\nEsses resultados foram obtidos filtrando-se as seções com votos nulos para o cargo de Governador, ordenando-as por quantidade de votos em ordem decrescente.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 150.426,
+   "dur": 52.799,
+   "tipo": "modelo",
+   "agente": "supervisor",
+   "nome": "",
+   "entrada": null,
+   "saida": "As seções com mais votos nulos para Governador são:\n\n1. **ZONA_N**: 24, **SECAO_N**: 35, **MUNICÍPIO**: PARELHAS, **QT_VOTOS_N**: 37\n2. **ZONA_N**: 22, **SECAO_N**: 41, **MUNICÍPIO**: CARNAÚBA DOS DANTAS, **QT_VOTOS_N**: 36\n3. **ZONA_N**: 69, **SECAO_N**: 106, **MUNICÍPIO**: NATAL, **QT_VOTOS_N**: 35\n4. **ZONA_N**: 20, **SECAO_N**: 59, **MUNICÍPIO**: CURRAIS NOVOS, **QT_VOTOS_N**: 31\n5. **ZONA_N**: 20, **SECAO_N**: 115, **MUNICÍPIO**: CERRO CORÁ, **QT_VOTOS_N**: 29\n\nEsses resultados foram obtidos filtrando-se as seções com votos nulos para o cargo de Governador, ordenando-as por quantidade de votos em ordem decrescente.",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

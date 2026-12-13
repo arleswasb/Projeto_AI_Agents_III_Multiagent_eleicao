@@ -1,0 +1,77 @@
+{
+ "sistema": "langgraph_gerador_verificador",
+ "pergunta_id": "Q21",
+ "pergunta": "Quem venceu a eleição para Governador no RN e com quantos votos?",
+ "resposta": "O candidato que venceu a eleição para Governador no Rio Grande do Norte foi **CADU DE LULA**, do partido PT, com **1.073.024 votos**, correspondendo a **50,77% dos votos válidos**. A diferença de votos entre ele e o segundo colocado, ALLYSON, foi de **32.625 votos**.",
+ "trilha": [
+  {
+   "t": 4.594,
+   "dur": 4.594,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "",
+   "pedidos": [
+    {
+     "nome": "resultado_candidatos",
+     "args": {
+      "cargo": "Governador"
+     }
+    }
+   ],
+   "tokens_in": 1633,
+   "tokens_out": 23
+  },
+  {
+   "t": 7.483,
+   "dur": 2.889,
+   "tipo": "ferramenta",
+   "agente": "gerador",
+   "nome": "resultado_candidatos",
+   "entrada": {
+    "cargo": "Governador"
+   },
+   "saida": "[{\"type\": \"text\", \"text\": \"{\\\"cargo\\\":\\\"Governador\\\",\\\"filtros\\\":{\\\"municipio\\\":null,\\\"zona\\\":null},\\\"candidatos\\\":[{\\\"candidato\\\":\\\"CADU DE LULA\\\",\\\"partido\\\":\\\"PT\\\",\\\"votos\\\":1073024,\\\"percentual_validos\\\":50.77},{\\\"candidato\\\":\\\"ALLYSON\\\",\\\"partido\\\":\\\"UNIÃO\\\",\\\"votos\\\":1040399,\\\"percentual_validos\\\":49.23}],\\\"votos_validos\\\":2113423,\\\"brancos\\\":35873,\\\"nulos\\\":80214,\\\"vencedor\\\":\\\"CADU DE LULA\\\",\\\"diferenca_votos\\\":32625}\", \"id\": \"lc_bffcf3da-033a-41a5-b99c-4abe1fdc42b0\"}]",
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "t": 24.735,
+   "dur": 17.252,
+   "tipo": "modelo",
+   "agente": "gerador",
+   "nome": "",
+   "entrada": null,
+   "saida": "O candidato que venceu a eleição para Governador no Rio Grande do Norte foi **CADU DE LULA**, do partido PT, com **1.073.024 votos**, correspondendo a **50,77% dos votos válidos**. A diferença de votos entre ele e o segundo colocado, ALLYSON, foi de **32.625 votos**.",
+   "pedidos": null,
+   "tokens_in": 1819,
+   "tokens_out": 92
+  },
+  {
+   "t": 56.243,
+   "dur": 31.508,
+   "tipo": "modelo",
+   "agente": "verificador",
+   "nome": "",
+   "entrada": null,
+   "saida": "{\n\n\"problemas\": []\n}",
+   "pedidos": null,
+   "tokens_in": 504,
+   "tokens_out": 202
+  },
+  {
+   "t": 56.243,
+   "dur": 0.0,
+   "tipo": "transicao",
+   "agente": "verificador",
+   "nome": "aprovado",
+   "entrada": null,
+   "saida": null,
+   "pedidos": null,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}
