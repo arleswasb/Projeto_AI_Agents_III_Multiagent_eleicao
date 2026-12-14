@@ -23,7 +23,7 @@ A pasta [`site/`](./site/) leva o projeto um passo adiante: uma página estátic
 que mostra os dados da eleição e deixa ver, passo a passo, como cada sistema de
 agentes chegou (ou não) à resposta.
 
-**Página no ar:** <https://arleswasb.github.io/Projeto_AI_Agents_III_Multiagent_eleicao/>
+**Página no ar:** <https://arleswasb.github.io/Projeto_AI_Agents_III_Multiagent_eleicao/index.html>
 (publicada via GitHub Actions; veja [Publicação](#publicação-no-github-pages)).
 
 | | |
